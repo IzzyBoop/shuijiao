@@ -9,6 +9,12 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Fixed
+
+- **Dropdown arrows** sit a little in from the edge of the box instead of right against it.
+- **The Cards page's selection bar** keeps its usual spacing (the last release tightened it by
+  mistake).
+
 ## [2026.12.1] - 2026-12-01
 
 ### Added

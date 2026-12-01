@@ -316,7 +316,7 @@
 [data-style='ink'] textarea,
 [data-style='ink'] select {
   border-radius: 2px;
-  background: transparent;
+  background-color: transparent; /* the colour only: selects keep their arrow image */
 }
 [data-style='ink'] .segmented {
   border-radius: 2px;

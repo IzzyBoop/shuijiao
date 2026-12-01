@@ -392,6 +392,26 @@ select {
   color: var(--text);
 }
 
+/* Our own dropdown arrow, set a little in from the right edge (the browser's sits right
+   against it). Drawn with gradients: the Content Security Policy rules out data: images. */
+select {
+  appearance: none;
+  padding-right: 38px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    right 20px center,
+    right 15px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select:hover {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text) 50%),
+    linear-gradient(135deg, var(--text) 50%, transparent 50%);
+}
+
 textarea {
   resize: vertical;
   min-height: 72px;
@@ -1925,7 +1945,7 @@ button.version:hover {
 }
 
 /* Decks page: "2 of 9 selected · Select all · Clear · Delete selected…" above the list. */
-.bulk-bar {
+.deck-bulk {
   flex-wrap: wrap;
   gap: 8px;
 }

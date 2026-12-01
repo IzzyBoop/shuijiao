@@ -151,7 +151,7 @@ export function DecksPage() {
           />
         )}
         {decks.length > 1 && (
-          <div class="row bulk-bar" role="group" aria-label="Selected decks">
+          <div class="row deck-bulk" role="group" aria-label="Selected decks">
             <span class="small muted grow" aria-live="polite">
               {chosen.length === 0
                 ? 'Tick decks to delete several at once.'
