@@ -162,6 +162,9 @@
 [data-style='ink'] .fold[open] > summary {
   margin-bottom: 18px;
 }
+[data-style='ink'] .share-fold[open] > summary {
+  margin-bottom: 10px;
+}
 
 [data-style='ink'] h3,
 [data-style='ink'] .field-label,

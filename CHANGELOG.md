@@ -16,6 +16,7 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   any deck or has any tag you picked, once. It holds only the cards and their deck names, not your
   notes or study progress. Whoever gets it adds them with **Import shared cards**; cards they
   already have aren't added twice. Settings now explains how this differs from a backup.
+  Long lists of decks or tags fold up, with a search box and **Select all**.
 - **The list of decks on the Study page folds up.** Tap the Decks heading; it stays as you left
   it.
 

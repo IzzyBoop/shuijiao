@@ -591,6 +591,73 @@ test('share cards: pick decks and tags, download just those, and import them els
   await expect(page.getByText(/Imported: 3 new cards/)).toBeVisible();
 });
 
+test('share cards copes with many decks: folded, searchable, select all', async ({ page }, testInfo) => {
+  const now = 1_763_287_200_000;
+  const names = [
+    'Food',
+    'Family',
+    'Travel',
+    'Weather',
+    'Sports',
+    'Music',
+    'Body',
+    'Colours',
+    'Food 2',
+    'Numbers',
+  ];
+  const decks = names.map((name, i) => ({ id: `d${i}`, name, createdAt: now, updatedAt: now, deleted: 0 }));
+  const cards = names.map((_, i) => ({
+    id: `c${i}`,
+    deckId: `d${i}`,
+    kind: 'word',
+    traditional: '一二三四五六七八九十'[i] ?? '',
+    simplified: '一二三四五六七八九十'[i] ?? '',
+    pinyin: 'x',
+    meaning: 'y',
+    notes: '',
+    tags: [],
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  }));
+  const file = testInfo.outputPath('many.json');
+  await writeFile(
+    file,
+    JSON.stringify({
+      format: 'shuijiao-backup',
+      version: 1,
+      exportedAt: now,
+      decks,
+      cards,
+      templates: [],
+      reviewStates: [],
+      reviewLogs: [],
+      links: [],
+    }),
+  );
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(file);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 10 new cards/)).toBeVisible();
+
+  await page.goto('./#/settings');
+  const share = page.locator('section#share');
+  await expect(share).toContainText('0 of 10 chosen');
+  const search = share.getByLabel('Find a deck');
+  await expect(search).toBeHidden(); // a long list starts folded
+  await share.getByRole('heading', { name: 'Decks' }).click();
+  await search.fill('food');
+  await expect(share.getByRole('group', { name: 'Decks' }).getByRole('checkbox')).toHaveCount(2);
+  await share.getByRole('button', { name: 'Select these' }).click();
+  await expect(share).toContainText('2 of 10 chosen');
+  await expect(share).toContainText('2 cards chosen.');
+  await search.fill('');
+  await share.getByRole('button', { name: 'Select all' }).click();
+  await expect(share).toContainText('10 cards chosen.');
+  await share.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(share).toContainText('Pick at least one deck or tag.');
+});
+
 test('an import or an erase can be undone', async ({ page }, testInfo) => {
   await addCard(page, '银行');
   const now = 1_763_287_200_000;

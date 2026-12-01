@@ -1867,7 +1867,7 @@ button.version:hover {
 .fold > summary::-webkit-details-marker {
   display: none;
 }
-.fold > summary > h2 {
+.fold > summary > :is(h2, h3) {
   flex: 1;
   margin-bottom: 0;
 }
@@ -1900,11 +1900,23 @@ button.version:hover {
 }
 
 /* Settings → Share cards: long lists of decks or tags scroll inside the panel. */
-.share-pick + .share-pick {
-  margin-top: 8px;
+.share-fold[open] > summary {
+  margin-bottom: 8px;
+}
+.share-tools {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 .share-pick {
   gap: 6px;
   max-height: 240px;
   overflow-y: auto;
+}
+/* A long list scrolls in a box, so it's clear there may be more below (phones and Macs
+   hide scrollbars). */
+.share-pick.long {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
 }

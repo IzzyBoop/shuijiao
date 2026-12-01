@@ -33,13 +33,6 @@ export function SharePanel() {
   const [status, setStatus] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const toggle = (set: ReadonlySet<string>, value: string, on: boolean) => {
-    const next = new Set(set);
-    if (on) next.add(value);
-    else next.delete(value);
-    return next;
-  };
-
   const d = data.data;
   const chosen = d ? cardsToShare(d.cards, deckIds, tags).length : 0;
 
@@ -86,41 +79,25 @@ export function SharePanel() {
         <p class="muted small">You have no cards to share yet.</p>
       ) : (
         <>
-          <fieldset class="choice-group share-pick">
-            <legend>Decks</legend>
-            {d.decks.map((deck) => (
-              <label key={deck.id} class="check">
-                <input
-                  type="checkbox"
-                  checked={deckIds.has(deck.id)}
-                  onChange={(e) => {
-                    setDeckIds(toggle(deckIds, deck.id, e.currentTarget.checked));
-                  }}
-                />
-                <span>
-                  {deck.name} <span class="small muted">· {plural(d.perDeck.get(deck.id) ?? 0, 'card')}</span>
-                </span>
-              </label>
-            ))}
-          </fieldset>
+          <PickList
+            title="Decks"
+            noun="deck"
+            items={d.decks.map((deck) => ({
+              key: deck.id,
+              label: deck.name,
+              count: d.perDeck.get(deck.id) ?? 0,
+            }))}
+            chosen={deckIds}
+            onChange={setDeckIds}
+          />
           {d.tags.length > 0 && (
-            <fieldset class="choice-group share-pick">
-              <legend>Tags</legend>
-              {d.tags.map(([tag, n]) => (
-                <label key={tag} class="check">
-                  <input
-                    type="checkbox"
-                    checked={tags.has(tag)}
-                    onChange={(e) => {
-                      setTags(toggle(tags, tag, e.currentTarget.checked));
-                    }}
-                  />
-                  <span>
-                    #{tag} <span class="small muted">· {plural(n, 'card')}</span>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
+            <PickList
+              title="Tags"
+              noun="tag"
+              items={d.tags.map(([tag, n]) => ({ key: tag, label: `#${tag}`, count: n }))}
+              chosen={tags}
+              onChange={setTags}
+            />
           )}
           <p class="small" aria-live="polite">
             {chosen === 0 ? 'Pick at least one deck or tag.' : `${plural(chosen, 'card')} chosen.`}
@@ -147,5 +124,120 @@ export function SharePanel() {
         />
       </div>
     </section>
+  );
+}
+
+/** Lists longer than this fold up and get a search box. */
+const LONG_LIST = 8;
+
+interface PickItem {
+  key: string;
+  label: string;
+  count: number;
+}
+
+/**
+ * Checkboxes for decks or tags, built for long lists too: the heading folds it up and says
+ * how many are chosen. Lists longer than LONG_LIST start folded, with a search box and
+ * "Select all" / "Clear" for whatever the search shows. The list itself scrolls.
+ */
+function PickList({
+  title,
+  noun,
+  items,
+  chosen,
+  onChange,
+}: {
+  title: string;
+  noun: string;
+  items: readonly PickItem[];
+  chosen: ReadonlySet<string>;
+  onChange: (next: ReadonlySet<string>) => void;
+}) {
+  const long = items.length > LONG_LIST;
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLocaleLowerCase();
+  const shown = q ? items.filter((i) => i.label.toLocaleLowerCase().includes(q)) : items;
+  const picked = items.filter((i) => chosen.has(i.key)).length;
+
+  const set = (keys: readonly string[], on: boolean) => {
+    const next = new Set(chosen);
+    for (const k of keys) {
+      if (on) next.add(k);
+      else next.delete(k);
+    }
+    onChange(next);
+  };
+
+  return (
+    <details class="fold share-fold" open={!long}>
+      <summary>
+        <h3>{title}</h3>
+        <span class="fold-count muted small">
+          {picked} of {items.length} chosen
+        </span>
+      </summary>
+      {long && (
+        <div class="share-tools">
+          <input
+            type="search"
+            value={query}
+            placeholder={`Find a ${noun}`}
+            aria-label={`Find a ${noun}`}
+            onInput={(e) => {
+              setQuery(e.currentTarget.value);
+            }}
+          />
+          <div class="row">
+            <button
+              type="button"
+              disabled={shown.length === 0}
+              onClick={() => {
+                set(
+                  shown.map((i) => i.key),
+                  true,
+                );
+              }}
+            >
+              {q ? 'Select these' : 'Select all'}
+            </button>
+            <button
+              type="button"
+              disabled={picked === 0}
+              onClick={() => {
+                set(
+                  (q ? shown : items).map((i) => i.key),
+                  false,
+                );
+              }}
+            >
+              {q ? 'Clear these' : 'Clear'}
+            </button>
+          </div>
+        </div>
+      )}
+      <fieldset class={long ? 'choice-group share-pick long' : 'choice-group share-pick'}>
+        <legend class="sr-only">{title}</legend>
+        {shown.length === 0 && (
+          <p class="small muted">
+            No {noun} matches “{query.trim()}”.
+          </p>
+        )}
+        {shown.map((item) => (
+          <label key={item.key} class="check">
+            <input
+              type="checkbox"
+              checked={chosen.has(item.key)}
+              onChange={(e) => {
+                set([item.key], e.currentTarget.checked);
+              }}
+            />
+            <span>
+              {item.label} <span class="small muted">· {plural(item.count, 'card')}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+    </details>
   );
 }
