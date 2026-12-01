@@ -13,11 +13,17 @@ import { setPendingImport } from './pending';
 export function ImportBackupButton({
   back,
   primary = false,
+  label = 'Import a backup…',
+  source = 'backup',
   onError,
 }: {
   /** Where the Import page's Cancel and "Back to" link go. */
   back: { path: string; label: string };
   primary?: boolean;
+  /** The button's text (the file is read the same way whatever it says). */
+  label?: string;
+  /** What kind of file the student is choosing (it sets the Import page's title). */
+  source?: 'backup' | 'shared';
   onError: (message: string | null) => void;
 }) {
   const [busy, setBusy] = useState(false);
@@ -34,7 +40,7 @@ export function ImportBackupButton({
         onError(`This file can't be imported. ${result.errors.join(' ')}`);
         return;
       }
-      setPendingImport({ backup: result.backup, source: 'backup', label: file.name.slice(0, 100), back });
+      setPendingImport({ backup: result.backup, source, label: file.name.slice(0, 100), back });
       navigate('/import');
     } catch (err) {
       onError(errorMessage(err));
@@ -45,7 +51,7 @@ export function ImportBackupButton({
 
   return (
     <label class={primary ? 'button primary' : 'button'}>
-      <Icon name="upload" /> Import a backup…
+      <Icon name="upload" /> {label}
       <input
         type="file"
         accept=".json,.gz,application/json,application/gzip,application/x-gzip"

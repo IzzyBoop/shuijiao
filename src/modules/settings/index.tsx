@@ -21,6 +21,7 @@ import { useAsync } from '../../core/ui/useAsync';
 import { AudioCheck } from './AudioCheck';
 import { ImportPage } from './ImportPage';
 import { BackupPanel } from './BackupPanel';
+import { SharePanel } from './SharePanel';
 import { UndoLast } from './UndoLast';
 import { requestPersistentStorage } from '../../core/db/persist';
 import { problemFrom, ProblemNotice, type Problem } from '../../core/ui/problem';
@@ -498,6 +499,7 @@ function SettingsPage() {
         <VoicePanel />
         <StudyPanel />
         <BackupPanel />
+        <SharePanel />
         <StoragePanel />
       </div>
     </>

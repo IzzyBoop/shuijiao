@@ -507,6 +507,90 @@ test('backup: export, erase, import restores cards', async ({ page }, testInfo) 
   await expect(page.getByText('銀行')).toBeVisible();
 });
 
+test('share cards: pick decks and tags, download just those, and import them elsewhere', async ({
+  page,
+}, testInfo) => {
+  const now = 1_763_287_200_000;
+  const deck = (id: string, name: string) => ({ id, name, createdAt: now, updatedAt: now, deleted: 0 });
+  const card = (id: string, deckId: string, t: string, tags: string[] = []) => ({
+    id,
+    deckId,
+    kind: 'word',
+    traditional: t,
+    simplified: t,
+    pinyin: 'x',
+    meaning: 'y',
+    notes: 'a private note',
+    tags,
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  });
+  const mine = testInfo.outputPath('mine.json');
+  await writeFile(
+    mine,
+    JSON.stringify({
+      format: 'shuijiao-backup',
+      version: 1,
+      exportedAt: now,
+      decks: [deck('l1', 'Lesson 1'), deck('l2', 'Lesson 2'), deck('l3', 'Lesson 3')],
+      cards: [
+        card('a', 'l1', '你', ['food']),
+        card('b', 'l1', '我'),
+        card('c', 'l2', '吃', ['food']),
+        card('d', 'l2', '他'),
+        card('e', 'l3', '好'),
+      ],
+      templates: [],
+      reviewStates: [],
+      reviewLogs: [],
+      links: [],
+    }),
+  );
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(mine);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 5 new cards/)).toBeVisible();
+
+  await page.goto('./#/settings');
+  const share = page.locator('section#share');
+  await expect(share.getByRole('button', { name: 'Download shared cards' })).toBeDisabled();
+  await share
+    .getByRole('group', { name: 'Decks' })
+    .getByLabel(/Lesson 1/)
+    .check();
+  await share.getByRole('group', { name: 'Tags' }).getByLabel(/#food/).check();
+  await expect(share).toContainText('3 cards chosen.'); // 你 我 from Lesson 1, 吃 by its tag; 你 once
+  const download = page.waitForEvent('download');
+  await share.getByRole('button', { name: 'Download shared cards' }).click();
+  const file = testInfo.outputPath('shared.json.gz');
+  await (await download).saveAs(file);
+  await expect(share).toContainText('Downloaded 3 cards');
+
+  const { gunzipSync } = await import('node:zlib');
+  const shared = JSON.parse(gunzipSync(await readFile(file)).toString('utf8')) as {
+    decks: { name: string }[];
+    cards: { traditional: string; notes: string }[];
+    reviewStates: unknown[];
+    reviewLogs: unknown[];
+  };
+  expect(shared.cards.map((c) => c.traditional).sort()).toEqual(['你', '吃', '我'].sort());
+  expect(shared.decks.map((d) => d.name).sort()).toEqual(['Lesson 1', 'Lesson 2']);
+  expect(shared.cards.every((c) => c.notes === '')).toBe(true);
+  expect(shared.reviewStates).toEqual([]);
+  expect(shared.reviewLogs).toEqual([]);
+
+  // Someone else (here: the same browser, emptied) imports the file.
+  await page.getByText('Erase all study data').click();
+  await page.getByLabel('Type ERASE to confirm').fill('ERASE');
+  await page.getByRole('button', { name: 'Erase everything' }).click();
+  await expect(page.getByText('All study data in this browser was erased.')).toBeVisible();
+  await page.getByLabel('Import shared cards…').setInputFiles(file);
+  await expect(page.getByRole('heading', { name: 'Import shared cards' })).toBeVisible();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 3 new cards/)).toBeVisible();
+});
+
 test('an import or an erase can be undone', async ({ page }, testInfo) => {
   await addCard(page, '银行');
   const now = 1_763_287_200_000;
@@ -562,6 +646,57 @@ test('an import or an erase can be undone', async ({ page }, testInfo) => {
   await expect(page.getByText('Everything is back as it was before.')).toBeVisible();
   await page.goto('./#/cards');
   await expect(page.getByText('銀行')).toBeVisible();
+});
+
+test('the list of decks on the Study page folds up and stays as you left it', async ({ page }, testInfo) => {
+  const now = 1_763_287_200_000;
+  const deck = (id: string, name: string) => ({ id, name, createdAt: now, updatedAt: now, deleted: 0 });
+  const card = (id: string, deckId: string, t: string) => ({
+    id,
+    deckId,
+    kind: 'word',
+    traditional: t,
+    simplified: t,
+    pinyin: 'x',
+    meaning: 'y',
+    notes: '',
+    tags: [],
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  });
+  const file = testInfo.outputPath('decks.json');
+  await writeFile(
+    file,
+    JSON.stringify({
+      format: 'shuijiao-backup',
+      version: 1,
+      exportedAt: now,
+      decks: [deck('l1', 'Lesson 1'), deck('l2', 'Lesson 2')],
+      cards: [card('a', 'l1', '你'), card('b', 'l2', '好')],
+      templates: [],
+      reviewStates: [],
+      reviewLogs: [],
+      links: [],
+    }),
+  );
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(file);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 2 new cards/)).toBeVisible();
+
+  await page.goto('./#/');
+  const decks = page.locator('section.panel', { has: page.getByRole('heading', { name: 'Decks' }) });
+  const lesson1 = decks.getByText('Lesson 1');
+  await expect(lesson1).toBeVisible(); // open at first
+  await decks.getByRole('heading', { name: 'Decks' }).click();
+  await expect(lesson1).toBeHidden();
+  await expect(decks).toContainText('3 decks'); // Lesson 1, Lesson 2, and My cards
+  await page.reload();
+  await expect(decks.getByRole('heading', { name: 'Decks' })).toBeVisible();
+  await expect(lesson1).toBeHidden(); // still folded
+  await decks.getByRole('heading', { name: 'Decks' }).click();
+  await expect(lesson1).toBeVisible();
 });
 
 test('import lets you keep the original decks or put everything in My cards', async ({ page }, testInfo) => {
@@ -2147,6 +2282,12 @@ test('the character style applies in Classic and 墨 Ink; Ink decoration stays s
   // Ink's logo and background character are serif whatever the choice.
   await style.selectOption('sans');
   expect(await fontOf('main', '::before')).toContain('Songti TC');
+  // One outline around the whole background character, even in fonts built from overlapping
+  // strokes (Windows): drawn under a fill of the page colour.
+  const paintOrder = await page
+    .locator('main')
+    .evaluate((main) => getComputedStyle(main, '::before').paintOrder);
+  expect(paintOrder).toMatch(/^stroke( fill)?$/); // browsers shorten "stroke fill" to "stroke"
   expect(await fontOf('.brand-mark', '::before')).toContain('Songti TC');
 });
 

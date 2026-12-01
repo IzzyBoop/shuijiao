@@ -7,8 +7,8 @@ import type { Backup } from '../db/backup-schema';
  */
 export interface PendingImport {
   backup: Backup;
-  /** A student's own backup file, or the course cards published on the site. */
-  source: 'backup' | 'course';
+  /** A backup file, a shared-cards file (Settings → Share cards), or the course cards. */
+  source: 'backup' | 'shared' | 'course';
   /** Shown beside the page title: the file name, or when the course cards were updated. */
   label: string;
   /** Where Cancel and the "Back to" link on the Import page go. */

@@ -24,6 +24,12 @@ type DuplicateMode = DuplicateChoice | 'choose';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+const TITLE = {
+  backup: 'Import a backup',
+  shared: 'Import shared cards',
+  course: 'Import the course cards',
+} as const;
+
 export function ImportPage() {
   const pending = getPendingImport();
   const [done, setDone] = useState<{ result: ImportPreview; back: PendingImport['back'] } | null>(null);
@@ -164,7 +170,7 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
   return (
     <>
       <div class="page-head">
-        <h1>{source === 'course' ? 'Import the course cards' : 'Import a backup'}</h1>
+        <h1>{TITLE[source]}</h1>
         <span class="badge truncate">{label}</span>
       </div>
 

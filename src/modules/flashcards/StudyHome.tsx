@@ -15,6 +15,7 @@ import { CourseBanner } from '../course/CourseBanner';
 import { LoadError } from '../../core/ui/LoadError';
 import { reportProblemUrl } from '../../core/report';
 import { ExternalLink } from '../../core/ui/ExternalLink';
+import { updateStudyPrefs, useStudyPrefs } from '../../core/study-prefs';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -32,6 +33,7 @@ export function StudyHome() {
     return { all, perDeck, perTag, lastBackup, decks };
   }, []);
 
+  const prefs = useStudyPrefs();
   const [importError, setImportError] = useState<string | null>(null);
   const [backupSnoozed, setBackupSnoozed] = useState(() => backupReminderSnoozed());
 
@@ -154,34 +156,48 @@ export function StudyHome() {
 
       {perDeck.length > 1 && (
         <section class="panel">
-          <h2>Decks</h2>
-          <ul class="list">
-            {perDeck.map(({ deck, session }) => {
-              const c = countQueue(session.queue);
-              return (
-                <li key={deck.id} class="deck-row">
-                  <div class="grow">
-                    <div class="truncate">{deck.name}</div>
-                    <div class="muted small">
-                      {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
+          <details
+            class="fold"
+            open={prefs.decksOpen}
+            onToggle={(e) => {
+              const open = e.currentTarget.open;
+              if (open !== prefs.decksOpen) updateStudyPrefs({ decksOpen: open });
+            }}
+          >
+            <summary>
+              <h2>Decks</h2>
+              {!prefs.decksOpen && (
+                <span class="fold-count muted small">{plural(perDeck.length, 'deck')}</span>
+              )}
+            </summary>
+            <ul class="list">
+              {perDeck.map(({ deck, session }) => {
+                const c = countQueue(session.queue);
+                return (
+                  <li key={deck.id} class="deck-row">
+                    <div class="grow">
+                      <div class="truncate">{deck.name}</div>
+                      <div class="muted small">
+                        {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
+                      </div>
                     </div>
-                  </div>
-                  <div class="row">
-                    <a class="button" href={href(`/cards/deck/${deck.id}`)}>
-                      Cards
-                    </a>
-                    <a class="button" href={href(`/browse/${deck.id}`)}>
-                      Flip through
-                    </a>
-                    {/* With nothing due, the session page offers to study ahead. */}
-                    <a class="button" href={href(`/review/${deck.id}`)}>
-                      Study
-                    </a>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    <div class="row">
+                      <a class="button" href={href(`/cards/deck/${deck.id}`)}>
+                        Cards
+                      </a>
+                      <a class="button" href={href(`/browse/${deck.id}`)}>
+                        Flip through
+                      </a>
+                      {/* With nothing due, the session page offers to study ahead. */}
+                      <a class="button" href={href(`/review/${deck.id}`)}>
+                        Study
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
         </section>
       )}
 

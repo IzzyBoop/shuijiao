@@ -159,6 +159,9 @@
 [data-style='ink'] .dialog h2::before {
   content: none;
 }
+[data-style='ink'] .fold[open] > summary {
+  margin-bottom: 18px;
+}
 
 [data-style='ink'] h3,
 [data-style='ink'] .field-label,
@@ -446,14 +449,21 @@
     z-index: -1;
     pointer-events: none;
     font: 900 min(46vw, 640px) / 1 var(--font-hant-serif); /* always serif */
-    color: transparent;
-    -webkit-text-stroke: 1px var(--border);
+    /* One clean outline around the whole character, whatever the font. Many fonts (Windows'
+       MingLiU, our own Noto Serif) build a character from overlapping strokes, and a plain
+       outline would trace every stroke separately. So: the outline is drawn first, twice as
+       thick, then the character is filled with the page colour on top, hiding the half of it
+       that falls inside, lines between strokes included. (The paper grain sits above all this.) */
+    color: var(--bg);
+    -webkit-text-stroke: 2px var(--border);
+    paint-order: stroke fill;
   }
 }
 
 /* ---------- Footer ---------- */
 
 [data-style='ink'] .footer {
+  position: relative; /* above <main>, so the filled ornament never covers the footer */
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   border-top: 1px solid var(--border);

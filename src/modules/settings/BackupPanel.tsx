@@ -8,21 +8,8 @@ import { reportProblemUrl } from '../../core/report';
 import { ExternalLink } from '../../core/ui/ExternalLink';
 import { Icon } from '../../core/ui/Icon';
 import { useAsync } from '../../core/ui/useAsync';
+import { downloadBlob } from '../../core/ui/download';
 import { problemFrom } from '../../core/ui/problem';
-
-function downloadBlob(blob: Blob, fileName: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  a.rel = 'noopener';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  window.setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 1000);
-}
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -117,6 +104,10 @@ export function BackupPanel() {
       <p class="muted">
         Your cards live only in this browser. Download a backup now and then, and use it to move your cards to
         another device. {lastText}
+      </p>
+      <p class="small muted">
+        A backup is everything: all your cards and notes, your study progress, and your settings. It's for
+        you. To give some cards to someone else, use Share cards on this page instead.
       </p>
       {status && (
         <div class={`notice ${status.kind}`} role="status">

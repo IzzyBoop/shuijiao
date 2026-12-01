@@ -9,6 +9,21 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **Share cards** (Settings). Download a file of just some of your cards to give to a
+  classmate, a friend, or your teacher: pick decks, tags, or both, and a card goes in if it's in
+  any deck or has any tag you picked, once. It holds only the cards and their deck names, not your
+  notes or study progress. Whoever gets it adds them with **Import shared cards**; cards they
+  already have aren't added twice. Settings now explains how this differs from a backup.
+- **The list of decks on the Study page folds up.** Tap the Decks heading; it stays as you left
+  it.
+
+### Fixed
+
+- **墨 Ink's background characters on Windows** are one clean outline again, not a jumble of
+  overlapping strokes.
+
 ## [2026.11.22] - 2026-11-22
 
 ### Changed

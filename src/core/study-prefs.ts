@@ -28,6 +28,8 @@ export interface StudyPrefs {
   /** Whether the stroke order section is open (it stays as the student left it). */
   strokesOpen: boolean;
   strokeSpeed: StrokeSpeed;
+  /** Whether the list of decks on the Study page is open (it stays as the student left it). */
+  decksOpen: boolean;
 }
 
 export const STROKE_SPEEDS = ['slow', 'normal', 'fast'] as const;
@@ -56,6 +58,7 @@ function load(): StudyPrefs {
     showStrokes: readPref('study.showStrokes', true, isBoolean),
     strokesOpen: readPref('study.strokesOpen', false, isBoolean),
     strokeSpeed: readPref('study.strokeSpeed', 'normal', isOneOf(STROKE_SPEEDS)),
+    decksOpen: readPref('study.decksOpen', true, isBoolean),
   };
 }
 
