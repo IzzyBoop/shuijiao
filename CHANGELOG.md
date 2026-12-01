@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-01
+
 ### Added
 
 - **Share cards** (Settings). Download a file of just some of your cards to give to a
