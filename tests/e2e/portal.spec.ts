@@ -766,6 +766,116 @@ test('the list of decks on the Study page folds up and stays as you left it', as
   await expect(lesson1).toBeVisible();
 });
 
+/** A backup file with `n` decks, "Deck 1" to "Deck n", one card each, tagged "tag 1" to "tag n". */
+async function manyDecks(n: number, path: string) {
+  const now = 1_763_287_200_000;
+  const decks = Array.from({ length: n }, (_, i) => ({
+    id: `d${i}`,
+    name: `Deck ${i + 1}`,
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  }));
+  const cards = decks.map((d, i) => ({
+    id: `c${i}`,
+    deckId: d.id,
+    kind: 'word',
+    traditional: String.fromCodePoint(0x4e00 + i * 7),
+    simplified: String.fromCodePoint(0x4e00 + i * 7),
+    pinyin: 'x',
+    meaning: 'y',
+    notes: '',
+    tags: [`tag ${i + 1}`],
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  }));
+  await writeFile(
+    path,
+    JSON.stringify({
+      format: 'shuijiao-backup',
+      version: 1,
+      exportedAt: now,
+      decks,
+      cards,
+      templates: [],
+      reviewStates: [],
+      reviewLogs: [],
+      links: [],
+    }),
+  );
+}
+
+test('the Study page lists decks and tags 10 at a time, with a search, and folds the tags too', async ({
+  page,
+}, testInfo) => {
+  const file = testInfo.outputPath('many.json');
+  await manyDecks(23, file);
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(file);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 23 new cards/)).toBeVisible();
+
+  await page.goto('./#/');
+  const decks = page.locator('section#deck-list');
+  await expect(decks.locator('.deck-row')).toHaveCount(10);
+  await expect(decks).toContainText('1–10 of 24'); // 23 decks and My cards
+  await decks
+    .getByRole('navigation', { name: 'Decks pages', exact: true })
+    .getByRole('button', { name: 'Next →' })
+    .click();
+  await expect(decks).toContainText('11–20 of 24');
+  await decks.getByLabel('Find a deck').fill('deck 2');
+  await expect(decks.locator('.deck-row')).toHaveCount(5); // Deck 2, 20, 21, 22, 23
+  await decks.getByLabel('Find a deck').fill('nothing like this');
+  await expect(decks).toContainText('No deck matches');
+
+  const tags = page.locator('section#tag-list');
+  await expect(tags.locator('.deck-row')).toHaveCount(10);
+  await tags.getByLabel('Find a tag').fill('tag 7');
+  await expect(tags.locator('.deck-row')).toHaveCount(1);
+  await tags.getByRole('heading', { name: 'Tags' }).click();
+  await expect(tags.locator('.deck-row')).toBeHidden();
+  await expect(tags).toContainText('23 tags');
+  await page.reload();
+  await expect(page.locator('section#tag-list')).toContainText('23 tags'); // still folded
+});
+
+test('several decks can be deleted at once, moving their cards to a deck you keep', async ({
+  page,
+}, testInfo) => {
+  const file = testInfo.outputPath('many.json');
+  await manyDecks(3, file);
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(file);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByText(/Imported: 3 new cards/)).toBeVisible();
+
+  await page.goto('./#/decks');
+  const remove = page.getByRole('button', { name: 'Delete selected…' });
+  await expect(remove).toBeDisabled();
+  await page.getByRole('button', { name: 'Select all' }).click();
+  await expect(remove).toBeDisabled(); // at least one deck must stay
+  await expect(page.getByText('You need to keep at least one deck')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.getByLabel('Select Deck 1').check();
+  await page.getByLabel('Select Deck 2').check();
+  await expect(page.getByText('2 of 4 selected')).toBeVisible();
+  await remove.click();
+
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Delete 2 decks?' })).toBeVisible();
+  await expect(dialog).toContainText('“Deck 1”, “Deck 2”.');
+  await expect(dialog).toContainText('Together they have 2 cards.');
+  await dialog.getByLabel('Deck to move the cards to').selectOption({ label: 'Deck 3' });
+  await dialog.getByRole('button', { name: 'Delete 2 decks' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('.list li')).toHaveCount(2); // Deck 3 and My cards
+  await expect(page.getByRole('link', { name: 'Deck 3' }).locator('..').locator('..')).toContainText(
+    '3 cards',
+  );
+});
+
 test('import lets you keep the original decks or put everything in My cards', async ({ page }, testInfo) => {
   const now = 1_763_287_200_000;
   const deck = (id: string, name: string) => ({ id, name, createdAt: now, updatedAt: now, deleted: 0 });

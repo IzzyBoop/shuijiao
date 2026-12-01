@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { compareNames } from '../../core/format';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { store } from '../../core/db/store';
 import { deckNameKey, LIMITS, newId, type Card, type CardKind, type Deck } from '../../core/db/model';
@@ -45,7 +46,7 @@ export function CardEditForm({
   // Decks made here are added straight away, before the caller's list catches up.
   const [created, setCreated] = useState<Deck[]>([]);
   const deckList = [...decks, ...created.filter((c) => !decks.some((d) => d.id === c.id))].sort((a, b) =>
-    a.name.localeCompare(b.name),
+    compareNames(a.name, b.name),
   );
   /** The name being typed for a new deck; null when the deck dropdown is showing. */
   const [newDeck, setNewDeck] = useState<string | null>(null);

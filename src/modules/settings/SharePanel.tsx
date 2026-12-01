@@ -3,7 +3,7 @@ import { encodeBackupFile, formatSize } from '../../core/db/backup-file';
 import { parseBackup } from '../../core/db/backup-schema';
 import { cardsToShare, shareFile } from '../../core/db/share';
 import { store } from '../../core/db/store';
-import { localDateStamp } from '../../core/format';
+import { localDateStamp, compareNames } from '../../core/format';
 import { ImportBackupButton } from '../../core/import/ImportBackupButton';
 import { downloadBlob } from '../../core/ui/download';
 import { Icon } from '../../core/ui/Icon';
@@ -25,7 +25,7 @@ export function SharePanel() {
       perDeck.set(c.deckId, (perDeck.get(c.deckId) ?? 0) + 1);
       for (const t of c.tags) perTag.set(t, (perTag.get(t) ?? 0) + 1);
     }
-    const tags = [...perTag].sort(([a], [b]) => a.localeCompare(b));
+    const tags = [...perTag].sort(([a], [b]) => compareNames(a, b));
     return { decks: decks.filter((d) => perDeck.has(d.id)), cards, perDeck, tags };
   }, []);
   const [deckIds, setDeckIds] = useState<ReadonlySet<string>>(new Set());

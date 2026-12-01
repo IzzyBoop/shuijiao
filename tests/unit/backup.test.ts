@@ -576,6 +576,30 @@ describe('LocalStudyStore deck deletion', () => {
     await expect(store.deleteDeck('l1', 'no-such-deck')).rejects.toThrow(/another deck/);
   });
 
+  it('deletes several decks at once, moving their cards to a deck that stays', async () => {
+    const store = new LocalStudyStore(new PortalDB(`test-${crypto.randomUUID()}`));
+    await store.saveDeck(deck('l1', 'Lesson 1', 5));
+    await store.saveDeck(deck('l2', 'Lesson 2', 6));
+    await store.saveCard(card({ id: 'a', deckId: 'l1' }));
+    await store.saveCard(card({ id: 'b', deckId: 'l2' }));
+    await store.deleteDecks(['l1', 'l2'], DEFAULT_DECK_ID);
+    expect((await store.listDecks()).map((d) => d.id)).toEqual([DEFAULT_DECK_ID]);
+    expect((await store.listCards()).map((c) => c.deckId)).toEqual([DEFAULT_DECK_ID, DEFAULT_DECK_ID]);
+  });
+
+  it('deletes several decks with their cards, or none if that would leave no deck', async () => {
+    const store = new LocalStudyStore(new PortalDB(`test-${crypto.randomUUID()}`));
+    await store.saveDeck(deck('l1', 'Lesson 1', 5));
+    await store.saveCard(card({ id: 'a', deckId: 'l1' }));
+    await expect(store.deleteDecks(['l1', DEFAULT_DECK_ID])).rejects.toThrow(/at least one deck/);
+    await expect(store.deleteDecks(['l1'], 'l1')).rejects.toThrow(/another deck/);
+    expect(await store.countCards()).toBe(1); // nothing happened
+    await store.saveDeck(deck('l2', 'Lesson 2', 6));
+    await store.deleteDecks(['l1', DEFAULT_DECK_ID]);
+    expect((await store.listDecks()).map((d) => d.id)).toEqual(['l2']);
+    expect(await store.countCards()).toBe(0);
+  });
+
   it('"keep" restores a deleted deck from the file and sends deckless cards to My cards', async () => {
     const store = new LocalStudyStore(new PortalDB(`test-${crypto.randomUUID()}`));
     await store.saveDeck(deck('l1', 'Lesson 1', 5));

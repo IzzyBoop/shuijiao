@@ -21,3 +21,8 @@ export function localDateStamp(date: Date = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
+
+/** Sorts names as people expect: "Lesson 2" before "Lesson 10". */
+export function compareNames(a: string, b: string): number {
+  return a.localeCompare(b, undefined, { numeric: true });
+}

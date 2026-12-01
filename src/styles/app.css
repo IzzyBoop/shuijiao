@@ -1864,6 +1864,9 @@ button.version:hover {
   cursor: pointer;
   list-style: none;
 }
+.fold-search {
+  margin-bottom: 10px;
+}
 .fold > summary::-webkit-details-marker {
   display: none;
 }
@@ -1919,4 +1922,10 @@ button.version:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
+}
+
+/* Decks page: "2 of 9 selected · Select all · Clear · Delete selected…" above the list. */
+.bulk-bar {
+  flex-wrap: wrap;
+  gap: 8px;
 }

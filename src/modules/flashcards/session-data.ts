@@ -1,4 +1,5 @@
 import { store } from '../../core/db/store';
+import { compareNames } from '../../core/format';
 import type { Card, Template } from '../../core/db/model';
 import { buildQueue, startOfStudyDay, type QueueItem } from '../../core/srs/queue';
 import { getStudyPrefs } from '../../core/study-prefs';
@@ -72,7 +73,7 @@ export async function loadOverview(
       else byTag.set(tag, [card]);
     }
   }
-  const tags = [...byTag.keys()].sort((a, b) => a.localeCompare(b));
+  const tags = [...byTag.keys()].sort(compareNames);
   return {
     all: session(cards),
     perDeck: new Map([...byDeck].map(([id, deckCards]) => [id, session(deckCards)])),

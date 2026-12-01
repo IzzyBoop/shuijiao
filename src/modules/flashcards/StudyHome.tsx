@@ -16,6 +16,8 @@ import { LoadError } from '../../core/ui/LoadError';
 import { reportProblemUrl } from '../../core/report';
 import { ExternalLink } from '../../core/ui/ExternalLink';
 import { updateStudyPrefs, useStudyPrefs } from '../../core/study-prefs';
+import { LIST_PAGE, Pager, usePaging } from '../../core/ui/Pager';
+import type { ComponentChildren, VNode } from 'preact';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -155,84 +157,84 @@ export function StudyHome() {
       )}
 
       {perDeck.length > 1 && (
-        <section class="panel">
-          <details
-            class="fold"
-            open={prefs.decksOpen}
-            onToggle={(e) => {
-              const open = e.currentTarget.open;
-              if (open !== prefs.decksOpen) updateStudyPrefs({ decksOpen: open });
-            }}
-          >
-            <summary>
-              <h2>Decks</h2>
-              {!prefs.decksOpen && (
-                <span class="fold-count muted small">{plural(perDeck.length, 'deck')}</span>
-              )}
-            </summary>
-            <ul class="list">
-              {perDeck.map(({ deck, session }) => {
-                const c = countQueue(session.queue);
-                return (
-                  <li key={deck.id} class="deck-row">
-                    <div class="grow">
-                      <div class="truncate">{deck.name}</div>
-                      <div class="muted small">
-                        {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
-                      </div>
-                    </div>
-                    <div class="row">
-                      <a class="button" href={href(`/cards/deck/${deck.id}`)}>
-                        Cards
-                      </a>
-                      <a class="button" href={href(`/browse/${deck.id}`)}>
-                        Flip through
-                      </a>
-                      {/* With nothing due, the session page offers to study ahead. */}
-                      <a class="button" href={href(`/review/${deck.id}`)}>
-                        Study
-                      </a>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
-        </section>
+        <FoldList
+          title="Decks"
+          noun="deck"
+          items={perDeck}
+          name={({ deck }) => deck.name}
+          open={prefs.decksOpen}
+          onToggle={(open) => {
+            updateStudyPrefs({ decksOpen: open });
+          }}
+        >
+          {({ deck, session }) => {
+            const c = countQueue(session.queue);
+            return (
+              <li key={deck.id} class="deck-row">
+                <div class="grow">
+                  <div class="truncate">{deck.name}</div>
+                  <div class="muted small">
+                    {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
+                  </div>
+                </div>
+                <div class="row">
+                  <a class="button" href={href(`/cards/deck/${deck.id}`)}>
+                    Cards
+                  </a>
+                  <a class="button" href={href(`/browse/${deck.id}`)}>
+                    Flip through
+                  </a>
+                  {/* With nothing due, the session page offers to study ahead. */}
+                  <a class="button" href={href(`/review/${deck.id}`)}>
+                    Study
+                  </a>
+                </div>
+              </li>
+            );
+          }}
+        </FoldList>
       )}
 
       {perTag.length > 0 && (
-        <section class="panel">
-          <h2>Tags</h2>
-          <p class="muted small">
-            Study just the cards with one tag. Add tags to cards when you add or edit them, or several at once
-            on the <a href={href('/cards')}>Cards</a> page.
-          </p>
-          <ul class="list">
-            {perTag.map(({ tag, session }) => {
-              const c = countQueue(session.queue);
-              const slug = tagSlug(tag);
-              return (
-                <li key={tag} class="deck-row">
-                  <div class="grow">
-                    <div class="truncate">#{tag}</div>
-                    <div class="muted small">
-                      {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
-                    </div>
+        <FoldList
+          title="Tags"
+          noun="tag"
+          items={perTag}
+          name={({ tag }) => tag}
+          open={prefs.tagsOpen}
+          onToggle={(open) => {
+            updateStudyPrefs({ tagsOpen: open });
+          }}
+          intro={
+            <p class="muted small">
+              Study just the cards with one tag. Add tags to cards when you add or edit them, or several at
+              once on the <a href={href('/cards')}>Cards</a> page.
+            </p>
+          }
+        >
+          {({ tag, session }) => {
+            const c = countQueue(session.queue);
+            const slug = tagSlug(tag);
+            return (
+              <li key={tag} class="deck-row">
+                <div class="grow">
+                  <div class="truncate">#{tag}</div>
+                  <div class="muted small">
+                    {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
                   </div>
-                  <div class="row">
-                    <a class="button" href={href(`/browse/tag/${slug}`)} aria-label={`Flip through #${tag}`}>
-                      Flip through
-                    </a>
-                    <a class="button" href={href(`/review/tag/${slug}`)} aria-label={`Study #${tag}`}>
-                      Study
-                    </a>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+                </div>
+                <div class="row">
+                  <a class="button" href={href(`/browse/tag/${slug}`)} aria-label={`Flip through #${tag}`}>
+                    Flip through
+                  </a>
+                  <a class="button" href={href(`/review/tag/${slug}`)} aria-label={`Study #${tag}`}>
+                    Study
+                  </a>
+                </div>
+              </li>
+            );
+          }}
+        </FoldList>
       )}
 
       {all.totalCards > 0 && <ProgressSection decks={decks} />}
@@ -246,5 +248,75 @@ export function StudyHome() {
         <ExternalLink url={reportProblemUrl()}>Report an issue or suggest a feature</ExternalLink>
       </p>
     </>
+  );
+}
+
+/**
+ * A folding panel listing decks or tags: the heading opens and closes it (remembered), and
+ * a long list gets a search box and pages of LIST_PAGE.
+ */
+function FoldList<T>({
+  title,
+  noun,
+  items,
+  name,
+  open,
+  onToggle,
+  intro,
+  children: row,
+}: {
+  title: string;
+  noun: string;
+  items: readonly T[];
+  /** What the search matches against. */
+  name: (item: T) => string;
+  open: boolean;
+  onToggle: (open: boolean) => void;
+  intro?: ComponentChildren;
+  children: (item: T) => VNode;
+}) {
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLocaleLowerCase();
+  const found = q ? items.filter((i) => name(i).toLocaleLowerCase().includes(q)) : items;
+  const paging = usePaging(found, [q], LIST_PAGE);
+  const topId = `${noun}-list`;
+  return (
+    <section class="panel" id={topId}>
+      <details
+        class="fold"
+        open={open}
+        onToggle={(e) => {
+          const now = e.currentTarget.open;
+          if (now !== open) onToggle(now);
+        }}
+      >
+        <summary>
+          <h2>{title}</h2>
+          {!open && <span class="fold-count muted small">{plural(items.length, noun)}</span>}
+        </summary>
+        {intro}
+        {items.length > LIST_PAGE && (
+          <input
+            type="search"
+            class="fold-search"
+            value={query}
+            placeholder={`Find a ${noun}`}
+            aria-label={`Find a ${noun}`}
+            onInput={(e) => {
+              setQuery(e.currentTarget.value);
+            }}
+          />
+        )}
+        <Pager paging={paging} label={`${title} pages`} />
+        {found.length === 0 ? (
+          <p class="small muted">
+            No {noun} matches “{query.trim()}”.
+          </p>
+        ) : (
+          <ul class="list">{paging.shown.map(row)}</ul>
+        )}
+        <Pager paging={paging} label={`${title} pages`} bottom topId={topId} />
+      </details>
+    </section>
   );
 }

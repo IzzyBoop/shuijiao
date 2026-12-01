@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { isPageSize, PAGE_SIZES, updateStudyPrefs, useStudyPrefs } from '../study-prefs';
 
+/** Page size for lists of decks and tags (the Study page, the Decks page). */
+export const LIST_PAGE = 10;
+
 export interface Paging<T> {
   /** The items on the current page. */
   shown: T[];
@@ -10,20 +13,29 @@ export interface Paging<T> {
   /** Index of the first item on the page. */
   start: number;
   setPage: (page: number) => void;
+  /** Items per page. */
+  size: number;
+  /** A set size (the list's own), not the student's choice: no "Show N per page" picker. */
+  fixed: boolean;
 }
 
 /**
- * Splits a list into pages of the student's chosen size (shared by every card list).
+ * Splits a list into pages of the student's chosen size (shared by every card list), or of
+ * `fixedSize` for lists with a size of their own (the decks and tags on the Study page).
  * Goes back to the first page whenever one of `resetOn` changes, e.g. a new search.
  */
-export function usePaging<T>(items: readonly T[], resetOn: readonly unknown[]): Paging<T> {
+export function usePaging<T>(
+  items: readonly T[],
+  resetOn: readonly unknown[],
+  fixedSize?: number,
+): Paging<T> {
   const { pageSize } = useStudyPrefs();
   const [page, setPage] = useState(0);
   useEffect(() => {
     setPage(0);
   }, [...resetOn, pageSize]);
 
-  const size = pageSize === 0 ? Math.max(1, items.length) : pageSize;
+  const size = fixedSize ?? (pageSize === 0 ? Math.max(1, items.length) : pageSize);
   const pages = Math.max(1, Math.ceil(items.length / size));
   // After deleting cards the page may no longer exist: show the last one instead.
   const current = Math.min(page, pages - 1);
@@ -35,6 +47,8 @@ export function usePaging<T>(items: readonly T[], resetOn: readonly unknown[]): 
     total: items.length,
     start,
     setPage,
+    size,
+    fixed: fixedSize !== undefined,
   };
 }
 
@@ -56,9 +70,9 @@ export function Pager<T>({
   topId?: string;
 }) {
   const { pageSize } = useStudyPrefs();
-  const { page, pages, total, start, shown, setPage } = paging;
+  const { page, pages, total, start, shown, setPage, fixed } = paging;
   // Short lists don't need paging at all.
-  if (total <= (PAGE_SIZES[0] as number)) return null;
+  if (total <= (fixed ? paging.size : (PAGE_SIZES[0] as number))) return null;
   if (bottom && pages <= 1) return null;
 
   const go = (next: number) => {
@@ -68,7 +82,7 @@ export function Pager<T>({
 
   return (
     <nav class="pager" aria-label={bottom ? `${label}, bottom` : label}>
-      {!bottom && (
+      {!bottom && !fixed && (
         <label class="pager-size small">
           Show
           <select

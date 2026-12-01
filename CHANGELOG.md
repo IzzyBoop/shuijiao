@@ -17,8 +17,15 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   notes or study progress. Whoever gets it adds them with **Import shared cards**; cards they
   already have aren't added twice. Settings now explains how this differs from a backup.
   Long lists of decks or tags fold up, with a search box and **Select all**.
-- **The list of decks on the Study page folds up.** Tap the Decks heading; it stays as you left
-  it.
+- **The Decks and Tags lists on the Study page fold up.** Tap the heading; each stays as you
+  left it. Long lists show 10 at a time, with a search box.
+- **Delete several decks at once** on the Decks page: tick them, then **Delete selected…**. Their
+  cards move to a deck you keep, or are deleted with them. The Decks page also shows 10 decks at a
+  time, with a search box.
+
+### Changed
+
+- **Decks and tags sort the way you'd expect**: Lesson 2 comes before Lesson 10.
 
 ### Fixed
 

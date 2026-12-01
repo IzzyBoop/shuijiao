@@ -12,7 +12,7 @@ import { errorMessage, useAsync } from '../../core/ui/useAsync';
 import type { AutoFill } from '../../core/lang/autofill';
 import { requestPersistentStorage } from '../../core/db/persist';
 import { isFirefox } from '../../core/notices';
-import { andList } from '../../core/format';
+import { andList, compareNames } from '../../core/format';
 import { Dialog } from '../../core/ui/Dialog';
 import { InfoTip } from '../../core/ui/InfoTip';
 import { cardListPath } from './return-path';
@@ -140,7 +140,7 @@ export function CardEditor({ params }: RouteProps) {
   const deckList = [
     ...(decks.data ?? []),
     ...createdDecks.filter((c) => !(decks.data ?? []).some((d) => d.id === c.id)),
-  ].sort((a, b) => a.name.localeCompare(b.name));
+  ].sort((a, b) => compareNames(a.name, b.name));
   const [newDeckOpen, setNewDeckOpen] = useState(false);
   const [newDeckName, setNewDeckName] = useState('');
   const [newDeckError, setNewDeckError] = useState<ProblemOrText | null>(null);

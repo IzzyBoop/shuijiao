@@ -1,4 +1,5 @@
 import { PortalDB, type UndoInfo } from './database';
+import { compareNames } from '../format';
 import { sameReading } from '../lang/reading';
 import { BACKUP_FORMAT, BACKUP_VERSION, type Backup } from './backup-schema';
 import { builtinTemplates, DEFAULT_DECK_ID, defaultDeck } from './defaults';
@@ -122,6 +123,8 @@ export interface StudyStore {
    * too. The last remaining deck can't be deleted, so every card always has a home.
    */
   deleteDeck(id: string, moveCardsTo?: string): Promise<void>;
+  /** Deletes several decks at once (all or none), moving their cards to `moveCardsTo` or deleting them too. */
+  deleteDecks(ids: readonly string[], moveCardsTo?: string): Promise<void>;
 
   listCards(deckId?: string): Promise<Card[]>;
   getCard(id: string): Promise<Card | undefined>;
@@ -206,7 +209,7 @@ export class LocalStudyStore implements StudyStore {
 
   async listDecks() {
     const decks = live(await this.db.decks.toArray());
-    return decks.sort((a, b) => a.name.localeCompare(b.name));
+    return decks.sort((a, b) => compareNames(a.name, b.name));
   }
   async saveDeck(deck: Deck) {
     const key = deckNameKey(deck.name);
@@ -217,23 +220,30 @@ export class LocalStudyStore implements StudyStore {
     await this.db.decks.put({ ...deck, updatedAt: Date.now() });
   }
   async deleteDeck(id: string, moveCardsTo?: string) {
+    await this.deleteDecks([id], moveCardsTo);
+  }
+  async deleteDecks(ids: readonly string[], moveCardsTo?: string) {
     const now = Date.now();
     await this.db.transaction('rw', this.db.decks, this.db.cards, async () => {
       const remaining = live(await this.db.decks.toArray());
-      if (!remaining.some((d) => d.id === id)) return;
-      if (remaining.length <= 1) {
+      const going = new Set(ids.filter((id) => remaining.some((d) => d.id === id)));
+      if (going.size === 0) return;
+      if (remaining.length - going.size < 1) {
         throw new StudyError('You need at least one deck. Create another deck before deleting this one.');
       }
-      const cards = this.db.cards.where('deckId').equals(id);
+      const cards = this.db.cards.where('deckId').anyOf([...going]);
       if (moveCardsTo !== undefined) {
-        if (moveCardsTo === id || !remaining.some((d) => d.id === moveCardsTo)) {
+        if (going.has(moveCardsTo) || !remaining.some((d) => d.id === moveCardsTo)) {
           throw new StudyError('Choose another deck to move the cards to.');
         }
         await cards.modify({ deckId: moveCardsTo, updatedAt: now });
       } else {
         await cards.modify({ deleted: 1, updatedAt: now });
       }
-      await this.db.decks.update(id, { deleted: 1, updatedAt: now });
+      await this.db.decks
+        .where('id')
+        .anyOf([...going])
+        .modify({ deleted: 1, updatedAt: now });
     });
   }
 
