@@ -404,6 +404,10 @@
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_2_1.mp3"
             },
             {
+              "title": "SAM 2-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_2_2%20.mp3"
+            },
+            {
               "title": "SAM 2-3",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_2_3.mp3"
             }
@@ -477,6 +481,14 @@
             {
               "title": "SAM 3-3",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_3_3.mp3"
+            },
+            {
+              "title": "SAM 1-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_1_4.mp3",
+              "problem": {
+                "kind": "repeat",
+                "note": "This is the same recording as Lesson 1's “SAM 1-4”: Pearson's list points to it here too, so it may not be the audio this lesson needs."
+              }
             }
           ]
         }
@@ -544,6 +556,10 @@
             {
               "title": "SAM 4-2",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_4_2.mp3"
+            },
+            {
+              "title": "SAM 4-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_4_3%20.mp3"
             },
             {
               "title": "SAM 4-4",
@@ -862,6 +878,10 @@
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_2.mp3"
             },
             {
+              "title": "SAM 8-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_3%20.mp3"
+            },
+            {
               "title": "SAM 8-4",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_4.mp3"
             }
@@ -955,7 +975,7 @@
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/107_L10_core_vocab.mp3"
             },
             {
-              "title": "prop nouns",
+              "title": "Prop nouns",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/108_L10_prop_nouns.mp3"
             },
             {
@@ -1184,6 +1204,10 @@
           "name": "Textbook",
           "tracks": [
             {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/13_L13_core%20_vocab.mp3"
+            },
+            {
               "title": "Proper Nouns",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/14_L13_prop_nouns.mp3"
             },
@@ -1385,6 +1409,14 @@
             {
               "title": "SAM 15-1",
               "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_15_1.mp3"
+            },
+            {
+              "title": "SAM 15-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_15_2.mp3",
+              "problem": {
+                "kind": "missing",
+                "note": "Pearson's site lists this track, but the file isn't there, so it can't be played (on their site either)."
+              }
             },
             {
               "title": "SAM 15-3",

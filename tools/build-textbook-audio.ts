@@ -3,14 +3,22 @@
 //   npm run audio
 //
 // Reads the site's list of lessons, then each lesson's two audio pages (textbook and Student
-// Activities Manual), checks that every file is really there, and writes
-// src/content/textbook-audio.json. Only titles and addresses are saved: the audio itself stays on
-// Pearson's site and students' browsers play it from there.
+// Activities Manual), checks every file on Pearson's server, and writes
+// src/content/textbook-audio.json. Only titles and addresses are saved: the audio itself stays
+// on Pearson's site and students' browsers play it from there.
+//
+// Every track Pearson lists is kept, in their order. Their list has mistakes; a track with
+// one gets a `problem` that the Listen page explains in that lesson:
+//  - "missing": the file isn't on their server (in 2026, Lesson 15's SAM 15-2). It can't play.
+//  - "repeat": the same file as an earlier track (in 2026, Lesson 3's "SAM 1-4" is Lesson 1's
+//    SAM 1-4). It plays, but may not be the audio that lesson needs.
+// Some file names have a space in them (SAM 2-2, 4-3 and 8-3 end with one); those play fine
+// once the address is written properly, with %20.
 //
 // Run it by hand when the list needs refreshing; nothing in the build or CI calls it.
 import { writeFile } from 'node:fs/promises';
 import * as v from 'valibot';
-import { TextbookAudioSchema, type TextbookAudio } from '../src/modules/listen/schema.ts';
+import { type Track, TextbookAudioSchema, type TextbookAudio } from '../src/modules/listen/schema.ts';
 
 const OUT = 'src/content/textbook-audio.json';
 const SITE = 'https://media.pearsoncmg.com/alt/mychineselab/chinese_link/level_1/cw/';
@@ -46,6 +54,7 @@ const ENTITIES: Record<string, string> = {
 function decode(text: string): string {
   return text
     .replace(/\\(.)/g, '$1')
+    .replace(/<[^>]+>/g, '')
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
       if (name.startsWith('#x') || name.startsWith('#X'))
         return String.fromCodePoint(parseInt(name.slice(2), 16));
@@ -65,18 +74,35 @@ const lessons = [...index.matchAll(/<option value="Chapter (\d+)">([^<]+)<\/opti
 }));
 if (lessons.length === 0) throw new Error('Found no lessons on the site; has it changed?');
 
-// Each audio page lists its tracks as ['https://…/name-without-.mp3','Title'].
-const TRACK = /\[\s*'(https:\/\/media\.pearsoncmg\.com\/[^'\s]+)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*\]/g;
+// Each audio page lists its tracks in a script, as ['https://…/name-without-.mp3','Title'],
+// and shows them as links (<a class="units">Title</a>). Read the list loosely (either quote,
+// any characters, spaces included), then check it against the links so nothing is missed.
+const ENTRY = /\[\s*(['"])(.*?)\1\s*,\s*(['"])((?:\\.|(?!\3).)*)\3\s*\]/g;
+const LINK = /<a\b[^>]*class="units"[^>]*>([\s\S]*?)<\/a>/g;
 
 const out: TextbookAudio = { book: 'Chinese Link Level 1', source: SITE, lessons: [] };
 for (const lesson of lessons) {
   const nn = String(lesson.chapter).padStart(2, '0');
   const groups = [];
   for (const group of GROUPS) {
-    const page = await get(`${SITE}chapters/ch${nn}/ch${nn}_${group.page}.html`);
-    const tracks = [...page.matchAll(TRACK)].map((m) => {
-      const base = m[1] ?? '';
-      return { title: decode(m[2] ?? ''), url: base.endsWith('.mp3') ? base : `${base}.mp3` };
+    const url = `${SITE}chapters/ch${nn}/ch${nn}_${group.page}.html`;
+    const page = await get(url);
+    const tracks: Track[] = [...page.matchAll(ENTRY)]
+      .filter((m) => (m[2] ?? '').includes('pearsoncmg.com'))
+      .map((m) => {
+        const raw = m[2] ?? '';
+        // new URL() writes spaces as %20 (one file name ends with a space).
+        const address = new URL(/\.mp3$/i.test(raw.trim()) ? raw.trim() : `${raw}.mp3`).href;
+        return { title: decode(m[4] ?? ''), url: address };
+      });
+    const links = [...page.matchAll(LINK)].map((m) => decode(m[1] ?? ''));
+    const same = (a: string, b: string | undefined) => a.toLocaleLowerCase() === b?.toLocaleLowerCase();
+    if (links.length !== tracks.length || links.some((title, i) => !same(title, tracks[i]?.title))) {
+      throw new Error(`${url}: the tracks the page shows don't match the files it lists; has it changed?`);
+    }
+    // Use the name the page shows ("Prop nouns", where the list says "prop nouns").
+    tracks.forEach((t, i) => {
+      t.title = links[i] ?? t.title;
     });
     if (tracks.length > 0) groups.push({ name: group.name, tracks });
   }
@@ -86,43 +112,41 @@ for (const lesson of lessons) {
   );
 }
 
-// Pearson's pages have a few mistakes, so don't show students a track that can only fail or
-// that belongs to another lesson:
-//  - a file listed twice (in 2026, Lesson 3's workbook list repeats Lesson 1's "SAM 1-4"):
-//    keep the first;
-//  - a file that isn't there (in 2026, Lesson 15's "SAM 15-2"): leave it out.
-// Checking uses HEAD requests, a few at a time, so no audio is downloaded.
-const dropped: string[] = [];
-const seen = new Set<string>();
-for (const lesson of out.lessons) {
-  for (const group of lesson.groups) {
-    group.tracks = group.tracks.filter((t) => {
-      if (!seen.has(t.url)) return seen.add(t.url);
-      dropped.push(`${lesson.name}, ${group.name}, "${t.title}": the same file is listed earlier`);
-      return false;
-    });
-  }
-}
-const all = () => out.lessons.flatMap((l) => l.groups.flatMap((g) => g.tracks));
+// Check every file, a few at a time (HEAD requests, so no audio is downloaded).
+const placed = out.lessons.flatMap((l) => l.groups.flatMap((g) => g.tracks.map((t) => ({ l, g, t }))));
 const missing = new Set<string>();
-const listed = all();
-for (let i = 0; i < listed.length; i += 6) {
+for (let i = 0; i < placed.length; i += 6) {
   await Promise.all(
-    listed.slice(i, i + 6).map(async (t) => {
+    placed.slice(i, i + 6).map(async ({ t }) => {
       const res = await fetch(t.url, { method: 'HEAD', headers: HEADERS });
-      if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('audio/')) {
-        missing.add(t.url);
-        dropped.push(`"${t.title}": ${t.url} isn't on Pearson's site (HTTP ${res.status})`);
-      }
+      if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('audio/')) missing.add(t.url);
     }),
   );
 }
-for (const lesson of out.lessons) {
-  for (const group of lesson.groups) group.tracks = group.tracks.filter((t) => !missing.has(t.url));
-  lesson.groups = lesson.groups.filter((g) => g.tracks.length > 0);
+
+const first = new Map<string, string>();
+const problems: string[] = [];
+for (const { l, g, t } of placed) {
+  const where = `${l.name}, ${g.name}, "${t.title}"`;
+  if (missing.has(t.url)) {
+    t.problem = {
+      kind: 'missing',
+      note: "Pearson's site lists this track, but the file isn't there, so it can't be played (on their site either).",
+    };
+    problems.push(`${where}: the file isn't on Pearson's server`);
+    continue;
+  }
+  const earlier = first.get(t.url);
+  if (earlier !== undefined) {
+    t.problem = {
+      kind: 'repeat',
+      note: `This is the same recording as ${earlier}: Pearson's list points to it here too, so it may not be the audio this lesson needs.`,
+    };
+    problems.push(`${where}: the same file as ${earlier}`);
+    continue;
+  }
+  first.set(t.url, `${l.name}'s “${t.title}”`);
 }
-out.lessons = out.lessons.filter((l) => l.groups.length > 0);
-for (const d of dropped) console.warn(`Left out ${d}.`);
 
 const checked = v.safeParse(TextbookAudioSchema, out);
 if (!checked.success) {
@@ -131,6 +155,7 @@ if (!checked.success) {
   process.exit(1);
 }
 await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
+for (const p of problems) console.warn(`Problem: ${p}.`);
 console.log(
-  `Wrote ${OUT}: ${out.lessons.length} lessons, ${all().length} tracks (${dropped.length} left out).`,
+  `Wrote ${OUT}: ${out.lessons.length} lessons, ${placed.length} tracks, ${problems.length} with a problem.`,
 );

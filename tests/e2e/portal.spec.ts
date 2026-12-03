@@ -2678,3 +2678,63 @@ test("Listen: a track that won't load says what to do", async ({ page }) => {
   await expect(player.getByText("Couldn't play this track.")).toHaveCount(0);
   await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(0.3);
 });
+
+test("Listen: sections fold up and stay that way; Pearson's mistakes are explained in their lesson", async ({
+  page,
+}) => {
+  const asked = await fakePearson(page);
+  await page.goto('./#/listen');
+  const lesson = page.getByLabel('Lesson', { exact: true });
+  const issues = page.locator('.listen-issues');
+
+  // Lesson 1 has no problems, so no note.
+  await lesson.selectOption({ label: 'Lesson 1' });
+  await expect(page.getByRole('button', { name: 'Play SAM 1-1', exact: true })).toBeVisible();
+  await expect(issues).toHaveCount(0);
+
+  // Fold the workbook section: its tracks hide, and it says how many there are.
+  await page.locator('summary').filter({ hasText: 'Student Activities Manual' }).click();
+  await expect(page.getByRole('button', { name: 'Play SAM 1-1', exact: true })).toBeHidden();
+  await expect(page.locator('summary').filter({ hasText: 'Student Activities Manual' })).toContainText(
+    '4 tracks',
+  );
+  await expect(page.getByRole('button', { name: 'Play Core Vocabulary', exact: true })).toBeVisible();
+
+  // It stays folded in other lessons and after a reload.
+  await lesson.selectOption({ label: 'Lesson 15' });
+  await expect(page.getByRole('button', { name: /SAM 15-1/ })).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /SAM 15-1/ })).toBeHidden();
+  await expect(issues).toBeHidden(); // inside the folded section
+  await page.locator('summary').filter({ hasText: 'Student Activities Manual' }).click();
+
+  // Lesson 15's SAM 15-2 isn't on Pearson's site: the section says so, and it can't be played.
+  await expect(issues).toHaveCount(1);
+  await expect(issues).toContainText('One track here has a problem');
+  await expect(issues).toContainText("SAM 15-2: Pearson's site lists this track, but the file isn't there");
+  const gone = page.getByRole('button', { name: "SAM 15-2: Not on Pearson's site" });
+  await expect(gone).toBeDisabled();
+
+  // Next goes from SAM 15-1 straight to SAM 15-3.
+  await page.getByRole('button', { name: 'Play SAM 15-1', exact: true }).click();
+  const player = page.getByRole('region', { name: 'Player' });
+  await expect(player.getByText('SAM 15-1', { exact: true })).toBeVisible();
+  await player.getByRole('button', { name: 'Next track' }).click();
+  await expect(player.getByText('SAM 15-3', { exact: true })).toBeVisible();
+  expect(asked.some((u) => u.includes('SAM_15_2'))).toBe(false);
+
+  // Lesson 3's "SAM 1-4" is Lesson 1's recording: it plays, with a note saying so.
+  await lesson.selectOption({ label: 'Lesson 3' });
+  await expect(issues).toHaveCount(1);
+  await expect(issues).toContainText("same recording as Lesson 1's “SAM 1-4”");
+  await expect(
+    page.getByRole('button', { name: 'Play SAM 1-4 (May be the wrong recording)', exact: true }),
+  ).toBeEnabled();
+
+  // A file name with a space in it (SAM 2-2) plays.
+  await lesson.selectOption({ label: 'Lesson 2' });
+  await expect(issues).toHaveCount(0);
+  await page.getByRole('button', { name: 'Play SAM 2-2', exact: true }).click();
+  await expect.poll(async () => (await audioState(page)).src).toContain('SAM_2_2%20.mp3');
+  await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(0.3);
+});

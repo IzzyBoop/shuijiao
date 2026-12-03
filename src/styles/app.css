@@ -1960,12 +1960,44 @@ button.version:hover {
 }
 
 .listen-group + .listen-group {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
-.listen-group > h2 {
+.listen-group > summary > h2 {
   font-size: 1rem;
+}
+
+.listen-group[open] > summary {
   margin-bottom: 4px;
+}
+
+/* "One track here has a problem on Pearson's side", at the top of that section. */
+.listen-issues {
+  margin: 8px 0;
+}
+
+.listen-issues ul {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
+
+.listen-issues li + li {
+  margin-top: 4px;
+}
+
+.listen-flag {
+  display: block;
+  color: var(--muted);
+}
+
+/* A track that isn't on Pearson's site: shown, readable, but it can't be played. */
+.listen-track:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.listen-track:disabled .listen-title {
+  color: var(--muted);
 }
 
 .list > li > .listen-track {

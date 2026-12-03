@@ -11,7 +11,12 @@ export interface Track {
   lessonIndex: number;
   /** "Textbook" or "Student Activities Manual". */
   group: string;
+  /** A mistake on Pearson's side, explained in the track's lesson (see schema.ts). */
+  problem?: { kind: 'missing' | 'repeat'; note: string };
 }
+
+/** A track whose file is on Pearson's server: everything but a "missing" one. */
+export const canPlay = (t: Track) => t.problem?.kind !== 'missing';
 
 export interface Lesson {
   name: string;
@@ -36,7 +41,7 @@ if (parsed.success) {
       groups: lesson.groups.map((group) => ({
         name: group.name,
         tracks: group.tracks.map((t) => {
-          const track = {
+          const track: Track = {
             index: tracks.length,
             title: t.title,
             url: t.url,
@@ -44,12 +49,22 @@ if (parsed.success) {
             lessonIndex,
             group: group.name,
           };
+          if (t.problem) track.problem = { ...t.problem };
           tracks.push(track);
           return track;
         }),
       })),
     });
   });
+}
+
+/** The nearest track before (-1) or after (1) this one that can play, if any. */
+export function neighbour(tracks: readonly Track[], from: Track, step: 1 | -1): Track | undefined {
+  for (let i = from.index + step; i >= 0 && i < tracks.length; i += step) {
+    const t = tracks[i];
+    if (t && canPlay(t)) return t;
+  }
+  return undefined;
 }
 
 /**

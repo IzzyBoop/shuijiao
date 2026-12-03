@@ -5,9 +5,29 @@ import { ExternalLink } from '../../core/ui/ExternalLink';
 import { Icon } from '../../core/ui/Icon';
 import { LIST_PAGE, Pager, usePaging } from '../../core/ui/Pager';
 import { SKIP_SECONDS, SPEEDS, type Speed, useAudioPlayer, useMediaSession } from './player';
-import { BOOK, findTracks, formatTime, LESSONS, SOURCE, type Track, TRACKS } from './tracks';
+import {
+  BOOK,
+  canPlay,
+  findTracks,
+  formatTime,
+  type Lesson,
+  LESSONS,
+  neighbour,
+  SOURCE,
+  type Track,
+  TRACKS,
+} from './tracks';
 
 const speedLabel = (s: Speed) => `${s}×`;
+
+/** Short labels for a track with a problem; its section explains it in full. */
+const PROBLEM_LABEL = {
+  missing: "Not on Pearson's site",
+  repeat: 'May be the wrong recording',
+} as const;
+
+const isNameList = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.length <= 20 && v.every((x) => typeof x === 'string' && x.length <= 80);
 
 /** Keys that belong to whatever has focus: typing, a button, a slider, a link. */
 const OWN_KEYS = 'input, select, textarea, button, a, summary, [contenteditable]';
@@ -18,6 +38,15 @@ export function ListenPage() {
   const [lesson, setLessonState] = useState(() =>
     readPref('listen.lesson', 0, isNumberIn(0, Math.max(0, LESSONS.length - 1))),
   );
+  // Sections (Textbook, Student Activities Manual) the student has folded up, in every lesson.
+  const [closed, setClosedState] = useState(() => new Set(readPref('listen.closed', [], isNameList)));
+  const setOpen = (group: string, open: boolean) => {
+    const next = new Set(closed);
+    if (open) next.delete(group);
+    else next.add(group);
+    setClosedState(next);
+    writePref('listen.closed', [...next]);
+  };
   const [query, setQuery] = useState('');
   const q = query.trim();
   const found = q ? findTracks(TRACKS, q) : [];
@@ -30,6 +59,7 @@ export function ListenPage() {
 
   /** Called from the click (or key) itself, so phones let the sound start. */
   const pick = (track: Track) => {
+    if (!canPlay(track)) return;
     if (current?.index === track.index && !player.state.failed) {
       player.toggle();
       return;
@@ -39,8 +69,9 @@ export function ListenPage() {
     player.start(track);
   };
 
-  const previous = current && current.index > 0 ? TRACKS[current.index - 1] : undefined;
-  const next = current ? TRACKS[current.index + 1] : undefined;
+  // Previous and next skip a track that isn't on Pearson's site.
+  const previous = current ? neighbour(TRACKS, current, -1) : undefined;
+  const next = current ? neighbour(TRACKS, current, 1) : undefined;
   useMediaSession(current, player, {
     previous:
       previous &&
@@ -74,24 +105,80 @@ export function ListenPage() {
   const row = (track: Track, where?: string) => {
     const isCurrent = current?.index === track.index;
     const playing = isCurrent && player.state.playing;
+    const playable = canPlay(track);
+    const flag = track.problem && PROBLEM_LABEL[track.problem.kind];
+    const name = `${track.title}${where ? `, ${where}` : ''}`;
     return (
       <li key={track.index} class={isCurrent ? 'listen-current' : undefined}>
         <button
           type="button"
           class="ghost listen-track"
           aria-current={isCurrent ? 'true' : undefined}
-          aria-label={`${playing ? 'Pause' : 'Play'} ${track.title}${where ? `, ${where}` : ''}`}
+          aria-label={
+            playable ? `${playing ? 'Pause' : 'Play'} ${name}${flag ? ` (${flag})` : ''}` : `${name}: ${flag}`
+          }
+          disabled={!playable}
           onClick={() => {
             pick(track);
           }}
         >
-          <Icon name={playing ? 'pause' : 'play'} />
+          <Icon name={!playable ? 'alert' : playing ? 'pause' : 'play'} />
           <span class="grow">
             <span class="listen-title">{track.title}</span>
             {where && <span class="muted small listen-where">{where}</span>}
+            {flag && <span class="small listen-flag">{flag}</span>}
           </span>
         </button>
       </li>
+    );
+  };
+
+  /** One part of a lesson, folded up as the student left it, with its problems explained. */
+  const section = (lessonShown: Lesson, group: Lesson['groups'][number]) => {
+    const open = !closed.has(group.name);
+    const problems = group.tracks.filter((t) => t.problem);
+    return (
+      <details
+        key={`${lessonShown.name}|${group.name}`}
+        class="fold listen-group"
+        open={open}
+        onToggle={(e) => {
+          const now = e.currentTarget.open;
+          if (now !== open) setOpen(group.name, now);
+        }}
+      >
+        <summary>
+          <h2>{group.name}</h2>
+          {!open && (
+            <span class="fold-count muted small">
+              {group.tracks.length} {group.tracks.length === 1 ? 'track' : 'tracks'}
+            </span>
+          )}
+        </summary>
+        {problems.length > 0 && (
+          <div class="notice warn listen-issues">
+            <Icon name="alert" />
+            <div>
+              <p>
+                <strong>
+                  {problems.length === 1
+                    ? "One track here has a problem on Pearson's side."
+                    : `${problems.length} tracks here have problems on Pearson's side.`}
+                </strong>{' '}
+                Their own site has the same problem, so there's nothing to fix on your device.
+              </p>
+              <ul>
+                {problems.map((t) => (
+                  <li key={t.index}>
+                    <strong>{t.title}</strong>: {t.problem?.note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+        <ul class="list">{group.tracks.map((t) => row(t))}</ul>
+      </details>
     );
   };
 
@@ -165,12 +252,7 @@ export function ListenPage() {
               <Pager paging={paging} label="Search result pages" bottom topId="listen-tracks" />
             </>
           ) : (
-            shownLesson?.groups.map((group) => (
-              <div key={group.name} class="listen-group">
-                <h2>{group.name}</h2>
-                <ul class="list">{group.tracks.map((t) => row(t))}</ul>
-              </div>
-            ))
+            shownLesson?.groups.map((group) => section(shownLesson, group))
           )}
         </section>
       )}

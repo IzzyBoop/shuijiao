@@ -17,6 +17,9 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   back or ahead 5 seconds, repeat a track, and skip to the next one, and the controls stay at
   the bottom of the screen. On a phone, the lock screen and headphone buttons work too. The
   audio plays from Pearson's site, so it needs an internet connection.
+- **Each lesson's Textbook and Student Activities Manual tracks fold up**, and stay as you left
+  them. Where Pearson's own list has a mistake, that lesson says so: Lesson 15's SAM 15-2 isn't
+  on their site, and Lesson 3's "SAM 1-4" is Lesson 1's recording.
 - Removed Herobrine.
 
 ## [2026.12.1-1] - 2026-12-01
