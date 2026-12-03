@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.3] - 2026-12-03
+
 ### Added
 
 - **Listen: the textbook audio, with a better player.** The new Listen tab has every track
