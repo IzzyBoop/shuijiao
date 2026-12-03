@@ -506,3 +506,21 @@
 [data-style='ink'] .version-chip-mark {
   border-radius: 0;
 }
+
+/* Listen: track names read as text, not as button labels; the playing track takes the signal
+   colour, like the current page in the navigation bar. */
+[data-style='ink'] .listen-track,
+[data-style='ink'] .listen-controls button {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+}
+[data-style='ink'] .listen-track {
+  font-weight: 400;
+}
+[data-style='ink'] .listen-current .listen-title {
+  color: var(--text);
+}
+[data-style='ink'] .listen-current .listen-track .icon {
+  color: var(--sun);
+}

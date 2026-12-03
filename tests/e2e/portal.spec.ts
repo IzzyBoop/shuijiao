@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import type { Page } from '@playwright/test';
 import { addCard, expect, test } from './fixtures.ts';
 
 test('the page ships a strict CSP with Trusted Types', async ({ page }) => {
@@ -7,6 +8,8 @@ test('the page ships a strict CSP with Trusted Types', async ({ page }) => {
   expect(csp).toContain("default-src 'none'");
   expect(csp).toContain("script-src 'self'");
   expect(csp).toContain("require-trusted-types-for 'script'");
+  // The one outside site: Pearson's media server, for the Listen tab's audio.
+  expect(csp).toContain("media-src 'self' https://media.pearsoncmg.com;");
   await expect(page.getByRole('heading', { name: 'Study' })).toBeVisible();
 });
 
@@ -2521,4 +2524,157 @@ test('Serif and Handwriting bring their own Chinese fonts for devices without on
   // None of it is downloaded up front for offline use.
   const sw = await (await page.request.get('./sw.js')).text();
   expect(/const PRECACHE = (\[[^\]]*\]);/.exec(sw)?.[1]).not.toContain('fonts/cjk/');
+});
+
+// ---------- Listen ----------
+
+/** `seconds` of silence as an MP3 (MPEG-1 Layer III, 32 kbit/s, 44.1 kHz, mono). */
+function silentMp3(seconds: number): Buffer {
+  const frame = Buffer.alloc(104); // 1,152 samples, no audio data: silence
+  frame.set([0xff, 0xfb, 0x10, 0xc0]);
+  return Buffer.concat(Array.from({ length: Math.ceil((seconds * 44100) / 1152) }, () => frame));
+}
+
+/**
+ * Stands in for Pearson's media server, so the tests never touch the real one: every track is
+ * 20 seconds of silence, except the paths in `missing`. Returns the addresses asked for.
+ */
+async function fakePearson(page: Page, missing: string[] = []): Promise<string[]> {
+  const asked: string[] = [];
+  const mp3 = silentMp3(20);
+  await page.route('https://media.pearsoncmg.com/**', async (route) => {
+    const url = route.request().url();
+    asked.push(url);
+    if (missing.some((m) => url.endsWith(m))) {
+      await route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not found' });
+      return;
+    }
+    // Media elements ask for byte ranges.
+    const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers().range ?? '');
+    if (!range) {
+      await route.fulfill({ status: 200, contentType: 'audio/mpeg', body: mp3 });
+      return;
+    }
+    const start = Number(range[1]);
+    const end = range[2] ? Math.min(Number(range[2]), mp3.length - 1) : mp3.length - 1;
+    await route.fulfill({
+      status: 206,
+      contentType: 'audio/mpeg',
+      headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${mp3.length}` },
+      body: mp3.subarray(start, end + 1),
+    });
+  });
+  return asked;
+}
+
+const audioState = (page: Page) =>
+  page.locator('audio').evaluate((a: HTMLAudioElement) => ({
+    src: a.src,
+    time: a.currentTime,
+    rate: a.playbackRate,
+    paused: a.paused,
+    loop: a.loop,
+  }));
+
+test('Listen: nothing loads until play; then play, skip, speed, repeat, and next track', async ({ page }) => {
+  const asked = await fakePearson(page);
+  await page.goto('./#/listen');
+  await expect(page.getByRole('heading', { name: 'Listen' })).toBeVisible();
+  await expect(page.getByLabel('Lesson', { exact: true })).toHaveValue('0'); // Pinyin Foundation
+  await page.getByLabel('Lesson', { exact: true }).selectOption({ label: 'Lesson 1' });
+  await expect(page.getByRole('heading', { name: 'Textbook' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Student Activities Manual' })).toBeVisible();
+  expect(asked).toEqual([]);
+  await expect(page.getByRole('region', { name: 'Player' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Play Core Vocabulary', exact: true }).click();
+  const player = page.getByRole('region', { name: 'Player' });
+  await expect(player.getByText('Core Vocabulary')).toBeVisible();
+  await expect(player.getByText('Lesson 1 · Textbook')).toBeVisible();
+  await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(0.3);
+  expect(new Set(asked)).toEqual(
+    new Set([
+      'https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/01_L01_Vocabulary.mp3',
+    ]),
+  );
+  await expect(page.getByRole('button', { name: 'Pause Core Vocabulary' })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+
+  // Pause and play.
+  await player.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect.poll(async () => (await audioState(page)).paused).toBe(true);
+  await player.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(async () => (await audioState(page)).paused).toBe(false);
+
+  // Ahead and back 5 seconds.
+  const before = (await audioState(page)).time;
+  await player.getByRole('button', { name: 'Ahead 5 seconds' }).click();
+  await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(before + 4);
+  const ahead = (await audioState(page)).time;
+  await player.getByRole('button', { name: 'Back 5 seconds' }).click();
+  await expect.poll(async () => (await audioState(page)).time).toBeLessThan(ahead - 3);
+
+  // Speed, and repeat.
+  await player.getByLabel('Speed').selectOption('0.75');
+  expect((await audioState(page)).rate).toBe(0.75);
+  await player.getByLabel('Repeat', { exact: true }).check();
+  expect((await audioState(page)).loop).toBe(true);
+
+  // Next track keeps the speed. Previous goes back.
+  await player.getByRole('button', { name: 'Next track' }).click();
+  await expect(player.getByText('Supplementary Vocabulary', { exact: true })).toBeVisible();
+  await expect.poll(async () => (await audioState(page)).src).toContain('02_L01_supp_vocab.mp3');
+  expect((await audioState(page)).rate).toBe(0.75);
+  await player.getByRole('button', { name: 'Previous track' }).click();
+  await expect.poll(async () => (await audioState(page)).src).toContain('01_L01_Vocabulary.mp3');
+
+  // Space pauses (when the focus isn't on a control).
+  await page.locator('h1').click();
+  await page.keyboard.press('Space');
+  await expect.poll(async () => (await audioState(page)).paused).toBe(true);
+
+  // The speed and the lesson are remembered.
+  await page.reload();
+  await expect(page.getByLabel('Lesson', { exact: true })).toHaveValue('1');
+  await page.getByRole('button', { name: 'Play Core Vocabulary', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Player' }).getByLabel('Speed')).toHaveValue('0.75');
+  await expect.poll(async () => (await audioState(page)).rate).toBe(0.75);
+});
+
+test('Listen: search finds tracks in every lesson, and opens the lesson of the one you play', async ({
+  page,
+}) => {
+  await fakePearson(page);
+  await page.goto('./#/listen');
+  const search = page.getByRole('searchbox', { name: 'Search every lesson' });
+  await search.fill('lesson 3 vocab');
+  await expect(page.getByText(/tracks? match/)).toBeVisible();
+  const results = page.locator('.listen-track');
+  expect(await results.count()).toBeGreaterThan(0);
+  for (const text of await results.allTextContents()) expect(text).toMatch(/Lesson 3 · /);
+  await expect(page.getByLabel('Lesson', { exact: true })).toBeDisabled();
+
+  await results.first().click();
+  await expect(page.getByRole('region', { name: 'Player' }).getByText(/^Lesson 3 · /)).toBeVisible();
+  await search.fill('');
+  await expect(page.getByLabel('Lesson', { exact: true })).toHaveValue('3');
+
+  await search.fill('zzzz');
+  await expect(page.getByText('No track matches “zzzz”.')).toBeVisible();
+});
+
+test("Listen: a track that won't load says what to do", async ({ page }) => {
+  await fakePearson(page, ['01_L01_Vocabulary.mp3']);
+  await page.goto('./#/listen');
+  await page.getByLabel('Lesson', { exact: true }).selectOption({ label: 'Lesson 1' });
+  await page.getByRole('button', { name: 'Play Core Vocabulary', exact: true }).click();
+  const player = page.getByRole('region', { name: 'Player' });
+  await expect(player.getByText("Couldn't play this track.")).toBeVisible();
+  await expect(player.getByRole('link', { name: 'Resources' })).toHaveAttribute('href', '#/resources');
+  // Another track still plays.
+  await player.getByRole('button', { name: 'Next track' }).click();
+  await expect(player.getByText("Couldn't play this track.")).toHaveCount(0);
+  await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(0.3);
 });

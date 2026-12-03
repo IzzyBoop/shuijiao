@@ -34,6 +34,21 @@ for (const file of files) {
 
 const html = await readFile(join(DIST, 'index.html'), 'utf8');
 if (!html.includes('http-equiv="Content-Security-Policy"')) problems.push('index.html: CSP meta tag missing');
+// Every directive keeps to the site itself, except media-src, which may add exactly one other
+// site: Pearson's media server, for the Listen tab's textbook audio.
+const MEDIA_SRC = "'self' https://media.pearsoncmg.com";
+const csp = /http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html)?.[1] ?? '';
+for (const directive of csp
+  .split(';')
+  .map((d) => d.trim())
+  .filter(Boolean)) {
+  const [name = '', ...values] = directive.split(/\s+/);
+  if (name === 'media-src') {
+    if (values.join(' ') !== MEDIA_SRC) problems.push(`index.html: media-src must be exactly ${MEDIA_SRC}`);
+  } else if (values.some((v) => /[.:]/.test(v) && v !== "'self'")) {
+    problems.push(`index.html: CSP ${name} names an outside site`);
+  }
+}
 if (!html.includes("require-trusted-types-for 'script'"))
   problems.push('index.html: Trusted Types not enforced');
 // Case-insensitive: HTML tag and attribute names are, so <SCRIPT> must be caught too.

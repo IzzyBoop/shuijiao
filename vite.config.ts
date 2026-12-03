@@ -13,6 +13,10 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { version: strin
  * HTTP headers, so this is delivered as a <meta> tag. `frame-ancestors`
  * cannot be set this way; framing is handled in public/theme-init.js.
  *
+ * The one outside site: media-src allows Pearson's media server, so the Listen tab can play
+ * the textbook audio (only when a student presses play). tools/check-dist.mjs fails the
+ * build if any directive names any other site.
+ *
  * Trusted Types: only one policy (`sw-url`) may exist. It is used to register
  * the service worker and accepts nothing but the fixed worker URL.
  */
@@ -25,7 +29,7 @@ const CSP = [
   "connect-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self'",
-  "media-src 'self'",
+  "media-src 'self' https://media.pearsoncmg.com",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

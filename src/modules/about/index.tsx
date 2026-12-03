@@ -16,7 +16,7 @@ function AboutPage() {
         <h2>Your privacy</h2>
         <p>
           Everything you add (cards, decks, review history, and settings) is stored only in this browser on
-          this device. Nothing is sent to a server, and there are no accounts, trackers, or analytics.
+          this device. None of it is sent to a server, and there are no accounts, trackers, or analytics.
         </p>
         <p>
           That also means clearing your browser's site data deletes your cards. Use{' '}
@@ -24,6 +24,11 @@ function AboutPage() {
           cards to another device.
         </p>
         <p>Pronunciation uses your device's built-in speech voices, so audio is generated on your device.</p>
+        <p>
+          The one exception is the Listen tab: it plays the textbook's audio straight from Pearson's site when
+          you press play. Pearson sees your device's internet address, just as when you visit their site.
+          Nothing else is sent.
+        </p>
       </section>
 
       <section class="panel stack">

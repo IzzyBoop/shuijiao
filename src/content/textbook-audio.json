@@ -1,0 +1,1919 @@
+{
+  "book": "Chinese Link Level 1",
+  "source": "https://media.pearsoncmg.com/alt/mychineselab/chinese_link/level_1/cw/",
+  "lessons": [
+    {
+      "name": "Pinyin Foundation",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Pinyin Section II",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/01_pin_section_II.mp3"
+            },
+            {
+              "title": "Pinyin Section III",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/02_pin_section_III.mp3"
+            },
+            {
+              "title": "Pinyin Section IV",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/03_pin_section_IV.mp3"
+            },
+            {
+              "title": "Pinyin Section V",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/04_pin_section_V.mp3"
+            },
+            {
+              "title": "Pinyin Section VI",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/05_pin_section_VI.mp3"
+            },
+            {
+              "title": "Pinyin Section VII",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/06_pin_section_VII.mp3"
+            },
+            {
+              "title": "Pinyin Section IX",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/07_pin_section_IX.mp3"
+            },
+            {
+              "title": "Pinyin Section X",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/08_pin_section_X.mp3"
+            },
+            {
+              "title": "Pinyin Useful Class Express",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/09_pin_useful_class_express.mp3"
+            },
+            {
+              "title": "Pinyin F-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/10_pin_F_1.mp3"
+            },
+            {
+              "title": "Pinyin F-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/11_pin_F_2.mp3"
+            },
+            {
+              "title": "Pinyin F-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/12_pin_F_3.mp3"
+            },
+            {
+              "title": "Pinyin F-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/13_pin_F_4.mp3"
+            },
+            {
+              "title": "Pinyin F-5",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/14_pin_F_5.mp3"
+            },
+            {
+              "title": "Pinyin F-6",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/15_pin_F_6.mp3"
+            },
+            {
+              "title": "Pinyin F-7",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/16_pin_F_7.mp3"
+            },
+            {
+              "title": "Pinyin F-8",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/17_pin_F_8.mp3"
+            },
+            {
+              "title": "Pinyin F-9",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/18_pin_F_9.mp3"
+            },
+            {
+              "title": "Pinyin F-10",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/19_pin_F_10.mp3"
+            },
+            {
+              "title": "Pinyin F-11",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/20_pin_F_11.mp3"
+            },
+            {
+              "title": "Pinyin F-12",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/21_pin_F_12.mp3"
+            },
+            {
+              "title": "Pinyin F-13",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/22_pin_F_13.mp3"
+            },
+            {
+              "title": "Pinyin F-14",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/23_pin_F_14.mp3"
+            },
+            {
+              "title": "Pinyin F-15",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/24_pin_F_15.mp3"
+            },
+            {
+              "title": "Pinyin F-16",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/25_pin_F_16.mp3"
+            },
+            {
+              "title": "Pinyin F-17",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/26_pin_F_17.mp3"
+            },
+            {
+              "title": "Pinyin F-18",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/27_pin_F_18.mp3"
+            },
+            {
+              "title": "Pinyin F-19",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/28_pin_F_19.mp3"
+            },
+            {
+              "title": "Pinyin F-20",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/29_pin_F_20.mp3"
+            },
+            {
+              "title": "Pinyin F-21",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/30_pin_F_21.mp3"
+            },
+            {
+              "title": "Pinyin F-22",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/31_pin_F_22.mp3"
+            },
+            {
+              "title": "Pinyin F-23",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/32_pin_F_23.mp3"
+            },
+            {
+              "title": "Pinyin F-24",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/33_pin_F_24.mp3"
+            },
+            {
+              "title": "Pinyin F-25",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/34_pin_F_25.mp3"
+            },
+            {
+              "title": "Pinyin F-26",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/35_pin_F_26.mp3"
+            },
+            {
+              "title": "Pinyin F-27",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/36_pin_F_27.mp3"
+            },
+            {
+              "title": "Pinyin F-28",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/37_pin_F_28.mp3"
+            },
+            {
+              "title": "Pinyin F-29",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/38_pin_F_29.mp3"
+            },
+            {
+              "title": "Pinyin F-30",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/39_pin_F_30.mp3"
+            },
+            {
+              "title": "Pinyin F-31",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/40_pin_F_31.mp3"
+            },
+            {
+              "title": "Pinyin F-32",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/41_pin_F_32.mp3"
+            },
+            {
+              "title": "Pinyin F-33",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/42_pin_F_33.mp3"
+            },
+            {
+              "title": "Pinyin F-34",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/43_pin_F_34.mp3"
+            },
+            {
+              "title": "Pinyin F-35",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/44_pin_F_35.mp3"
+            },
+            {
+              "title": "Pinyin Classroom Expressions",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/45_pin_classroom_expressions.mp3"
+            },
+            {
+              "title": "Pinyin F-43",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/pinyin/46_pin_F_43.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "Homework 1-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/1_1.mp3"
+            },
+            {
+              "title": "Homework 1-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/1_2.mp3"
+            },
+            {
+              "title": "Homework 1-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/1_3.mp3"
+            },
+            {
+              "title": "Homework 2-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/2_1.mp3"
+            },
+            {
+              "title": "Homework 2-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/2_2.mp3"
+            },
+            {
+              "title": "Homework 3-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/3_1.mp3"
+            },
+            {
+              "title": "Homework 3-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/3_2.mp3"
+            },
+            {
+              "title": "Homework 3-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/3_3.mp3"
+            },
+            {
+              "title": "Homework 4-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/4_1.mp3"
+            },
+            {
+              "title": "Homework 4-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/4_2.mp3"
+            },
+            {
+              "title": "Homework 4-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/4_3.mp3"
+            },
+            {
+              "title": "Homework 5-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/5_1.mp3"
+            },
+            {
+              "title": "Homework 5-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/5_2.mp3"
+            },
+            {
+              "title": "Homework 6-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/6_1.mp3"
+            },
+            {
+              "title": "Homework 6-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player2/MP3/homework/6_2.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 1",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/01_L01_Vocabulary.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/02_L01_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/03_L01_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/04_L01_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/05_L01_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/06_L01_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 1-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/07_L01_text_1_1.mp3"
+            },
+            {
+              "title": "Text 1-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/08_L01_text_1_2.mp3"
+            },
+            {
+              "title": "Text 1-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/09_L01_text_1_3.mp3"
+            },
+            {
+              "title": "Text 1-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/10_L01_text_1_4.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/11_L01_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/12_L01_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 1-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_1_1.mp3"
+            },
+            {
+              "title": "SAM 1-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_1_2.mp3"
+            },
+            {
+              "title": "SAM 1-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_1_3.mp3"
+            },
+            {
+              "title": "SAM 1-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_1_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 2",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/13_L02_Vocabulary.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/14_L02_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/15_L02_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/16_L02_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/17_L02_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/18_L02_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 2-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/19_L02_text_2_1.mp3"
+            },
+            {
+              "title": "Text 2-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/20_L02_text_2_2.mp3"
+            },
+            {
+              "title": "Text 2-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/21_L02_text_2_3.mp3"
+            },
+            {
+              "title": "Text 2-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/22_L02_text_2_4.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/23_L02_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/24_L02_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 2-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_2_1.mp3"
+            },
+            {
+              "title": "SAM 2-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_2_3.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 3",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/25_L03_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/26_L03_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/27_L03_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/28_L03_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/29_L03_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/30_L03_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 3-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/31_L03_text_3_1.mp3"
+            },
+            {
+              "title": "Text 3-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/32_L03_text_3_2.mp3"
+            },
+            {
+              "title": "Text 3-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/33_L03_text_3_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/34_L03_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/35_L03_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 3-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_3_1.mp3"
+            },
+            {
+              "title": "SAM 3-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_3_2.mp3"
+            },
+            {
+              "title": "SAM 3-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_3_3.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 4",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/36_L04_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/37_L04_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/38_L04_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/39_L04_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/40_L04_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/41_L04_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 4-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/42_L04_text_4_1.mp3"
+            },
+            {
+              "title": "Text 4-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/43_L04_text_4_2.mp3"
+            },
+            {
+              "title": "Text 4-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/44_L04_text_4_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/45_L04_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/46_L04_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 4-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_4_1.mp3"
+            },
+            {
+              "title": "SAM 4-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_4_2.mp3"
+            },
+            {
+              "title": "SAM 4-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_4_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 5",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/47_L05_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/48_L05_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/49_L05_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/50_L05_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/51_L05_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/52_L05_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/53_L05_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 5-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/54_L05_text_5_1.mp3"
+            },
+            {
+              "title": "Text 5-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/55_L05_text_5_2.mp3"
+            },
+            {
+              "title": "Text 5-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/56_L05_text_5_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/57_L05_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/58_L05_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 5-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_5_1.mp3"
+            },
+            {
+              "title": "SAM 5-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_5_2.mp3"
+            },
+            {
+              "title": "SAM 5-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_5_3.mp3"
+            },
+            {
+              "title": "SAM 5-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_5_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 6",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/59_L06_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/60_L06_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/61_L06_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/62_L06_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/63_L06_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/64_L06_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/65_L06_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 6-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/66_L06_text_6_1.mp3"
+            },
+            {
+              "title": "Text 6-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/67_L06_text_6_2.mp3"
+            },
+            {
+              "title": "Text 6-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/68_L06_text_6_3.mp3"
+            },
+            {
+              "title": "Text 6-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/69_L06_text_6_4.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/70_L06_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/71_L06_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 6-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_6_1.mp3"
+            },
+            {
+              "title": "SAM 6-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_6_2.mp3"
+            },
+            {
+              "title": "SAM 6-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_6_3.mp3"
+            },
+            {
+              "title": "SAM 6-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_6_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 7",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/72_L07_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/73_L07_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/74_L07_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/75_L07_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/76_L07_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/77_L07_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/78_L07_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 7-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/79_L07_text_7_1.mp3"
+            },
+            {
+              "title": "Text 7-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/80_L07_text_7_2.mp3"
+            },
+            {
+              "title": "Text 7-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/81_L07_text_7_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/82_L07_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/83_L07_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 7-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_7_1.mp3"
+            },
+            {
+              "title": "SAM 7-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_7_2.mp3"
+            },
+            {
+              "title": "SAM 7-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_7_3.mp3"
+            },
+            {
+              "title": "SAM 7-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_7_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 8",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/84_L08_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/85_L08_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/86_L08_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/87_L08_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/88_L08_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/89_L08_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/90_L08_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 8-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/91_L08_text_8_1.mp3"
+            },
+            {
+              "title": "Text 8-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/92_L08_text_8_2.mp3"
+            },
+            {
+              "title": "Text 8-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/93_L08_text_8_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/94_L08_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/95_L08_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 8-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_1.mp3"
+            },
+            {
+              "title": "SAM 8-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_2.mp3"
+            },
+            {
+              "title": "SAM 8-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_8_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 9",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/96_L09_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/97_L09_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/98_L09_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/99_L09_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/100_L09_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/101_L09_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 9-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/102_L09_text_9_1.mp3"
+            },
+            {
+              "title": "Text 9-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/103_L09_text_9_2.mp3"
+            },
+            {
+              "title": "Text 9-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/104_L09_text_9_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/105_L09_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/106_L09_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 9-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_9_1.mp3"
+            },
+            {
+              "title": "SAM 9-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_9_2.mp3"
+            },
+            {
+              "title": "SAM 9-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_9_3.mp3"
+            },
+            {
+              "title": "SAM 9-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_9_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 10",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/107_L10_core_vocab.mp3"
+            },
+            {
+              "title": "prop nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/108_L10_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/109_L10_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/110_L10_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/111_L10_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/112_L10_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/113_L10_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 10-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/114_L10_text_10_1.mp3"
+            },
+            {
+              "title": "Text 10-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/115_L10_text_10_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/116_L10_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/117_L10_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 10-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_10_1.mp3"
+            },
+            {
+              "title": "SAM 10-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_10_2.mp3"
+            },
+            {
+              "title": "SAM 10-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_10_3.mp3"
+            },
+            {
+              "title": "SAM 10-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_10_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 11",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/118_L11_core_vocab.mp3"
+            },
+            {
+              "title": "prop nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/119_L11_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/120_L11_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/121_L11_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/122_L11_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/123_L11_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/124_L11_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 11-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/125_L11_text_11_1.mp3"
+            },
+            {
+              "title": "Text 11-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/126_L11_text_11_2.mp3"
+            },
+            {
+              "title": "Text 11-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/127_L11_text_11_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/128_L11_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/129_L11_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 11-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_11_1.mp3"
+            },
+            {
+              "title": "SAM 11-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_11_2.mp3"
+            },
+            {
+              "title": "SAM 11-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_11_3.mp3"
+            },
+            {
+              "title": "SAM 11-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_11_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 12",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/01_L12_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/02_L12_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/03_L12_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/04_L12_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/05_L12_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/06_L12_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/07_L12_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 12-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/08_L12_text_12_1.mp3"
+            },
+            {
+              "title": "Text 12-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/09_L12_text_12_2.mp3"
+            },
+            {
+              "title": "Text 12-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/10_L12_text_12_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/11_L12_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/12_L12_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 12-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_12_1.mp3"
+            },
+            {
+              "title": "SAM 12-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_12_2.mp3"
+            },
+            {
+              "title": "SAM 12-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_12_3.mp3"
+            },
+            {
+              "title": "SAM 12-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_12_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 13",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/14_L13_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/15_L13_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/16_L13_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/17_L13_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/18_L13_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/19_L13_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 13-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/20_L13_text_13_1.mp3"
+            },
+            {
+              "title": "Text 13-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/21_L13_text_13_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/22_L13_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/23_L13_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 13-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_13_1.mp3"
+            },
+            {
+              "title": "SAM 13-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_13_2.mp3"
+            },
+            {
+              "title": "SAM 13-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_13_3.mp3"
+            },
+            {
+              "title": "SAM 13-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_13_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 14",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/24_L14_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/25_L14_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/26_L14_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/27_L14_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/28_L14_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/29_L14_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 14-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/30_L14_text_14_1.mp3"
+            },
+            {
+              "title": "Text 14-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/31_L14_text_14_2.mp3"
+            },
+            {
+              "title": "Text 14-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/32_L14_text_14_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/33_L14_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/34_L14_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 14-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_14_1.mp3"
+            },
+            {
+              "title": "SAM 14-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_14_2.mp3"
+            },
+            {
+              "title": "SAM 14-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_14_3.mp3"
+            },
+            {
+              "title": "SAM 14-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_14_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 15",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/35_L15_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/36_L15_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/37_L15_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/38_L15_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/39_L15_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/40_L15_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/41_L15_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 15-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/42_L15_text_15_1.mp3"
+            },
+            {
+              "title": "Text 15-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/43_L15_text_15_2.mp3"
+            },
+            {
+              "title": "Text 15-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/44_L15_text_15_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/45_L15_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/46_L15_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 15-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_15_1.mp3"
+            },
+            {
+              "title": "SAM 15-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_15_3.mp3"
+            },
+            {
+              "title": "SAM 15-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_15_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 16",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/47_L16_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/48_L16_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/49_L16_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/50_L16_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/51_L16_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/52_L16_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 16-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/53_L16_text_16_1.mp3"
+            },
+            {
+              "title": "Text 16-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/54_L16_text_16_2.mp3"
+            },
+            {
+              "title": "Text 16-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/55_L16_text_16_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/56_L16_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/57_L16_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 16-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_16_1.mp3"
+            },
+            {
+              "title": "SAM 16-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_16_2.mp3"
+            },
+            {
+              "title": "SAM 16-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_16_3.mp3"
+            },
+            {
+              "title": "SAM 16-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_16_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 17",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/58_L17_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/59_L17_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/60_L17_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/61_L17_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/62_L17_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/63_L17_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/64_L17_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 17-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/65_L17_text_17_1.mp3"
+            },
+            {
+              "title": "Text 17-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/66_L17_text_17_2.mp3"
+            },
+            {
+              "title": "Text 17-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/67_L17_text_17_3.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/68_L17_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/69_L17_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 17-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_17_1.mp3"
+            },
+            {
+              "title": "SAM 17-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_17_2.mp3"
+            },
+            {
+              "title": "SAM 17-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_17_3.mp3"
+            },
+            {
+              "title": "SAM 17-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_17_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 18",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/70_L18_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/71_L18_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/72_L18_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/73_L18_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/74_L18_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/75_L18_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/76_L18_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 18-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/77_L18_text_18_1.mp3"
+            },
+            {
+              "title": "Text 18-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/78_L18_text_18_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/79_L18_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/80_L18_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 18-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_18_1.mp3"
+            },
+            {
+              "title": "SAM 18-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_18_2.mp3"
+            },
+            {
+              "title": "SAM 18-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_18_3.mp3"
+            },
+            {
+              "title": "SAM 18-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_18_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 19",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/81_L19_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/82_L19_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/83_L19_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/84_L19_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/85_L19_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/86_L19_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/87_L19_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 19-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/88_L19_text_19_1.mp3"
+            },
+            {
+              "title": "Text 19-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/89_L19_text_19_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/90_L19_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/91_L19_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 19-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_19_1.mp3"
+            },
+            {
+              "title": "SAM 19-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_19_2.mp3"
+            },
+            {
+              "title": "SAM 19-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_19_3.mp3"
+            },
+            {
+              "title": "SAM 19-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_19_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 20",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/92_L20_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/93_L20_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/94_L20_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/95_L20_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/96_L20_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/97_L20_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/98_L20_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 20-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/99_L20_text_20_1.mp3"
+            },
+            {
+              "title": "Text 20-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/100_L20_text_20_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/101_L20_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/102_L20_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 20-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_20_1.mp3"
+            },
+            {
+              "title": "SAM 20-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_20_2.mp3"
+            },
+            {
+              "title": "SAM 20-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_20_3.mp3"
+            },
+            {
+              "title": "SAM 20-4",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_20_4.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 21",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/103_L21_core_vocab.mp3"
+            },
+            {
+              "title": "Proper Nouns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/104_L21_prop_nouns.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/105_L21_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/106_L21_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/107_L21_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/108_L21_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/109_L21_supp_practice_vocab.mp3"
+            },
+            {
+              "title": "Text 21-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/110_L21_text_21_1.mp3"
+            },
+            {
+              "title": "Text 21-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/111_L21_text_21_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/112_L21_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/113_L21_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 21-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_21_1.mp3"
+            },
+            {
+              "title": "SAM 21-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_21_2.mp3"
+            },
+            {
+              "title": "SAM 21-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_21_3.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lesson 22",
+      "groups": [
+        {
+          "name": "Textbook",
+          "tracks": [
+            {
+              "title": "Core Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/114_L22_core_vocab.mp3"
+            },
+            {
+              "title": "Supplementary Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/115_L22_supp_vocab.mp3"
+            },
+            {
+              "title": "Sentence Patterns",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/116_L22_sentence_patterns.mp3"
+            },
+            {
+              "title": "Language in Use",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/117_L22_lang_in_use.mp3"
+            },
+            {
+              "title": "Supplementary Practice",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/118_L22_supp_practice.mp3"
+            },
+            {
+              "title": "Supplementary Practice Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/119_L22_supp_practice.mp3"
+            },
+            {
+              "title": "Text 22-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/120_L22_text_22_1.mp3"
+            },
+            {
+              "title": "Text 22-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/121_L22_text_22_2.mp3"
+            },
+            {
+              "title": "Fun with Chinese",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/122_L22_fun_chinese.mp3"
+            },
+            {
+              "title": "Let’s Go Vocabulary",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/text/123_L22_vocab_lets_go.mp3"
+            }
+          ]
+        },
+        {
+          "name": "Student Activities Manual",
+          "tracks": [
+            {
+              "title": "SAM 22-1",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_22_1.mp3"
+            },
+            {
+              "title": "SAM 22-2",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_22_2.mp3"
+            },
+            {
+              "title": "SAM 22-3",
+              "url": "https://media.pearsoncmg.com/ph/ml/wl_wu_chineselink_2/mp3_player/MP3/sam/SAM_22_3.mp3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

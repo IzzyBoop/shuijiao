@@ -1949,3 +1949,122 @@ button.version:hover {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ---------- Listen (textbook audio) ---------- */
+
+.listen-find {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin-bottom: 12px;
+}
+
+.listen-group + .listen-group {
+  margin-top: 20px;
+}
+
+.listen-group > h2 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.list > li > .listen-track {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 6px 8px;
+  margin: -6px -8px;
+}
+
+.listen-track > .grow {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.listen-current .listen-title {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* The player stays at the bottom of the screen while you look through the tracks. */
+.listen-player {
+  position: sticky;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+}
+
+.listen-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.listen-seek {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.listen-seek input {
+  flex: 1;
+  min-width: 0;
+}
+
+.listen-seek span {
+  font-variant-numeric: tabular-nums;
+}
+
+.listen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+button.listen-play {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.listen-play .icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.listen-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listen-speed select {
+  width: auto;
+}
+
+.listen-error {
+  margin: 0;
+}
+
+/* On a phone, keep the player compact so the track list stays in view. */
+@media (max-width: 520px) {
+  .listen-player {
+    padding: 12px;
+    gap: 8px;
+  }
+  .listen-controls > .row:first-child {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .listen-controls > .row:first-child > button {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+}

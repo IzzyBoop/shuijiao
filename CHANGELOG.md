@@ -9,6 +9,16 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **Listen: the textbook audio, with a better player.** The new Listen tab has every track
+  from Chinese Link Level 1 (the textbook and the Student Activities Manual) by lesson, with a
+  search box. The player lets you slow down to half speed without the voices sounding odd, go
+  back or ahead 5 seconds, repeat a track, and skip to the next one, and the controls stay at
+  the bottom of the screen. On a phone, the lock screen and headphone buttons work too. The
+  audio plays from Pearson's site, so it needs an internet connection.
+- Removed Herobrine.
+
 ## [2026.12.1-1] - 2026-12-01
 
 ### Fixed

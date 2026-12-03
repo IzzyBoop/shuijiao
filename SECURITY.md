@@ -11,8 +11,13 @@ The portal is a fully static site. There is no server, no account system, no dat
 
 - **Student data** (cards, review history, settings) lives only in the student's own browser
   (IndexedDB and localStorage). It is never sent anywhere. Backups are files the student downloads.
-- **No third-party requests.** No CDNs, third-party fonts, analytics, or trackers. Every file is
-  served from the portal's own origin, including the 墨 Ink style's fonts (bundled with the site).
+- **No third-party requests, with one exception.** No CDNs, third-party fonts, analytics, or
+  trackers. Every file is served from the portal's own origin, including the 墨 Ink style's fonts
+  (bundled with the site). The exception is the Listen tab: when a student presses play, the
+  browser streams that track from Pearson's media server (`https://media.pearsoncmg.com`), the
+  textbook audio's own home. Nothing is sent but the request for the file (no referrer), and
+  nothing is fetched before play is pressed. The CSP's `media-src` allows that one origin, and
+  `tools/check-dist.mjs` fails the build if any directive names any other site.
 - **Content Security Policy** (delivered as `<meta>`, because GitHub Pages cannot set headers):
   `default-src 'none'`, scripts/styles/images only from `'self'`, no inline script or style,
   `base-uri 'none'`, `form-action 'none'`, and **Trusted Types enforced**
