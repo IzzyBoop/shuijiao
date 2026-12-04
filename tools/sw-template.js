@@ -9,6 +9,7 @@ const DICT_CACHE = 'dict';
 const COURSE_CACHE = 'course';
 const FONT_CACHE = 'fonts';
 const STROKE_CACHE = 'strokes';
+const HELP_CACHE = 'help';
 
 // Files in assets/ have their content's hash in their name: the same name means the
 // same file. Take those from the previous version's cache instead of downloading them
@@ -46,7 +47,10 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => ![SHELL_CACHE, DICT_CACHE, COURSE_CACHE, FONT_CACHE, STROKE_CACHE].includes(key))
+            .filter(
+              (key) =>
+                ![SHELL_CACHE, DICT_CACHE, COURSE_CACHE, FONT_CACHE, STROKE_CACHE, HELP_CACHE].includes(key),
+            )
             .map((key) => caches.delete(key)),
         ),
       )
@@ -108,6 +112,24 @@ self.addEventListener('fetch', (event) => {
             fetch(request).then((response) => {
               const json = response.headers.get('content-type')?.includes('json');
               if (response.ok && response.type === 'basic' && json) cache.put(request, response.clone());
+              return response;
+            }),
+        ),
+      ),
+    );
+    return;
+  }
+
+  if (url.pathname.includes('/help/')) {
+    // The How-to guide's pictures: cached the first time they're viewed. Their names change
+    // with their content, so a cached copy is never out of date.
+    event.respondWith(
+      caches.open(HELP_CACHE).then((cache) =>
+        cache.match(request, { ignoreVary: true }).then(
+          (cached) =>
+            cached ||
+            fetch(request).then((response) => {
+              if (response.ok && response.type === 'basic') cache.put(request, response.clone());
               return response;
             }),
         ),

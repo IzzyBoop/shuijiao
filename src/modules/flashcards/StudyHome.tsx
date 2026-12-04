@@ -106,6 +106,10 @@ export function StudyHome() {
             You can also start from the <a href={href('/course')}>course cards</a>, or bring in your cards
             from another device with a backup file.
           </p>
+          <p>
+            New here? The <a href={href('/help')}>How-to guide</a> walks you through everything, one step at a
+            time.
+          </p>
           {importError && (
             <div class="notice error" role="alert">
               {importError}
@@ -243,6 +247,12 @@ export function StudyHome() {
         Studying: {andList(all.templates.map((t) => t.name))} ·{' '}
         <a href={href('/templates')}>Change card types</a>
       </p>
+      {/* New students already have the guide in the welcome panel. */}
+      {all.totalCards > 0 && (
+        <p class="small muted">
+          Not sure how something works? See the <a href={href('/help')}>How-to guide</a>.
+        </p>
+      )}
       <p class="small muted">
         Something not working, or an idea for the portal?{' '}
         <ExternalLink url={reportProblemUrl()}>Report an issue or suggest a feature</ExternalLink>

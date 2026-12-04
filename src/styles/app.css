@@ -2100,3 +2100,80 @@ button.listen-play {
     padding-inline: 10px;
   }
 }
+
+/* ---------- How-to guide ---------- */
+
+.help-contents {
+  margin: 0;
+  padding-left: 1.6em;
+  display: grid;
+  gap: 14px;
+}
+
+.help-contents li {
+  padding-left: 4px;
+}
+
+.help-contents a {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* Readable line length for the guide's text, on wide screens. */
+.help-topic {
+  max-width: 44rem;
+}
+
+.help-topic > h1 {
+  margin-top: 8px;
+}
+
+.help-body h2 {
+  margin-top: 28px;
+}
+
+.help-body ul,
+.help-body ol {
+  margin: 0 0 12px;
+  padding-left: 1.4em;
+}
+
+.help-body li {
+  margin-bottom: 6px;
+}
+
+.help-steps > li {
+  padding-left: 4px;
+  margin-bottom: 10px;
+}
+
+.help-ui {
+  font-weight: 600;
+}
+
+.help-shot {
+  margin: 16px 0 20px;
+}
+
+.help-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.help-shot figcaption {
+  margin-top: 6px;
+}
+
+.help-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

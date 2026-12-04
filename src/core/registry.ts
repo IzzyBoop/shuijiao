@@ -3,6 +3,7 @@ import { flashcardsModule } from '../modules/flashcards';
 import { courseModule } from '../modules/course';
 import { listenModule } from '../modules/listen';
 import { resourcesModule } from '../modules/resources';
+import { helpModule } from '../modules/help';
 import { settingsModule } from '../modules/settings';
 import { aboutModule } from '../modules/about';
 
@@ -15,6 +16,7 @@ export const MODULES: readonly PortalModule[] = [
   courseModule,
   listenModule,
   resourcesModule,
+  helpModule,
   settingsModule,
   aboutModule,
 ];

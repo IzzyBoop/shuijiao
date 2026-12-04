@@ -23,6 +23,7 @@
     "check:resources": "node tools/check-resources.ts",
     "course": "node tools/make-course-deck.ts",
     "audio": "node tools/build-textbook-audio.ts",
+    "help:shots": "node tools/make-help-screenshots.mjs",
     "check": "npm run lint && npm run typecheck && npm run format:check && npm test"
   },
   "dependencies": {

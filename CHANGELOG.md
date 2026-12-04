@@ -9,6 +9,17 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **A How-to guide.** The new How to tab walks you through Shuijiao one topic at a time:
+  getting started, adding cards, studying, course cards, your cards and decks, card types,
+  your progress, Listen, backups and sharing, and settings. Each page has step-by-step
+  instructions, pictures of the screen, and links straight to the page it's talking about.
+  Use Next at the bottom to go through it all. New students find it from the welcome panel,
+  and everyone else from the bottom of the Study page. The pictures download only when you
+  open a topic.
+- Removed Herobrine.
+
 ## [2026.12.3] - 2026-12-03
 
 ### Added

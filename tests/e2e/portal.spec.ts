@@ -2738,3 +2738,81 @@ test("Listen: sections fold up and stay that way; Pearson's mistakes are explain
   await expect.poll(async () => (await audioState(page)).src).toContain('SAM_2_2%20.mp3');
   await expect.poll(async () => (await audioState(page)).time).toBeGreaterThan(0.3);
 });
+
+test('How to: the menu tab opens the guide, and Next and Previous walk through every topic', async ({
+  page,
+}) => {
+  // The guide's pictures are downloaded only once it's opened.
+  const pictures: string[] = [];
+  page.on('request', (r) => {
+    if (new URL(r.url()).pathname.includes('/help/')) pictures.push(r.url());
+  });
+  await page.goto('./');
+  // New here: the welcome panel points to the guide.
+  await expect(page.getByRole('link', { name: 'How-to guide' })).toBeVisible();
+  await page.goto('./#/add');
+  await page.goto('./#/settings');
+  expect(pictures).toEqual([]);
+  // Nor does the offline copy download them in advance: they're cached as they're viewed.
+  const worker = await (await page.request.get('./sw.js')).text();
+  expect(worker).toContain("url.pathname.includes('/help/')");
+  expect(worker).not.toMatch(/"\.\/help\//);
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'How to' }).click();
+  await expect(page.getByRole('heading', { name: 'How to', level: 1 })).toBeVisible();
+  const contents = page.locator('.help-contents a');
+  const titles = await contents.allTextContents();
+  expect(titles.length).toBeGreaterThanOrEqual(10);
+  await expect(page.getByText('Pictures show the 墨 Ink look in dark mode')).toBeVisible();
+
+  const links = new Set<string>();
+  await contents.first().click();
+  for (const [i, title] of titles.entries()) {
+    await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+    await expect(page.getByText(`${i + 1} of ${titles.length}`)).toBeVisible();
+    // Every picture loads and says what it shows.
+    for (const img of await page.locator('.help-body img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      expect((await img.getAttribute('alt'))?.length).toBeGreaterThan(20);
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    for (const a of await page.locator('.help-body a').all()) links.add((await a.getAttribute('href')) ?? '');
+    const pager = page.getByRole('navigation', { name: 'Guide topics' });
+    if (i < titles.length - 1)
+      await pager.getByRole('link', { name: `Next: ${titles[i + 1] ?? ''}` }).click();
+    else await expect(pager.getByRole('link', { name: 'All topics' })).toBeVisible();
+  }
+  expect(pictures.length).toBeGreaterThan(0);
+
+  // …and back again with Previous.
+  for (let i = titles.length - 1; i > 0; i--) {
+    await page
+      .getByRole('navigation', { name: 'Guide topics' })
+      .getByRole('link', { name: `Previous: ${titles[i - 1] ?? ''}` })
+      .click();
+    await expect(page.getByRole('heading', { name: titles[i - 1], level: 1 })).toBeVisible();
+  }
+
+  // Every link in the guide opens a real page.
+  expect(links.size).toBeGreaterThan(5);
+  for (const link of links) {
+    expect(link).toMatch(/^#\//);
+    await page.goto(`./${link}`);
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: "That topic doesn't exist" })).toHaveCount(0);
+  }
+});
+
+test('How to: an unknown topic says so and links back to the guide', async ({ page }) => {
+  await page.goto('./#/help/no-such-topic');
+  await expect(page.getByRole('heading', { name: "That topic doesn't exist" })).toBeVisible();
+  await page.getByRole('link', { name: 'See every topic in the guide' }).click();
+  await expect(page.getByRole('heading', { name: 'How to', level: 1 })).toBeVisible();
+  // The Study page links to the guide too, once there are cards.
+  await addCard(page, '你好');
+  await page.goto('./');
+  await page.getByRole('link', { name: 'How-to guide' }).click();
+  await expect(page.getByRole('heading', { name: 'How to', level: 1 })).toBeVisible();
+});

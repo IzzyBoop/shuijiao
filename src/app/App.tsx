@@ -21,6 +21,7 @@ const ORNAMENT: Record<string, string> = {
   course: '課',
   import: '入',
   resources: '源',
+  help: '問',
   settings: '設',
   about: '餃',
 };

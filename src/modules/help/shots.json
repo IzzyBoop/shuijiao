@@ -1,0 +1,62 @@
+{
+  "start-study": {
+    "file": "help/start-study-f115f97707.jpg",
+    "width": 560,
+    "height": 221
+  },
+  "add-check": {
+    "file": "help/add-check-a8de4ab632.jpg",
+    "width": 560,
+    "height": 1246
+  },
+  "study-front": {
+    "file": "help/study-front-6a997794d4.jpg",
+    "width": 560,
+    "height": 454
+  },
+  "study-back": {
+    "file": "help/study-back-a709333f50.jpg",
+    "width": 560,
+    "height": 730
+  },
+  "course-page": {
+    "file": "help/course-page-271c474173.jpg",
+    "width": 560,
+    "height": 1058
+  },
+  "cards-select": {
+    "file": "help/cards-select-8665a005c5.jpg",
+    "width": 560,
+    "height": 937
+  },
+  "card-types": {
+    "file": "help/card-types-d8a7aa8f68.jpg",
+    "width": 560,
+    "height": 492
+  },
+  "progress": {
+    "file": "help/progress-c9959f788f.jpg",
+    "width": 560,
+    "height": 988
+  },
+  "listen-player": {
+    "file": "help/listen-player-7eb910a4f4.jpg",
+    "width": 390,
+    "height": 760
+  },
+  "backup-panel": {
+    "file": "help/backup-panel-e45108da0b.jpg",
+    "width": 560,
+    "height": 377
+  },
+  "share-panel": {
+    "file": "help/share-panel-e4e28ad15a.jpg",
+    "width": 560,
+    "height": 650
+  },
+  "settings-appearance": {
+    "file": "help/settings-appearance-9ea5d2ec31.jpg",
+    "width": 560,
+    "height": 588
+  }
+}

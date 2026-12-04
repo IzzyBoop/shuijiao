@@ -81,6 +81,8 @@ function serviceWorkerPlugin(): Plugin {
             !f.startsWith('media/') &&
             // Stroke order (9,500 small files): each cached when first viewed.
             !f.startsWith('strokes/') &&
+            // The How-to guide's pictures: each cached when first viewed.
+            !f.startsWith('help/') &&
             // Fonts (墨 Ink's, and Chinese ones for phones): cached when first used.
             !f.endsWith('.woff2') &&
             !f.startsWith('fonts/cjk/') &&
