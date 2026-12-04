@@ -2816,3 +2816,25 @@ test('How to: an unknown topic says so and links back to the guide', async ({ pa
   await page.getByRole('link', { name: 'How-to guide' }).click();
   await expect(page.getByRole('heading', { name: 'How to', level: 1 })).toBeVisible();
 });
+
+test('the menu bar fits all its tabs on phones, tablets, and computers', async ({ page }) => {
+  for (const style of ['classic', 'ink']) {
+    await page.goto('./');
+    await page.evaluate((s) => {
+      localStorage.setItem('portal.theme.style', s);
+    }, style);
+    for (const width of [320, 360, 390, 430, 768, 1000, 1280]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('./#/help');
+      await page.evaluate(() => document.fonts.ready);
+      const nav = page.getByRole('navigation', { name: 'Main' });
+      const fits = await nav.evaluate((el) => el.scrollWidth <= el.clientWidth);
+      expect(fits, `${style} at ${width}px`).toBe(true);
+      await expect(nav.getByRole('link', { name: 'Settings' })).toBeInViewport({ ratio: 1 });
+      // Phones make room for the tabs; the light/dark choice is still in Settings.
+      await expect(page.getByRole('button', { name: /Switch to/ })).toBeVisible({ visible: width >= 560 });
+      // Words next to the icons only where they all fit.
+      await expect(nav.getByText('Settings')).toBeVisible({ visible: width >= 1000 });
+    }
+  }
+});

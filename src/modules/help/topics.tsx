@@ -101,9 +101,9 @@ function GettingStarted() {
 
       <h2>Finding your way around</h2>
       <p>
-        The menu at the top has Study, Add, Cards, Listen, Resources, How to, and Settings. On a narrow screen
-        it shows only their icons. The rest of this guide goes through them in the order you'll probably need
-        them, starting with adding your first cards.
+        The menu at the top has Study, Add, Cards, Listen, Resources, How to, and Settings. On phones and
+        smaller windows it shows only their icons. The rest of this guide goes through them in the order
+        you'll probably need them, starting with adding your first cards.
       </p>
     </>
   );
@@ -665,8 +665,8 @@ function SettingsAndHelp() {
           paper colours.
         </li>
         <li>
-          <Ui>Mode</Ui>: <Ui>Light</Ui>, <Ui>Dark</Ui>, or <Ui>System</Ui> to match your device. The button at
-          the top right of every page switches between them too.
+          <Ui>Mode</Ui>: <Ui>Light</Ui>, <Ui>Dark</Ui>, or <Ui>System</Ui> to match your device. On a computer
+          or tablet, the button at the top right of every page switches between them too.
         </li>
         <li>
           <Ui>Theme</Ui> and <Ui>Dark variant</Ui>: colour themes for the Classic style.

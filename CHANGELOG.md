@@ -18,6 +18,13 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   Use Next at the bottom to go through it all. New students find it from the welcome panel,
   and everyone else from the bottom of the Study page. The pictures download only when you
   open a topic.
+
+### Changed
+
+- **Every tab fits in the menu bar**, on any screen. Before, small phones had to scroll the
+  bar sideways to reach Settings. On phones, the light/dark button gives way to the tabs (the
+  same choice is in Settings), and below 1000 pixels wide the menu shows just the icons, with
+  each one's name when you hover over it.
 - Removed Herobrine.
 
 ## [2026.12.3] - 2026-12-03

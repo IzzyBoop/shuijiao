@@ -214,9 +214,39 @@ main {
   justify-content: space-between;
 }
 
-@media (min-width: 560px) {
+/* Words next to the menu icons only where all seven fit, the 墨 Ink style's wider lettering
+   included. Narrower screens show the icons alone; each still has its name for screen
+   readers. */
+@media (min-width: 1000px) {
   .nav-label {
     display: inline;
+  }
+}
+
+/* Phones: all seven menu icons fit across the bar. The light/dark button makes way for them;
+   the same choice is in Settings → Appearance. */
+@media (max-width: 559px) {
+  .theme-toggle {
+    display: none;
+  }
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 374px) {
+  .topbar-inner {
+    gap: 8px;
+  }
+  .nav a {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 339px) {
+  .nav a {
+    padding-inline: 6px;
   }
 }
 

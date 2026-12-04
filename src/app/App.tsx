@@ -72,6 +72,7 @@ export function App() {
                 key={item.path}
                 href={href(item.path)}
                 aria-label={item.label}
+                title={item.label}
                 aria-current={isActive(item.path, path) ? 'page' : undefined}
               >
                 <Icon name={item.icon} />

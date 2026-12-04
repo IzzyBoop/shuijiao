@@ -51,7 +51,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      class="icon-only ghost"
+      class="icon-only ghost theme-toggle"
       onClick={() => {
         setThemeState({ ...s, mode: next });
       }}
