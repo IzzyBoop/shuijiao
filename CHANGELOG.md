@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.4] - 2026-12-04
+
 ### Added
 
 - **A How-to guide.** The new How to tab walks you through Shuijiao one topic at a time:
