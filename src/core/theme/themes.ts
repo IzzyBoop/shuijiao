@@ -3,7 +3,7 @@ import { readRawPref, writeRawPref } from '../safe/prefs';
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 /**
- * The site's whole look: Classic, or 墨 Ink (beta), which has its own type, shapes and two
+ * The site's whole look: Classic, or 墨 Ink, which has its own type, shapes and two
  * palettes (ink in dark mode, paper in light mode) and ignores the colour theme.
  */
 export type SiteStyle = 'classic' | 'ink';

@@ -1766,9 +1766,7 @@ test.describe('on an iPad', () => {
   });
 });
 
-test('the 墨 Ink style (beta) can be switched on and off, and Classic never loads its fonts', async ({
-  page,
-}) => {
+test('the 墨 Ink style can be switched on and off, and Classic never loads its fonts', async ({ page }) => {
   const fonts: string[] = [];
   page.on('request', (r) => {
     if (/\.woff2$|\/fonts\//.test(r.url())) fonts.push(r.url());
@@ -1779,7 +1777,7 @@ test('the 墨 Ink style (beta) can be switched on and off, and Classic never loa
   await expect(html).not.toHaveAttribute('data-style', 'ink');
   expect(fonts).toEqual([]);
 
-  await page.getByRole('button', { name: '墨 Ink (beta)' }).click();
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   await expect(html).toHaveAttribute('data-style', 'ink');
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(html).toHaveAttribute('data-theme', 'ink');
@@ -1799,12 +1797,45 @@ test('the 墨 Ink style (beta) can be switched on and off, and Classic never loa
   await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
 });
 
+test('the 墨 Ink menu bar is slightly glassy, and solid for people who ask for more contrast', async ({
+  page,
+}) => {
+  await page.goto('./#/settings');
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
+  const bar = () =>
+    page.locator('.topbar').evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { blur: s.backdropFilter, fill: s.backgroundColor };
+    });
+  for (const mode of ['Dark', 'Light']) {
+    await page.getByRole('button', { name: mode, exact: true }).click();
+    const glassy = await bar();
+    expect(glassy.blur, mode).toContain('blur');
+    // See-through: its colour has an alpha below 1.
+    expect(glassy.fill, mode).toMatch(/\/ 0\.\d+\)$|^rgba\(.*, 0\.\d+\)$/);
+  }
+  // Classic's bar is untouched.
+  await page.getByRole('button', { name: 'Classic', exact: true }).click();
+  expect((await bar()).blur).toBe('none');
+
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
+  for (const media of [
+    { contrast: 'more' },
+    { contrast: 'no-preference', forcedColors: 'active' },
+  ] as const) {
+    await page.emulateMedia(media);
+    const solid = await bar();
+    expect(solid.blur).toBe('none');
+    expect(solid.fill).not.toMatch(/0\.\d+\)$/);
+  }
+});
+
 test('墨 Ink sets pinyin in a font that has every tone mark (no loose or borrowed marks)', async ({
   page,
 }) => {
   await addCard(page, '女兒');
   await page.goto('./#/settings');
-  await page.getByRole('button', { name: '墨 Ink (beta)' }).click();
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   await page.goto('./#/browse');
   await expect(page.locator('.flashcard')).toContainText('女兒');
   await page.keyboard.press('Space');
@@ -1852,7 +1883,7 @@ test('a Noto Serif TC download from v1.3.0 is cleaned up on the next visit', asy
   );
   expect(left).toEqual(['fraunces-abc.woff2']); // only the Noto pieces are removed
   await page.goto('./#/settings');
-  await page.getByRole('button', { name: '墨 Ink (beta)' }).click();
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   await expect(page.getByText(/Noto Serif TC/)).toHaveCount(0);
 });
 
@@ -2449,7 +2480,7 @@ test('the character style applies in Classic and 墨 Ink; Ink decoration stays s
       return weight;
     });
 
-  for (const look of ['Classic', '墨 Ink (beta)']) {
+  for (const look of ['Classic', '墨 Ink']) {
     await page.getByRole('button', { name: look, exact: true }).click();
     expect(await cardWeight()).toBe('400');
     await style.selectOption('sans');
@@ -2489,7 +2520,7 @@ test('Serif and Handwriting bring their own Chinese fonts for devices without on
   expect(await sheets()).toEqual(['cjk-serif']);
   await style.selectOption('kai');
   expect(await sheets()).toEqual(['cjk-kai']);
-  await page.getByRole('button', { name: '墨 Ink (beta)' }).click();
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   expect(await sheets()).toEqual(['cjk-kai', 'cjk-serif']); // Ink's logo is always serif
 
   // As on a phone: the browser fetches just the piece with the character, from this site.

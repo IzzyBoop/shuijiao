@@ -9,6 +9,14 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Changed
+
+- **墨 Ink is out of beta.** It's now just "墨 Ink" in Settings → Appearance → Site style.
+- **A slightly glassy menu bar in 墨 Ink.** The bar at the top is a little see-through, and the
+  page blurs softly as it scrolls under it. If your device is set to reduce transparency or
+  increase contrast, the bar stays solid.
+- Removed Herobrine.
+
 ## [2026.12.4] - 2026-12-04
 
 ### Added

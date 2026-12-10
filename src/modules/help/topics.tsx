@@ -661,8 +661,8 @@ function SettingsAndHelp() {
       <h2>Appearance</h2>
       <ul>
         <li>
-          <Ui>Site style</Ui>: <Ui>Classic</Ui>, or <Ui>墨 Ink (beta)</Ui>, a look with serif type and ink and
-          paper colours.
+          <Ui>Site style</Ui>: <Ui>Classic</Ui>, or <Ui>墨 Ink</Ui>, a look with serif type and ink and paper
+          colours.
         </li>
         <li>
           <Ui>Mode</Ui>: <Ui>Light</Ui>, <Ui>Dark</Ui>, or <Ui>System</Ui> to match your device. On a computer

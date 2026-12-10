@@ -488,7 +488,7 @@
   --tone5: #8fa0a2;
 }
 
-/* 墨 Ink (beta): its own two palettes, used whatever the theme (see styles/ink.css).
+/* 墨 Ink: its own two palettes, used whatever the theme (see styles/ink.css).
    Black paper and bone ink, or bone paper and black ink, with one burnt-orange signal. */
 [data-theme='ink'] {
   --bg: #000000;

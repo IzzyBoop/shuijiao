@@ -29,7 +29,7 @@ import { problemFrom, ProblemNotice, type Problem } from '../../core/ui/problem'
 const MODE_LABEL: Record<ThemeMode, string> = { light: 'Light', dark: 'Dark', system: 'System' };
 const SITE_STYLES: readonly [SiteStyle, string][] = [
   ['classic', 'Classic'],
-  ['ink', '墨 Ink (beta)'],
+  ['ink', '墨 Ink'],
 ];
 const FONT_LABEL: Record<HanziFont, string> = {
   sans: 'Sans',
@@ -47,7 +47,7 @@ function AppearancePanel() {
       <SettingRow
         id="set-style"
         label="Site style"
-        hint="墨 Ink is a new look in beta: serif type, ink and paper colours."
+        hint="墨 Ink is a different look: serif type, ink and paper colours."
       >
         <div class="segmented" role="group" aria-label="Site style" id="set-style">
           {SITE_STYLES.map(([style, label]) => (
@@ -84,7 +84,7 @@ function AppearancePanel() {
         <p class="small muted">
           墨 Ink has its own colours: black ink in dark mode, paper in light mode. Switch back to Classic to
           choose a colour theme.{' '}
-          <ExternalLink url={reportProblemUrl('Feedback on the 墨 Ink style (beta).')}>
+          <ExternalLink url={reportProblemUrl('Feedback on the 墨 Ink style.')}>
             Tell us what you think
           </ExternalLink>
         </p>
