@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.10] - 2026-12-10
+
 ### Changed
 
 - **墨 Ink is out of beta.** It's now just "墨 Ink" in Settings → Appearance → Site style.
