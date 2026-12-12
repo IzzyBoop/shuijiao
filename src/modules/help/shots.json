@@ -1,61 +1,61 @@
 {
   "start-study": {
-    "file": "help/start-study-f115f97707.jpg",
+    "file": "help/start-study-e29e475d56.jpg",
     "width": 560,
-    "height": 221
+    "height": 232
   },
   "add-check": {
-    "file": "help/add-check-a8de4ab632.jpg",
+    "file": "help/add-check-e9a1fb74dc.jpg",
     "width": 560,
-    "height": 1246
+    "height": 1208
   },
   "study-front": {
-    "file": "help/study-front-6a997794d4.jpg",
+    "file": "help/study-front-986c99b652.jpg",
     "width": 560,
     "height": 454
   },
   "study-back": {
-    "file": "help/study-back-0cd1e4b222.jpg",
+    "file": "help/study-back-3045b83014.jpg",
     "width": 560,
-    "height": 721
+    "height": 724
   },
   "course-page": {
-    "file": "help/course-page-271c474173.jpg",
+    "file": "help/course-page-dadbe7107a.jpg",
     "width": 560,
-    "height": 1058
+    "height": 1149
   },
   "cards-select": {
-    "file": "help/cards-select-8665a005c5.jpg",
+    "file": "help/cards-select-5e34e42b11.jpg",
     "width": 560,
-    "height": 937
+    "height": 995
   },
   "card-types": {
-    "file": "help/card-types-d8a7aa8f68.jpg",
+    "file": "help/card-types-e8d472dec2.jpg",
     "width": 560,
-    "height": 492
+    "height": 498
   },
   "progress": {
-    "file": "help/progress-98fae9a01c.jpg",
+    "file": "help/progress-e659ed961a.jpg",
     "width": 560,
-    "height": 988
+    "height": 959
   },
   "listen-player": {
-    "file": "help/listen-player-a17a0f2716.jpg",
+    "file": "help/listen-player-37f159ad93.jpg",
     "width": 390,
     "height": 760
   },
   "backup-panel": {
-    "file": "help/backup-panel-687f334af3.jpg",
+    "file": "help/backup-panel-ff25a404e4.jpg",
     "width": 560,
-    "height": 377
+    "height": 383
   },
   "share-panel": {
-    "file": "help/share-panel-e4e28ad15a.jpg",
+    "file": "help/share-panel-8d68846d35.jpg",
     "width": 560,
-    "height": 650
+    "height": 652
   },
   "settings-appearance": {
-    "file": "help/settings-appearance-bed82561e8.jpg",
+    "file": "help/settings-appearance-38cf48732e.jpg",
     "width": 560,
     "height": 588
   }

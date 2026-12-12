@@ -112,7 +112,7 @@ export function ListenPage() {
       <li key={track.index} class={isCurrent ? 'listen-current' : undefined}>
         <button
           type="button"
-          class="ghost listen-track"
+          class="ink-button is-quiet listen-track"
           aria-current={isCurrent ? 'true' : undefined}
           aria-label={
             playable ? `${playing ? 'Pause' : 'Play'} ${name}${flag ? ` (${flag})` : ''}` : `${name}: ${flag}`
@@ -125,8 +125,8 @@ export function ListenPage() {
           <Icon name={!playable ? 'alert' : playing ? 'pause' : 'play'} />
           <span class="grow">
             <span class="listen-title">{track.title}</span>
-            {where && <span class="muted small listen-where">{where}</span>}
-            {flag && <span class="small listen-flag">{flag}</span>}
+            {where && <span class="ink-muted ink-small listen-where">{where}</span>}
+            {flag && <span class="ink-small listen-flag">{flag}</span>}
           </span>
         </button>
       </li>
@@ -140,7 +140,7 @@ export function ListenPage() {
     return (
       <details
         key={`${lessonShown.name}|${group.name}`}
-        class="fold listen-group"
+        class="ink-fold listen-group"
         open={open}
         onToggle={(e) => {
           const now = e.currentTarget.open;
@@ -148,15 +148,15 @@ export function ListenPage() {
         }}
       >
         <summary>
-          <h2>{group.name}</h2>
+          <h2 class="ink-heading">{group.name}</h2>
           {!open && (
-            <span class="fold-count muted small">
+            <span class="fold-count ink-muted ink-small">
               {group.tracks.length} {group.tracks.length === 1 ? 'track' : 'tracks'}
             </span>
           )}
         </summary>
         {problems.length > 0 && (
-          <div class="notice warn listen-issues">
+          <div class="ink-notice is-caution listen-issues">
             <Icon name="alert" />
             <div>
               <p>
@@ -189,27 +189,28 @@ export function ListenPage() {
       <div class="page-head">
         <h1>Listen</h1>
       </div>
-      <p class="muted">
+      <p class="ink-muted">
         The audio for {BOOK}: the textbook and the Student Activities Manual. Pick a track to play it here,
         where you can slow it down and go back a few seconds at a time.
       </p>
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         It plays from Pearson's site, so you need an internet connection. Audio © Pearson Education.
       </p>
 
       {LESSONS.length === 0 ? (
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           The track list couldn't be loaded. The audio is still on{' '}
           <ExternalLink url={SOURCE || 'https://media.pearsoncmg.com/'}>Pearson's site</ExternalLink>.
         </div>
       ) : (
-        <section class="panel" id="listen-tracks">
+        <section class="ink-panel" id="listen-tracks">
           <div class="listen-find">
             <div class="field">
-              <label class="field-label" for="listen-lesson">
+              <label class="ink-label" for="listen-lesson">
                 Lesson
               </label>
               <select
+                class="ink-select"
                 id="listen-lesson"
                 value={String(lesson)}
                 disabled={q !== ''}
@@ -225,10 +226,11 @@ export function ListenPage() {
               </select>
             </div>
             <div class="field">
-              <label class="field-label" for="listen-search">
+              <label class="ink-label" for="listen-search">
                 Search every lesson
               </label>
               <input
+                class="ink-input"
                 id="listen-search"
                 type="search"
                 value={query}
@@ -242,7 +244,7 @@ export function ListenPage() {
 
           {q ? (
             <>
-              <p class="small muted" aria-live="polite">
+              <p class="ink-small ink-muted" aria-live="polite">
                 {found.length === 0
                   ? `No track matches “${q}”.`
                   : `${found.length} ${found.length === 1 ? 'track matches' : 'tracks match'}.`}
@@ -262,15 +264,15 @@ export function ListenPage() {
       <audio ref={player.ref} preload="none" />
 
       {current && (
-        <section class="panel listen-player" aria-label="Player">
+        <section class="ink-panel listen-player" aria-label="Player">
           <div class="listen-now">
             <strong class="listen-title">{current.title}</strong>
-            <span class="muted small">
+            <span class="ink-muted ink-small">
               {current.lesson} · {current.group}
             </span>
           </div>
           <div class="listen-seek">
-            <span class="small muted">{formatTime(player.state.time)}</span>
+            <span class="ink-small ink-muted">{formatTime(player.state.time)}</span>
             <input
               type="range"
               min="0"
@@ -284,13 +286,13 @@ export function ListenPage() {
                 player.seek(Number(e.currentTarget.value));
               }}
             />
-            <span class="small muted">{formatTime(player.state.duration)}</span>
+            <span class="ink-small ink-muted">{formatTime(player.state.duration)}</span>
           </div>
           <div class="listen-controls">
             <div class="row">
               <button
                 type="button"
-                class="icon-only"
+                class="ink-button icon-only"
                 aria-label="Previous track"
                 title="Previous track"
                 disabled={!previous}
@@ -301,6 +303,7 @@ export function ListenPage() {
                 <Icon name="previous" />
               </button>
               <button
+                class="ink-button"
                 type="button"
                 aria-label={`Back ${SKIP_SECONDS} seconds`}
                 title={`Back ${SKIP_SECONDS} seconds (←)`}
@@ -313,7 +316,7 @@ export function ListenPage() {
               </button>
               <button
                 type="button"
-                class="primary icon-only listen-play"
+                class="ink-button is-primary icon-only listen-play"
                 aria-label={player.state.playing ? 'Pause' : 'Play'}
                 title={`${player.state.playing ? 'Pause' : 'Play'} (space)`}
                 onClick={() => {
@@ -324,6 +327,7 @@ export function ListenPage() {
                 <Icon name={player.state.playing ? 'pause' : 'play'} />
               </button>
               <button
+                class="ink-button"
                 type="button"
                 aria-label={`Ahead ${SKIP_SECONDS} seconds`}
                 title={`Ahead ${SKIP_SECONDS} seconds (→)`}
@@ -336,7 +340,7 @@ export function ListenPage() {
               </button>
               <button
                 type="button"
-                class="icon-only"
+                class="ink-button icon-only"
                 aria-label="Next track"
                 title="Next track"
                 disabled={!next}
@@ -351,6 +355,7 @@ export function ListenPage() {
               <label class="listen-speed">
                 <span>Speed</span>
                 <select
+                  class="ink-select"
                   value={player.speed}
                   onChange={(e) => {
                     player.setSpeed(e.currentTarget.value as Speed);
@@ -363,7 +368,7 @@ export function ListenPage() {
                   ))}
                 </select>
               </label>
-              <label class="check">
+              <label class="ink-check">
                 <input
                   type="checkbox"
                   checked={player.repeat}
@@ -377,14 +382,14 @@ export function ListenPage() {
           </div>
           <div aria-live="polite">
             {player.state.failed ? (
-              <div class="notice error listen-error">
+              <div class="ink-notice is-bad listen-error">
                 <span>
                   Couldn't play this track. Check your internet connection. If it keeps failing, Pearson may
                   have moved it; the original site is on the <a href={href('/resources')}>Resources</a> page.
                 </span>
               </div>
             ) : (
-              player.state.loading && <p class="small muted">Loading…</p>
+              player.state.loading && <p class="ink-small ink-muted">Loading…</p>
             )}
           </div>
         </section>

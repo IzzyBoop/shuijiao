@@ -91,12 +91,12 @@ function ConfirmField(p: ConfirmFieldProps) {
   return (
     <div class={`confirm-field${p.confirmed ? ' confirmed' : ''}`}>
       <div class="row spread">
-        <label class="field-label" for={inputId}>
+        <label class="ink-label" for={inputId}>
           {p.label}
-          {p.origin === 'auto' && <span class="badge auto">auto-filled</span>}
-          {p.origin === 'edited' && <span class="badge">edited</span>}
+          {p.origin === 'auto' && <span class="ink-chip is-signal">auto-filled</span>}
+          {p.origin === 'edited' && <span class="ink-chip">edited</span>}
         </label>
-        <label class="check small">
+        <label class="ink-check ink-small">
           <input
             type="checkbox"
             checked={p.confirmed}
@@ -108,15 +108,19 @@ function ConfirmField(p: ConfirmFieldProps) {
           Looks right
         </label>
       </div>
-      {p.multiline ? <textarea {...common} rows={2} /> : <input type="text" {...common} />}
+      {p.multiline ? (
+        <textarea class="ink-input" {...common} rows={2} />
+      ) : (
+        <input class="ink-input" type="text" {...common} />
+      )}
       {p.options && p.options.length > 0 && (
-        <div class="chips mt">
-          <span class="small muted">Other options:</span>
+        <div class="ink-chips mt">
+          <span class="ink-small ink-muted">Other options:</span>
           {p.options.map((o) => (
             <button
               key={o}
               type="button"
-              class="chip"
+              class="ink-chip"
               onClick={() => {
                 p.onChange(o, 'edited');
               }}
@@ -391,7 +395,7 @@ export function CardEditor({ params }: RouteProps) {
 
   const deckSelect = (
     <div class="field">
-      <label class="field-label" for="card-deck">
+      <label class="ink-label" for="card-deck">
         Deck
       </label>
       {newDeckOpen ? (
@@ -399,7 +403,7 @@ export function CardEditor({ params }: RouteProps) {
           <div class="row">
             <input
               type="text"
-              class="grow"
+              class="ink-input grow"
               aria-label="New deck name"
               placeholder="e.g. Lesson 4"
               maxLength={LIMITS.deckName}
@@ -419,18 +423,18 @@ export function CardEditor({ params }: RouteProps) {
             />
             <button
               type="button"
-              class="primary"
+              class="ink-button is-primary"
               disabled={!newDeckName.trim()}
               onClick={() => void createDeck()}
             >
               Create
             </button>
-            <button type="button" onClick={closeNewDeck}>
+            <button class="ink-button" type="button" onClick={closeNewDeck}>
               Cancel
             </button>
           </div>
           {newDeckError && (
-            <div class="small warn-text" role="alert">
+            <div class="ink-small warn-text" role="alert">
               {problemText(newDeckError)}
               <ReportLink problem={newDeckError} />
             </div>
@@ -440,7 +444,7 @@ export function CardEditor({ params }: RouteProps) {
         <div class="row">
           <select
             id="card-deck"
-            class="grow"
+            class="ink-select grow"
             value={draft.deckId}
             onChange={(e) => {
               const deckId = e.currentTarget.value;
@@ -454,6 +458,7 @@ export function CardEditor({ params }: RouteProps) {
             ))}
           </select>
           <button
+            class="ink-button"
             type="button"
             onClick={() => {
               setNewDeckOpen(true);
@@ -474,12 +479,12 @@ export function CardEditor({ params }: RouteProps) {
       </div>
 
       {saved && (
-        <div class="notice ok" role="status">
+        <div class="ink-notice is-good" role="status">
           <Icon name="check" /> Saved <Trad text={saved} />. Add another below.
         </div>
       )}
       {error && (
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           {problemText(error)}
           <ReportLink problem={error} />
         </div>
@@ -487,17 +492,17 @@ export function CardEditor({ params }: RouteProps) {
 
       {!editingId && (
         <form
-          class="panel stack"
+          class="ink-panel stack"
           onSubmit={(e) => {
             e.preventDefault();
             void lookUp();
           }}
         >
           <label class="field">
-            <span class="field-label">Word or sentence in Chinese</span>
+            <span class="ink-label">Word or sentence in Chinese</span>
             <input
               type="text"
-              class="big-input"
+              class="ink-input big-input"
               lang="zh"
               value={input}
               maxLength={LIMITS.hanzi}
@@ -509,13 +514,17 @@ export function CardEditor({ params }: RouteProps) {
             />
           </label>
           <div class="row">
-            <button type="submit" class="primary" disabled={!input.trim() || phase === 'loading'}>
+            <button
+              type="submit"
+              class="ink-button is-primary"
+              disabled={!input.trim() || phase === 'loading'}
+            >
               {phase === 'loading' ? 'Looking up…' : 'Fill in details'}
             </button>
-            <span class="small muted">Traditional or simplified both work.</span>
+            <span class="ink-small ink-muted">Traditional or simplified both work.</span>
           </div>
           {phase === 'loading' && (
-            <p class="small muted">
+            <p class="ink-small ink-muted">
               The first time, this downloads the dictionary (about 4 MB). After that it works offline.
             </p>
           )}
@@ -523,14 +532,14 @@ export function CardEditor({ params }: RouteProps) {
       )}
 
       {phase === 'review' && (
-        <section class="panel stack">
+        <section class="ink-panel stack">
           <div class="row spread">
-            <h2>Check each field</h2>
+            <h2 class="ink-heading">Check each field</h2>
             <div class="row">
               <InfoTip label="What's the difference between a word and a sentence?">
                 <span class="tip-grid">
                   <span>
-                    <strong>Word</strong> <span class="muted">e.g. 銀行</span>
+                    <strong>Word</strong> <span class="ink-muted">e.g. 銀行</span>
                     <span class="tip-list">
                       <span>Pinyin word by word: yínháng</span>
                       <span>Characters shown large on flashcards</span>
@@ -538,7 +547,7 @@ export function CardEditor({ params }: RouteProps) {
                     </span>
                   </span>
                   <span>
-                    <strong>Sentence</strong> <span class="muted">e.g. 我們去銀行。</span>
+                    <strong>Sentence</strong> <span class="ink-muted">e.g. 我們去銀行。</span>
                     <span class="tip-list">
                       <span>Pinyin as a sentence: Wǒmen qù yínháng.</span>
                       <span>Shown smaller so it fits on the card</span>
@@ -548,9 +557,10 @@ export function CardEditor({ params }: RouteProps) {
                 </span>
                 <span class="tip-foot">You can filter words or sentences on the Cards page.</span>
               </InfoTip>
-              <div class="segmented" role="group" aria-label="Card kind">
+              <div class="ink-segmented" role="group" aria-label="Card kind">
                 {(['word', 'sentence'] as const).map((k) => (
                   <button
+                    class="ink-button"
                     key={k}
                     type="button"
                     aria-pressed={draft.kind === k}
@@ -565,7 +575,7 @@ export function CardEditor({ params }: RouteProps) {
             </div>
           </div>
           {duplicates.length > 0 && (
-            <div class="notice warn" role="status">
+            <div class="ink-notice is-caution" role="status">
               <Icon name="alert" />
               <span>
                 <strong>
@@ -582,7 +592,7 @@ export function CardEditor({ params }: RouteProps) {
             </div>
           )}
           {fill && !fill.inDictionary && fill.kind === 'word' && (
-            <div class="notice warn">
+            <div class="ink-notice is-caution">
               This exact word isn't in the dictionary, so please check every field carefully.
             </div>
           )}
@@ -644,10 +654,11 @@ export function CardEditor({ params }: RouteProps) {
           />
 
           <label class="field">
-            <span class="field-label">
-              Notes <span class="badge">optional</span>
+            <span class="ink-label">
+              Notes <span class="ink-chip">optional</span>
             </span>
             <textarea
+              class="ink-input"
               value={draft.notes}
               maxLength={LIMITS.notes}
               rows={2}
@@ -660,10 +671,11 @@ export function CardEditor({ params }: RouteProps) {
           <div class="grid">
             {deckSelect}
             <label class="field">
-              <span class="field-label">
-                Tags <span class="badge">optional</span>
+              <span class="ink-label">
+                Tags <span class="ink-chip">optional</span>
               </span>
               <input
+                class="ink-input"
                 type="text"
                 value={draft.tags}
                 placeholder="lesson-3, food"
@@ -678,7 +690,7 @@ export function CardEditor({ params }: RouteProps) {
 
           <div class="row spread">
             <div class="confirm-all">
-              <label class="check">
+              <label class="ink-check">
                 <input
                   type="checkbox"
                   checked={allConfirmed}
@@ -688,7 +700,7 @@ export function CardEditor({ params }: RouteProps) {
                 />
                 <strong>All fields look right</strong>
               </label>
-              <span class="small muted">
+              <span class="ink-small ink-muted">
                 {allConfirmed
                   ? 'All fields checked.'
                   : emptyFields.length > 0
@@ -698,11 +710,16 @@ export function CardEditor({ params }: RouteProps) {
             </div>
             <div class="row">
               {existing && (
-                <button type="button" class="danger" onClick={() => void remove()}>
+                <button type="button" class="ink-button is-danger" onClick={() => void remove()}>
                   <Icon name="trash" /> Delete
                 </button>
               )}
-              <button type="button" class="primary" disabled={!allConfirmed} onClick={() => void save()}>
+              <button
+                type="button"
+                class="ink-button is-primary"
+                disabled={!allConfirmed}
+                onClick={() => void save()}
+              >
                 <Icon name="check" /> {existing ? 'Save changes' : 'Save card'}
               </button>
             </div>
@@ -720,7 +737,7 @@ export function CardEditor({ params }: RouteProps) {
           <>
             <button
               type="button"
-              class="primary"
+              class="ink-button is-primary"
               autofocus
               onClick={() => {
                 setPendingDuplicate(null);
@@ -738,7 +755,7 @@ export function CardEditor({ params }: RouteProps) {
             >
               Open existing card
             </button>
-            <button type="button" class="danger" onClick={() => void save(true)}>
+            <button type="button" class="ink-button is-danger" onClick={() => void save(true)}>
               {existing ? 'Save anyway' : 'Add anyway'}
             </button>
           </>
@@ -753,14 +770,14 @@ export function CardEditor({ params }: RouteProps) {
           {pendingDuplicate?.matches.map((c) => (
             <li key={c.id}>
               <Trad text={c.traditional} class="card-row-hanzi" />
-              {c.simplified !== c.traditional && <Simp text={c.simplified} class="muted" />}
+              {c.simplified !== c.traditional && <Simp text={c.simplified} class="ink-muted" />}
               <Pinyin text={c.pinyin} />
-              <span class="badge">{deckName(c.deckId)}</span>
-              <span class="small muted full truncate">{c.meaning}</span>
+              <span class="ink-chip">{deckName(c.deckId)}</span>
+              <span class="ink-small ink-muted full truncate">{c.meaning}</span>
             </li>
           ))}
         </ul>
-        <p class="small muted">
+        <p class="ink-small ink-muted">
           {existing
             ? 'Saving anyway leaves you with two cards for the same characters, studied separately.'
             : 'Adding it anyway gives you a second card that is studied separately.'}
@@ -784,13 +801,13 @@ function AmbiguityHints({
     void loadAutofill().then(setTools);
   }, []);
   return (
-    <div class="notice warn mt">
+    <div class="ink-notice is-caution mt">
       <div class="stack full">
-        <span class="small">
+        <span class="ink-small">
           Some simplified characters have more than one traditional form. Check these:
         </span>
         {fill.ambiguous.map((a) => (
-          <div key={a.index} class="chips">
+          <div key={a.index} class="ink-chips">
             <Simp text={a.simplified} /> →
             {a.options.map((o) => {
               const current = [...draft.traditional]
@@ -800,7 +817,7 @@ function AmbiguityHints({
                 <button
                   key={o.traditional}
                   type="button"
-                  class="chip"
+                  class="ink-chip"
                   aria-pressed={current === o.traditional}
                   disabled={!tools}
                   onClick={() => {
@@ -817,7 +834,7 @@ function AmbiguityHints({
                     }
                   }}
                 >
-                  <Trad text={o.traditional} /> <span class="muted">{o.gloss}</span>
+                  <Trad text={o.traditional} /> <span class="ink-muted">{o.gloss}</span>
                 </button>
               );
             })}
@@ -831,7 +848,7 @@ function AmbiguityHints({
 function GlossHints({ fill, kind }: { fill: AutoFill; kind: CardKind }) {
   return (
     <details class="mt" open={kind === 'sentence'}>
-      <summary class="small">Word-by-word dictionary hints</summary>
+      <summary class="ink-small">Word-by-word dictionary hints</summary>
       <table class="gloss-table">
         <tbody>
           {fill.wordGlosses.map((g, i) => (
@@ -848,7 +865,7 @@ function GlossHints({ fill, kind }: { fill: AutoFill; kind: CardKind }) {
         </tbody>
       </table>
       {kind === 'sentence' && (
-        <p class="small muted">Write the sentence's meaning in your own words above.</p>
+        <p class="ink-small ink-muted">Write the sentence's meaning in your own words above.</p>
       )}
     </details>
   );

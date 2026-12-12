@@ -35,10 +35,15 @@ export function Dialog({
   }, [open]);
 
   return (
-    <dialog ref={ref} class={`dialog${wide ? ' wide' : ''}`} aria-labelledby={titleId} onClose={onClose}>
+    <dialog
+      ref={ref}
+      class={`ink-dialog${wide ? ' is-wide' : ''}`}
+      aria-labelledby={titleId}
+      onClose={onClose}
+    >
       <h2 id={titleId}>{title}</h2>
       <div class="stack">{children}</div>
-      {actions !== undefined && <div class="dialog-actions">{actions}</div>}
+      {actions !== undefined && <div class="ink-dialog-actions">{actions}</div>}
     </dialog>
   );
 }

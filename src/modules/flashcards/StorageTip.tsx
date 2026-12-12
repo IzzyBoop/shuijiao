@@ -30,7 +30,7 @@ export function StorageTip() {
   const closeButton = (
     <button
       type="button"
-      class="icon-only ghost notice-close"
+      class="ink-button is-quiet icon-only notice-close"
       aria-label="Hide this tip for a month"
       title="Hide for a month"
       onClick={close}
@@ -44,14 +44,14 @@ export function StorageTip() {
   if (erasesIdleSites() && !isInstalled()) {
     const where = isAppleTouch() ? 'Home Screen' : 'Dock';
     return (
-      <div class="notice warn">
+      <div class="ink-notice is-caution">
         <Icon name="alert" />
         <div class="grow stack-tight">
           <p>
             Safari deletes a website's data if you don't open it for 7 days, and your cards would go with it.
             Apps on your {where} are kept. To move your cards there:
           </p>
-          <ol class="small">
+          <ol class="ink-small">
             <li>
               <a href={href('/settings')}>Download a backup</a>.
             </li>
@@ -76,7 +76,7 @@ export function StorageTip() {
 
   if (result === 'granted') {
     return (
-      <div class="notice ok" role="status">
+      <div class="ink-notice is-good" role="status">
         <Icon name="check" />
         <span class="grow">Done: your browser will keep your cards even when space runs low.</span>
         {closeButton}
@@ -85,7 +85,7 @@ export function StorageTip() {
   }
   if (result === 'refused') {
     return (
-      <div class="notice" role="status">
+      <div class="ink-notice" role="status">
         <Icon name="alert" />
         <span class="grow">
           Your browser said no. Installing 水餃 as an app (from the browser's menu) usually lets it keep your
@@ -98,12 +98,13 @@ export function StorageTip() {
   if (!canPersistStorage() || persisted.data !== false) return null;
 
   return (
-    <div class="notice">
+    <div class="ink-notice">
       <Icon name="alert" />
       <div class="grow stack-tight">
         <p>Your browser may clear your cards if your device runs low on space.</p>
         <div>
           <button
+            class="ink-button"
             type="button"
             onClick={() => {
               void requestPersistentStorage().then((granted) => {

@@ -1,0 +1,431 @@
+/*
+ * Classic: Shuijiao's original look, with the colour themes from themes.css. Ink's parts are
+ * restyled here to look as they did before Ink: system fonts, rounded corners, pills, and
+ * sentence case. Loaded after app.css. Every selector starts with :where(…), which adds
+ * nothing to its weight, so each rule wins over the Ink rule it mirrors by coming later,
+ * and never over the app's more specific ones.
+ */
+
+/* The theme sets the colours; these fill in the ones Ink uses that the themes don't have. */
+:root[data-palette='classic'] {
+  --surface-3: var(--surface-2);
+  --border-strong: var(--border);
+  --sun: var(--accent);
+  --on-sun: var(--on-accent);
+  --sun-text: var(--accent);
+  --info: var(--tone4);
+  --focus: var(--accent);
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-ui);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --label-size: 0.8rem;
+  --label-track: 0.04em;
+  --radius: 8px;
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+}
+
+/* No paper grain and no glyph behind the page. */
+:where([data-palette='classic']) body::after,
+:where([data-palette='classic']) [data-ink-glyph]::before {
+  content: none;
+}
+
+/* ---------- Type ---------- */
+
+:where([data-palette='classic']) body {
+  line-height: 1.5;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+:where([data-palette='classic']) h1 {
+  font: 700 1.6rem/1.25 var(--font-ui);
+  letter-spacing: 0;
+}
+
+:where([data-palette='classic']) a {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+:where([data-palette='classic']) .ink-heading {
+  display: block;
+  margin: 0 0 12px;
+  font: 700 1.2rem/1.25 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+:where([data-palette='classic']) .ink-heading::after,
+:where([data-palette='classic']) .ink-sections .ink-heading::before {
+  content: none;
+}
+
+/* Folds: a chevron at the right that points down when open. */
+:where([data-palette='classic']) .ink-fold > summary::before {
+  content: none;
+}
+:where([data-palette='classic']) .ink-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 2px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--dur) var(--ease);
+}
+:where([data-palette='classic']) .ink-fold:not([open]) > summary::after {
+  transform: rotate(-45deg);
+}
+:where([data-palette='classic']) .ink-fold > summary:hover::after {
+  border-color: var(--text);
+}
+
+:where([data-palette='classic']) .ink-label {
+  font: 600 1rem/1.3 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+:where([data-palette='classic']) .ink-dialog > h2 {
+  font: 700 1.2rem/1.25 var(--font-ui);
+}
+
+:where([data-palette='classic']) .face-label,
+:where([data-palette='classic']) .dup-label,
+:where([data-palette='classic']) .section-heading {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Top bar, menu, and footer ---------- */
+
+:where([data-palette='classic']) .ink-topbar {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:where([data-palette='classic']) .ink-brand {
+  font: 700 1rem/1 var(--font-ui);
+  letter-spacing: 0;
+}
+
+/* The dumpling emoji on an accent tile. */
+:where([data-palette='classic']) .brand-mark {
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 20px;
+  line-height: 1;
+  /* Colour emoji fonts, so the dumpling shows in colour on every system. */
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+:where([data-palette='classic']) .brand-mark::before {
+  content: none;
+}
+
+:where([data-palette='classic']) .ink-nav {
+  align-self: center;
+}
+
+:where([data-palette='classic']) .ink-nav a {
+  padding-block: 8px; /* the sides narrow on phones, in app.css */
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where([data-palette='classic']) .ink-nav a:hover {
+  background: var(--surface-2);
+}
+:where([data-palette='classic']) .ink-nav a[aria-current='page'] {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+:where([data-palette='classic']) .ink-footer {
+  font: 400 0.85rem/1.5 var(--font-ui);
+  letter-spacing: 0;
+}
+
+/* ---------- Surfaces ---------- */
+
+:where([data-palette='classic']) .ink-panel,
+:where([data-palette='classic']) .ink-dialog,
+:where([data-palette='classic']) .flashcard,
+:where([data-palette='classic']) .update-banner {
+  border-radius: var(--radius-lg);
+}
+
+:where([data-palette='classic']) .ink-panel {
+  padding: 16px;
+}
+
+:where([data-palette='classic']) .ink-notice {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: inherit;
+}
+:where([data-palette='classic']) .ink-notice.is-caution {
+  border-color: var(--warn);
+}
+:where([data-palette='classic']) .ink-notice.is-bad {
+  border-color: var(--danger);
+}
+:where([data-palette='classic']) .ink-notice.is-good {
+  border-color: var(--ok);
+}
+:where([data-palette='classic']) .site-notice {
+  border-color: var(--accent);
+}
+
+:where([data-palette='classic']) .ink-chip {
+  padding: 1px 8px;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 400 0.75rem/1.5 var(--font-ui);
+  letter-spacing: 0;
+}
+:where([data-palette='classic']) .ink-chip.is-good {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+:where([data-palette='classic']) .ink-chip.is-caution {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+:where([data-palette='classic']) .ink-chip.is-signal {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:where([data-palette='classic']) button.ink-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+:where([data-palette='classic']) .ink-version {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-color: var(--border);
+  border-radius: 999px;
+  font: 400 0.8rem/1 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where([data-palette='classic']) .ink-version-mark {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Controls ---------- */
+
+:where([data-palette='classic']) .ink-button {
+  gap: 6px;
+  padding: 8px 14px;
+  border-color: var(--border);
+  background: var(--surface-2);
+  font: 400 1rem/1.2 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where([data-palette='classic']) .ink-button:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+:where([data-palette='classic']) .ink-button.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+:where([data-palette='classic']) .ink-button.is-danger {
+  border-color: var(--border);
+}
+:where([data-palette='classic']) .ink-button.is-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+:where([data-palette='classic']) .ink-button.icon-only {
+  padding: 8px;
+}
+
+:where([data-palette='classic']) .ink-input,
+:where([data-palette='classic']) .ink-select {
+  border-color: var(--border);
+  background-color: var(--bg);
+}
+:where([data-palette='classic']) .ink-input {
+  padding: 9px 12px;
+}
+
+:where([data-palette='classic']) .ink-segmented {
+  border-color: var(--border);
+  overflow: hidden;
+}
+:where([data-palette='classic']) .ink-segmented button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-right-color: var(--border);
+  color: var(--text);
+  font: 400 1rem/1.2 var(--font-ui);
+}
+
+/* The switch: a round knob in a pill. */
+:where([data-palette='classic']) input.ink-switch {
+  width: 46px;
+  height: 26px;
+  border-color: var(--border);
+  border-radius: 999px;
+}
+:where([data-palette='classic']) .ink-switch::before {
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+:where([data-palette='classic']) .ink-switch:checked::before {
+  transform: translateX(20px);
+}
+
+/* The deck filter on the Cards page: pills, the chosen one filled. */
+:where([data-palette='classic']) .ink-tabs {
+  gap: 6px;
+  border-bottom: 0;
+}
+:where([data-palette='classic']) .ink-tabs a {
+  min-height: 36px;
+  align-items: center;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 400 0.9rem/1.2 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where([data-palette='classic']) .ink-tabs a[aria-current='page'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:where([data-palette='classic']) .ink-tabs a[aria-current='page'] .ink-tab-count {
+  color: inherit;
+}
+:where([data-palette='classic']) .ink-tab-count {
+  font: 400 0.75rem/1 var(--font-ui);
+}
+
+/* ---------- Study ---------- */
+
+:where([data-palette='classic']) .flashcard hr {
+  border-top-style: dashed;
+}
+
+:where([data-palette='classic']) .face-pinyin {
+  font: 400 1.5rem/1.3 var(--font-ui);
+  letter-spacing: 0;
+}
+
+:where([data-palette='classic']) .face-meaning {
+  font: 400 1.15rem/1.4 var(--font-ui);
+}
+
+/* Four separate buttons, each edged in its own colour. */
+:where([data-palette='classic']) .grade-bar {
+  gap: 8px;
+  border: 0;
+}
+:where([data-palette='classic']) .grade-bar .ink-button {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+:where([data-palette='classic']) .grade-bar .ink-button.grade-1 {
+  border-color: var(--danger);
+}
+:where([data-palette='classic']) .grade-bar .ink-button.grade-2 {
+  border-color: var(--warn);
+}
+:where([data-palette='classic']) .grade-bar .ink-button.grade-3 {
+  border-color: var(--ok);
+  background: var(--surface-2);
+  color: var(--text);
+}
+:where([data-palette='classic']) .grade-bar .ink-button.grade-4 {
+  border-color: var(--accent);
+}
+:where([data-palette='classic']) .grade-bar .interval {
+  font: 400 0.75rem/1 var(--font-ui);
+}
+:where([data-palette='classic']) .grade-bar .grade-3 .interval {
+  color: var(--muted);
+  opacity: 1;
+}
+
+:where([data-palette='classic']) .stat,
+:where([data-palette='classic']) .stat-tile-value {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:where([data-palette='classic']) .stat-label {
+  font: 500 1rem/1.3 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:where([data-palette='classic']) .stat-tile-label {
+  font: 400 0.8rem/1.3 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Progress: separate rounded tiles. */
+:where([data-palette='classic']) .stat-tiles {
+  gap: 8px;
+  border: 0;
+}
+:where([data-palette='classic']) .stat-tile {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+:where([data-palette='classic']) .ink-heat {
+  border-radius: 2px;
+}
+:where([data-palette='classic']) .ink-heatmap-months,
+:where([data-palette='classic']) .ink-heatmap-days,
+:where([data-palette='classic']) .ink-bars-count {
+  font-family: var(--font-ui);
+}
+:where([data-palette='classic']) .ink-bars-name {
+  font: 400 0.8rem/1.2 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where([data-palette='classic']) .ink-meter-count {
+  font-family: var(--font-ui);
+}
+
+:where([data-palette='classic']) .strokes-char[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+/* Listen: the playing track's name in the accent colour. */
+:where([data-palette='classic']) .listen-current .listen-title {
+  color: var(--accent);
+  font-weight: 600;
+}

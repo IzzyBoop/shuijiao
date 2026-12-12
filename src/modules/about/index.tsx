@@ -9,11 +9,11 @@ function AboutPage() {
     <>
       <div class="page-head">
         <h1>About</h1>
-        <span class="badge">Version {__APP_VERSION__}</span>
+        <span class="ink-chip">Version {__APP_VERSION__}</span>
       </div>
 
-      <section class="panel stack">
-        <h2>Your privacy</h2>
+      <section class="ink-panel stack">
+        <h2 class="ink-heading">Your privacy</h2>
         <p>
           Everything you add (cards, decks, review history, and settings) is stored only in this browser on
           this device. None of it is sent to a server, and there are no accounts, trackers, or analytics.
@@ -31,8 +31,8 @@ function AboutPage() {
         </p>
       </section>
 
-      <section class="panel stack">
-        <h2>Something not working?</h2>
+      <section class="ink-panel stack">
+        <h2 class="ink-heading">Something not working?</h2>
         <p>
           Tell the developer what happened. The form opens in a new tab with the portal's version filled in;
           nothing about your cards is sent.
@@ -44,8 +44,8 @@ function AboutPage() {
 
       <WhatsNew />
 
-      <section class="panel stack">
-        <h2>Credits and licences</h2>
+      <section class="ink-panel stack">
+        <h2 class="ink-heading">Credits and licences</h2>
         <p>
           Dictionary data:{' '}
           <ExternalLink url="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</ExternalLink>,

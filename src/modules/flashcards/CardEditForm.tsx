@@ -138,7 +138,7 @@ export function CardEditForm({
       }}
     >
       {error && (
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           {problemText(error)}
           <ReportLink problem={error} />
         </div>
@@ -146,8 +146,9 @@ export function CardEditForm({
       <div class="grid">
         {EDIT_FIELDS.map((f, i) => (
           <label class="field" key={f.key}>
-            <span class="field-label">{f.label}</span>
+            <span class="ink-label">{f.label}</span>
             <input
+              class="ink-input"
               type="text"
               ref={i === 0 ? first : null}
               lang={f.lang}
@@ -161,8 +162,9 @@ export function CardEditForm({
           </label>
         ))}
         <label class="field">
-          <span class="field-label">Notes</span>
+          <span class="ink-label">Notes</span>
           <input
+            class="ink-input"
             type="text"
             maxLength={LIMITS.notes}
             value={notes}
@@ -172,8 +174,9 @@ export function CardEditForm({
           />
         </label>
         <label class="field">
-          <span class="field-label">Tags</span>
+          <span class="ink-label">Tags</span>
           <input
+            class="ink-input"
             type="text"
             value={tags}
             onInput={(e) => {
@@ -182,8 +185,9 @@ export function CardEditForm({
           />
         </label>
         <label class="field">
-          <span class="field-label">Word or sentence</span>
+          <span class="ink-label">Word or sentence</span>
           <select
+            class="ink-select"
             value={kind}
             onChange={(e) => {
               setKind(e.currentTarget.value === 'sentence' ? 'sentence' : 'word');
@@ -195,8 +199,9 @@ export function CardEditForm({
         </label>
         {newDeck === null ? (
           <label class="field">
-            <span class="field-label">Deck</span>
+            <span class="ink-label">Deck</span>
             <select
+              class="ink-select"
               value={deckId}
               onChange={(e) => {
                 const value = e.currentTarget.value;
@@ -218,14 +223,14 @@ export function CardEditForm({
           </label>
         ) : (
           <div class="field">
-            <label class="field-label" for={newDeckId}>
+            <label class="ink-label" for={newDeckId}>
               New deck
             </label>
             <div class="row">
               <input
                 id={newDeckId}
                 type="text"
-                class="grow"
+                class="ink-input grow"
                 placeholder="e.g. Lesson 4"
                 maxLength={LIMITS.deckName}
                 value={newDeck}
@@ -245,10 +250,16 @@ export function CardEditForm({
                   }
                 }}
               />
-              <button type="button" disabled={!newDeck.trim()} onClick={() => void createDeck()}>
+              <button
+                class="ink-button"
+                type="button"
+                disabled={!newDeck.trim()}
+                onClick={() => void createDeck()}
+              >
                 Create
               </button>
               <button
+                class="ink-button"
                 type="button"
                 onClick={() => {
                   setNewDeck(null);
@@ -266,7 +277,7 @@ export function CardEditForm({
           {onOpenFullEditor && (
             <button
               type="button"
-              class="ghost"
+              class="ink-button is-quiet"
               onClick={() => {
                 onOpenFullEditor({
                   ...card,
@@ -283,10 +294,10 @@ export function CardEditForm({
           )}
         </span>
         <div class="row">
-          <button type="button" onClick={onCancel}>
+          <button class="ink-button" type="button" onClick={onCancel}>
             Cancel <span class="kbd">Esc</span>
           </button>
-          <button type="submit" class="primary">
+          <button type="submit" class="ink-button is-primary">
             <Icon name="check" /> Save <span class="kbd">Enter</span>
           </button>
         </div>

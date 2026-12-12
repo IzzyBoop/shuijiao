@@ -105,7 +105,7 @@ export function CardFaces({
           <>
             <hr />
             <CardSide card={card} fields={back} alsoShown={front} />
-            {card.notes && <div class="muted small">{card.notes}</div>}
+            {card.notes && <div class="ink-muted ink-small">{card.notes}</div>}
           </>
         )}
       </div>

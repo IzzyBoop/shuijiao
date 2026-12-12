@@ -96,7 +96,7 @@ export function DecksPage() {
         <h1>Decks</h1>
       </div>
       {error && (
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           {problemText(error)}
           <ReportLink problem={error} />
         </div>
@@ -104,20 +104,20 @@ export function DecksPage() {
       {sameNameGroups.map((group) => {
         const cards = group.reduce((n, d) => n + (data.data?.counts.get(d.id) ?? 0), 0);
         return (
-          <div class="notice warn" key={deckNameKey(group[0]?.name ?? '')}>
+          <div class="ink-notice is-caution" key={deckNameKey(group[0]?.name ?? '')}>
             <Icon name="alert" />
             <span class="grow">
               You have {group.length} decks called “{group[0]?.name}” ({cards} card{cards === 1 ? '' : 's'} in
               total).
             </span>
-            <button type="button" class="primary" onClick={() => void merge(group)}>
+            <button type="button" class="ink-button is-primary" onClick={() => void merge(group)}>
               Merge into one
             </button>
           </div>
         );
       })}
       <form
-        class="panel row"
+        class="ink-panel row"
         onSubmit={(e) => {
           e.preventDefault();
           void add();
@@ -125,7 +125,7 @@ export function DecksPage() {
       >
         <input
           type="text"
-          class="grow"
+          class="ink-input grow"
           placeholder="New deck name, e.g. Lesson 4"
           aria-label="New deck name"
           value={name}
@@ -134,13 +134,14 @@ export function DecksPage() {
             setName(e.currentTarget.value);
           }}
         />
-        <button type="submit" class="primary" disabled={!name.trim()}>
+        <button type="submit" class="ink-button is-primary" disabled={!name.trim()}>
           <Icon name="plus" /> Add deck
         </button>
       </form>
-      <section class="panel stack-tight" id="deck-list">
+      <section class="ink-panel stack-tight" id="deck-list">
         {decks.length > LIST_PAGE && (
           <input
+            class="ink-input"
             type="search"
             value={query}
             placeholder="Find a deck"
@@ -152,12 +153,13 @@ export function DecksPage() {
         )}
         {decks.length > 1 && (
           <div class="row deck-bulk" role="group" aria-label="Selected decks">
-            <span class="small muted grow" aria-live="polite">
+            <span class="ink-small ink-muted grow" aria-live="polite">
               {chosen.length === 0
                 ? 'Tick decks to delete several at once.'
                 : `${chosen.length} of ${decks.length} selected`}
             </span>
             <button
+              class="ink-button"
               type="button"
               disabled={found.every((d) => selected.has(d.id))}
               onClick={() => {
@@ -170,6 +172,7 @@ export function DecksPage() {
               {q ? `Select these ${found.length}` : 'Select all'}
             </button>
             <button
+              class="ink-button"
               type="button"
               disabled={chosen.length === 0}
               onClick={() => {
@@ -180,7 +183,7 @@ export function DecksPage() {
             </button>
             <button
               type="button"
-              class="danger"
+              class="ink-button is-danger"
               disabled={chosen.length === 0 || chosen.length === decks.length}
               title={chosen.length === decks.length ? 'You need to keep at least one deck' : undefined}
               onClick={() => {
@@ -193,10 +196,12 @@ export function DecksPage() {
           </div>
         )}
         {decks.length > 1 && chosen.length === decks.length && (
-          <p class="small muted">You need to keep at least one deck, so untick one to delete the rest.</p>
+          <p class="ink-small ink-muted">
+            You need to keep at least one deck, so untick one to delete the rest.
+          </p>
         )}
         <Pager paging={paging} label="Deck pages" />
-        {found.length === 0 && <p class="small muted">No deck matches “{query.trim()}”.</p>}
+        {found.length === 0 && <p class="ink-small ink-muted">No deck matches “{query.trim()}”.</p>}
         <ul class="list">
           {paging.shown.map((d) => {
             const count = data.data?.counts.get(d.id) ?? 0;
@@ -216,13 +221,13 @@ export function DecksPage() {
                   <a class="truncate" href={href(`/cards/deck/${d.id}`)}>
                     {d.name}
                   </a>
-                  <div class="small muted">
+                  <div class="ink-small ink-muted">
                     {count} card{count === 1 ? '' : 's'}
                   </div>
                 </div>
                 <button
                   type="button"
-                  class="icon-only"
+                  class="ink-button icon-only"
                   aria-label={`Rename ${d.name}`}
                   onClick={() => void rename(d)}
                 >
@@ -230,7 +235,7 @@ export function DecksPage() {
                 </button>
                 <button
                   type="button"
-                  class="icon-only ghost danger"
+                  class="ink-button is-danger is-quiet icon-only"
                   aria-label={`Delete ${d.name}`}
                   disabled={decks.length <= 1}
                   title={decks.length <= 1 ? 'You need at least one deck' : undefined}
@@ -248,7 +253,7 @@ export function DecksPage() {
         <Pager paging={paging} label="Deck pages" bottom topId="deck-list" />
       </section>
       {decks.length <= 1 && (
-        <p class="small muted">You need at least one deck, so the last one can't be deleted.</p>
+        <p class="ink-small ink-muted">You need at least one deck, so the last one can't be deleted.</p>
       )}
 
       {deleting && (
@@ -315,10 +320,10 @@ function DeleteDeckDialog({
       onClose={onClose}
       actions={
         <>
-          <button type="button" class="primary" autofocus onClick={onClose}>
+          <button type="button" class="ink-button is-primary" autofocus onClick={onClose}>
             Cancel
           </button>
-          <button type="button" class="danger" disabled={busy} onClick={() => void confirm()}>
+          <button type="button" class="ink-button is-danger" disabled={busy} onClick={() => void confirm()}>
             <Icon name="trash" />{' '}
             {count > 0 && mode === 'delete' ? `Delete ${deckWord} and ${cards}` : `Delete ${deckWord}`}
           </button>
@@ -338,11 +343,11 @@ function DeleteDeckDialog({
         <p>{one ? 'This deck is empty.' : 'They are all empty.'}</p>
       ) : (
         <fieldset class="choice-group">
-          <legend>
+          <legend class="ink-label">
             {one ? 'It has' : 'Together they have'} {cards}. What should happen to{' '}
             {count === 1 ? 'it' : 'them'}?
           </legend>
-          <label class="check">
+          <label class="ink-check">
             <input
               type="radio"
               name="deck-cards"
@@ -353,6 +358,7 @@ function DeleteDeckDialog({
             />
             Move {count === 1 ? 'it' : 'them'} to
             <select
+              class="ink-select"
               aria-label="Deck to move the cards to"
               value={target}
               onFocus={() => {
@@ -370,7 +376,7 @@ function DeleteDeckDialog({
               ))}
             </select>
           </label>
-          <label class="check">
+          <label class="ink-check">
             <input
               type="radio"
               name="deck-cards"
@@ -383,7 +389,7 @@ function DeleteDeckDialog({
           </label>
         </fieldset>
       )}
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         {count > 0 && mode === 'delete'
           ? "This can't be undone unless you have a backup."
           : 'Moved cards keep their study progress.'}

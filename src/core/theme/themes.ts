@@ -3,12 +3,13 @@ import { readRawPref, writeRawPref } from '../safe/prefs';
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 /**
- * The site's whole look: Classic, or 墨 Ink, which has its own type, shapes and two
- * palettes (ink in dark mode, paper in light mode) and ignores the colour theme.
+ * The site's whole look: Classic, or 墨 Ink (the shared Ink look in src/ink), which has its
+ * own type, shapes and two palettes (ink in dark mode, paper in light mode) and ignores the
+ * colour theme.
  */
 export type SiteStyle = 'classic' | 'ink';
 
-/** 墨 Ink's palettes in themes.css. */
+/** 墨 Ink's palettes, from Ink's tokens.css (data-palette and data-theme both carry them). */
 export const INK_THEMES = { dark: 'ink', light: 'ink-paper' } as const;
 
 export interface ThemeFamily {
@@ -125,6 +126,8 @@ export function applyTheme(state: ThemeState): void {
   const { id, isDark } = resolveTheme(state);
   const root = document.documentElement;
   root.setAttribute('data-theme', id);
+  // Ink's own palettes (src/ink/tokens.css), or 'classic' for the colour themes in themes.css.
+  root.setAttribute('data-palette', state.style === 'ink' ? id : 'classic');
   if (state.style === 'ink') root.setAttribute('data-style', 'ink');
   else root.removeAttribute('data-style');
   root.style.colorScheme = isDark ? 'dark' : 'light';

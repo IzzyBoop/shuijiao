@@ -18,9 +18,9 @@ import {
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const STATUS_BADGE: Record<CourseCardStatus, { label: string; class: string }> = {
-  new: { label: 'New to you', class: 'badge auto' },
-  have: { label: 'You have it', class: 'badge ok' },
-  changed: { label: 'Yours is different', class: 'badge warn' },
+  new: { label: 'New to you', class: 'ink-chip is-signal' },
+  have: { label: 'You have it', class: 'ink-chip is-good' },
+  changed: { label: 'Yours is different', class: 'ink-chip is-caution' },
 };
 
 export function CoursePage() {
@@ -40,7 +40,7 @@ export function CoursePage() {
     <div class="page-head">
       <h1>Course cards</h1>
       {canImport && (
-        <button type="button" class="primary" onClick={canImport}>
+        <button type="button" class="ink-button is-primary" onClick={canImport}>
           <Icon name="download" /> Import these cards
         </button>
       )}
@@ -52,7 +52,7 @@ export function CoursePage() {
     return (
       <>
         {head(null)}
-        <p class="muted">Loading…</p>
+        <p class="ink-muted">Loading…</p>
       </>
     );
   }
@@ -62,10 +62,10 @@ export function CoursePage() {
     return (
       <>
         {head(null)}
-        <section class="panel stack">
+        <section class="ink-panel stack">
           <p>There are no course cards yet. Check back after the next class.</p>
           <p>
-            <a class="button" href={href('/')}>
+            <a class="ink-button" href={href('/')}>
               Back to Study
             </a>
           </p>
@@ -77,10 +77,10 @@ export function CoursePage() {
     return (
       <>
         {head(null)}
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           <Icon name="alert" />
           <span class="grow">{load.kind === 'error' ? load.message : 'Something went wrong.'}</span>
-          <button type="button" onClick={data.reload}>
+          <button class="ink-button" type="button" onClick={data.reload}>
             Try again
           </button>
         </div>
@@ -108,7 +108,7 @@ export function CoursePage() {
     <>
       {head(importNow)}
 
-      <section class="panel stack">
+      <section class="ink-panel stack">
         <p>
           The cards for our course, ready to add to your own. They're updated as the course goes on, so check
           back after new lessons.
@@ -116,20 +116,20 @@ export function CoursePage() {
         <div class="course-stats">
           <div>
             <div class="stat">{summary.total}</div>
-            <div class="muted small">{andList(kinds)}</div>
+            <div class="ink-muted ink-small">{andList(kinds)}</div>
           </div>
           <div>
             <div class="stat">{summary.decks.length}</div>
-            <div class="muted small">{summary.decks.length === 1 ? 'deck' : 'decks'}</div>
+            <div class="ink-muted ink-small">{summary.decks.length === 1 ? 'deck' : 'decks'}</div>
           </div>
           <div>
             <div class="stat-text">{updated}</div>
-            <div class="muted small">last updated</div>
+            <div class="ink-muted ink-small">last updated</div>
           </div>
         </div>
         {compare &&
           (counts.new === 0 && counts.changed === 0 ? (
-            <div class="notice ok" role="status">
+            <div class="ink-notice is-good" role="status">
               <Icon name="check" /> You already have all of these cards.
             </div>
           ) : (
@@ -146,7 +146,7 @@ export function CoursePage() {
               .
             </p>
           ))}
-        <p class="small muted">
+        <p class="ink-small ink-muted">
           Importing lets you choose which decks the cards go into and what to do with cards you already have.
           Nothing changes until you confirm. Your study progress is kept.
         </p>
@@ -165,10 +165,10 @@ function CourseDeck({ deck, compare }: { deck: CourseDeckSummary; compare: boole
   const fresh = deck.cards.filter((c) => c.status === 'new').length;
   const topId = `course-deck-${deck.id || 'other'}`;
   return (
-    <details class="panel course-deck" id={topId}>
+    <details class="ink-panel course-deck" id={topId}>
       <summary>
         <span class="course-deck-name">{deck.name}</span>{' '}
-        <span class="muted small">
+        <span class="ink-muted ink-small">
           {plural(deck.cards.length, 'card')}
           {compare && fresh > 0 ? ` · ${fresh} new to you` : ''}
         </span>
@@ -184,7 +184,7 @@ function CourseDeck({ deck, compare }: { deck: CourseDeckSummary; compare: boole
                   <Pinyin text={card.pinyin} />
                   {compare && <span class={STATUS_BADGE[status].class}>{STATUS_BADGE[status].label}</span>}
                 </div>
-                <div class="muted small truncate">{card.meaning}</div>
+                <div class="ink-muted ink-small truncate">{card.meaning}</div>
               </div>
             </li>
           ))}

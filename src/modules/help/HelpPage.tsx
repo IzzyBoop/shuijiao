@@ -8,7 +8,7 @@ export function HelpPage({ topic }: { topic?: string | undefined }) {
   const shown = TOPICS[at];
   if (!shown) {
     return (
-      <section class="panel stack">
+      <section class="ink-panel stack">
         <h1>That topic doesn't exist</h1>
         <p>
           The link may be out of date. <a href={href('/help')}>See every topic in the guide</a>.
@@ -21,9 +21,9 @@ export function HelpPage({ topic }: { topic?: string | undefined }) {
   const { Body } = shown;
   return (
     <article class="help-topic">
-      <nav class="small" aria-label="Breadcrumb">
+      <nav class="ink-small" aria-label="Breadcrumb">
         <a href={href('/help')}>How to</a> <span aria-hidden="true">›</span>{' '}
-        <span class="muted">
+        <span class="ink-muted">
           {at + 1} of {TOPICS.length}
         </span>
       </nav>
@@ -33,20 +33,21 @@ export function HelpPage({ topic }: { topic?: string | undefined }) {
       </div>
       <nav class="help-pager" aria-label="Guide topics">
         {previous ? (
-          <a class="button" href={href(`/help/${previous.slug}`)} rel="prev">
-            <span aria-hidden="true">←</span> <span class="muted small">Previous:</span> {previous.title}
+          <a class="ink-button" href={href(`/help/${previous.slug}`)} rel="prev">
+            <span aria-hidden="true">←</span> <span class="ink-muted ink-small">Previous:</span>{' '}
+            {previous.title}
           </a>
         ) : (
-          <a class="button" href={href('/help')}>
+          <a class="ink-button" href={href('/help')}>
             <span aria-hidden="true">←</span> All topics
           </a>
         )}
         {next ? (
-          <a class="button primary" href={href(`/help/${next.slug}`)} rel="next">
-            <span class="small">Next:</span> {next.title} <span aria-hidden="true">→</span>
+          <a class="ink-button is-primary" href={href(`/help/${next.slug}`)} rel="next">
+            <span class="ink-small">Next:</span> {next.title} <span aria-hidden="true">→</span>
           </a>
         ) : (
-          <a class="button primary" href={href('/help')}>
+          <a class="ink-button is-primary" href={href('/help')}>
             All topics <span aria-hidden="true">→</span>
           </a>
         )}
@@ -65,17 +66,19 @@ function Contents() {
         A step-by-step guide to Shuijiao. Start at the top and use <strong>Next</strong> at the bottom of each
         page to go through it all, or pick the topic you need.
       </p>
-      <section class="panel">
+      <section class="ink-panel">
         <ol class="help-contents">
           {TOPICS.map((t) => (
             <li key={t.slug}>
               <a href={href(`/help/${t.slug}`)}>{t.title}</a>
-              <span class="muted small">{t.summary}</span>
+              <span class="ink-muted ink-small">{t.summary}</span>
             </li>
           ))}
         </ol>
       </section>
-      <p class="small muted">Pictures show the 墨 Ink look in dark mode, so yours may look different.</p>
+      <p class="ink-small ink-muted">
+        Pictures show the 墨 Ink look in dark mode, so yours may look different.
+      </p>
     </>
   );
 }

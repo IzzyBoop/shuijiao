@@ -27,6 +27,8 @@
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var useDark = mode === 'dark' || (mode !== 'light' && prefersDark);
   if (ink) root.setAttribute('data-style', 'ink');
+  // Ink's own palettes, or 'classic' for the colour themes (see src/styles/classic.css).
+  root.setAttribute('data-palette', ink ? (useDark ? 'ink' : 'ink-paper') : 'classic');
   root.setAttribute('data-theme', ink ? (useDark ? 'ink' : 'ink-paper') : useDark ? dark : light);
   root.style.colorScheme = useDark ? 'dark' : 'light';
 })();

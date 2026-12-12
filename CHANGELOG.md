@@ -9,6 +9,20 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Changed
+
+- **A refreshed 墨 Ink.** Ink is rebuilt on a cleaner, shared set of parts. Switches, the
+  Light/Dark/System buttons, and the "Coming up" chart now use Ink's orange signal colour; folding
+  sections show their arrow on the left; and "Remembered in the last 30 days" uses slimmer bars.
+  Everything else should feel familiar. Classic looks the same as before.
+
+### Fixed
+
+- **"Skip to content" shows when you reach it with the Tab key.** It was there for screen readers
+  but stayed invisible, so keyboard users couldn't see where focus had gone. It now appears at the
+  top left until you move on.
+- Removed Herobrine.
+
 ## [2026.12.10] - 2026-12-10
 
 ### Changed

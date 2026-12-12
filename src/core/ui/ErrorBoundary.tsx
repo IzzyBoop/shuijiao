@@ -39,7 +39,7 @@ export function CrashScreen({ error }: { error: Error }) {
   const stack = (error.stack ?? '').split('\n').slice(0, 6).join('\n');
   const details = `The portal crashed on ${where}.\n${error.name}: ${error.message}\n${stack}`;
   return (
-    <section class="panel stack" role="alert">
+    <section class="ink-panel stack" role="alert">
       <h1>Something went wrong</h1>
       <p>
         This part of the portal stopped working. Your cards are stored in this browser, and this doesn't
@@ -47,14 +47,14 @@ export function CrashScreen({ error }: { error: Error }) {
       </p>
       <p>Reloading often fixes it, and gets the newest version of the portal if there is one.</p>
       <div class="row">
-        <button type="button" class="primary" onClick={() => void reloadToLatest()}>
+        <button type="button" class="ink-button is-primary" onClick={() => void reloadToLatest()}>
           Reload the portal
         </button>
         <ExternalLink url={reportProblemUrl(details)}>Report the problem</ExternalLink>
       </div>
       <details>
-        <summary class="small">Details</summary>
-        <pre class="small crash-details">{`${error.name}: ${error.message}`}</pre>
+        <summary class="ink-small">Details</summary>
+        <pre class="ink-small crash-details">{`${error.name}: ${error.message}`}</pre>
       </details>
     </section>
   );

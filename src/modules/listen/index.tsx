@@ -9,15 +9,15 @@ function Listen() {
   const page = useAsync(loadPage, []);
   if (page.error) {
     return (
-      <div class="notice error" role="alert">
+      <div class="ink-notice is-bad" role="alert">
         <span>The Listen page couldn't load. Check your internet connection, then try again.</span>
-        <button type="button" onClick={page.reload}>
+        <button class="ink-button" type="button" onClick={page.reload}>
           Try again
         </button>
       </div>
     );
   }
-  if (!page.data) return <p class="muted">Loading…</p>;
+  if (!page.data) return <p class="ink-muted">Loading…</p>;
   const { ListenPage } = page.data;
   return <ListenPage />;
 }

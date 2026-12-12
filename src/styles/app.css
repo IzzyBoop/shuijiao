@@ -1,16 +1,27 @@
+/*
+ * Shuijiao's styles. The site wears Ink, the shared look (src/ink, a copy of the Ink
+ * repository made with its `make sync`; don't edit it here). Ink's parts (ink- classes)
+ * do the buttons, panels, notices, chips, tabs, dialogs, and charts; this file holds only
+ * what is Shuijiao's own, such as the flashcard, the grade bar, stroke order, and the Listen
+ * player, plus a few touch-size tweaks. Classic, the other look, is in classic.css, loaded
+ * after this file.
+ */
+@import '../ink/tokens.css';
+@import '../ink/fonts.css';
+@import '../ink/base.css';
+@import '../ink/components.css';
 @import '../core/theme/themes.css';
 
 :root {
-  --radius: 12px;
-  --radius-sm: 8px;
+  --content-max: 1040px; /* a reading column: cards and settings, not wide tables */
+  --radius-sm: var(--radius);
   --gap: 16px;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-hant:
     'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Microsoft JhengHei', sans-serif;
   --font-hans:
     'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
-  /* Always serif, whatever the student picks: for decoration (Ink's logo and background
-     characters), which the other styles make look odd. */
+  /* Always serif, whatever the student picks: for decoration (the logo and the background
+     glyph), which the other styles make look odd. */
   /* Serif and Handwriting end with the app's own fonts ('Shuijiao …', see
      src/core/theme/cjk-fonts.ts), used only where the device has none: phones. */
   --font-hant-serif:
@@ -19,6 +30,17 @@
   --font-hans-serif:
     'Songti SC', 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Shuijiao Serif SC',
     'Shuijiao Serif TC', serif;
+}
+
+/* Ink's pinyin tone colours are its status colours, which Ink keeps readable (4.5:1). The
+   Classic themes bring their own. */
+:root[data-palette='ink'],
+:root[data-palette='ink-paper'] {
+  --tone1: var(--danger);
+  --tone2: var(--warn);
+  --tone3: var(--ok);
+  --tone4: var(--info);
+  --tone5: var(--muted);
 }
 
 [data-hanzi-font='serif'] {
@@ -37,51 +59,14 @@ html[data-framed] body {
   display: none !important;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
+/* A study app is read at arm's length on a phone: 16px text, not Ink's 15px. */
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 1.5;
-  min-height: 100vh;
-}
-
-a {
-  color: var(--accent);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  font-size: 1rem;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  margin: 0 0 12px;
-}
-h1 {
-  font-size: 1.6rem;
-}
-h2 {
-  font-size: 1.2rem;
-}
-h3 {
-  font-size: 1rem;
-}
-p {
   margin: 0 0 12px;
 }
 
@@ -96,25 +81,23 @@ p {
 
 .app {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+.ink-topbar {
+  padding: 0;
 }
 
 .topbar-inner {
-  max-width: 1040px;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 56px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 /* Installed to an iPhone's home screen, iOS blurs a band just below the status bar.
@@ -128,62 +111,44 @@ p {
   }
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
+/* The logo: 餃 in a serif (always serif, whatever the student picks for Chinese). */
 .brand-mark {
-  background: var(--accent);
-  border-radius: var(--radius-sm);
-  width: 34px;
-  height: 34px;
   display: grid;
   place-items: center;
-  font-size: 20px;
-  line-height: 1;
-  /* Colour emoji fonts, so the dumpling shows in colour on every system. */
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  width: 34px;
+  height: 34px;
+  font-size: 0;
+}
+.brand-mark::before {
+  content: '餃';
+  font: 500 26px/1 var(--font-hant-serif);
+  color: var(--text);
+}
+
+/* The UI font, not the serif: it has every pinyin letter (Fraunces lacks ǐ and ǎ). */
+.ink-brand {
+  font: 600 1rem/1 var(--font-ui);
+  letter-spacing: 0;
 }
 
 .brand-name {
   display: none;
 }
 
-.nav {
-  display: flex;
+.ink-nav {
+  flex: 1;
+  min-width: 0;
   gap: 4px;
   overflow-x: auto;
-  flex: 1;
   scrollbar-width: none;
 }
 
-.nav a {
-  display: flex;
-  align-items: center;
+/* The menu scrolls sideways on small screens, which would clip an underline hung below it. */
+.ink-nav a {
   gap: 6px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  text-decoration: none;
+  margin-bottom: 0;
+  padding: 0 10px;
   white-space: nowrap;
-  font-size: 0.95rem;
-}
-
-.nav a:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.nav a[aria-current='page'] {
-  background: var(--surface-2);
-  color: var(--text);
-  font-weight: 600;
 }
 
 .nav-label {
@@ -193,30 +158,28 @@ p {
 main {
   flex: 1;
   width: 100%;
-  max-width: 1040px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 20px 16px 48px;
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.85rem;
+  padding: 24px 16px 48px;
 }
 
 .footer-inner {
-  max-width: 1040px;
+  max-width: calc(var(--content-max) - 32px);
   margin: 0 auto;
-  padding: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
   justify-content: space-between;
 }
 
-/* Words next to the menu icons only where all seven fit, the 墨 Ink style's wider lettering
-   included. Narrower screens show the icons alone; each still has its name for screen
-   readers. */
+/* The footer's line runs the full width; its words stay in the reading column. */
+.ink-footer {
+  max-width: none;
+  padding: 16px;
+}
+
+/* Words next to the menu icons only where all seven fit, Ink's spaced capitals included.
+   Narrower screens show the icons alone; each still has its name for screen readers. */
 @media (min-width: 1000px) {
   .nav-label {
     display: inline;
@@ -229,23 +192,23 @@ main {
   .theme-toggle {
     display: none;
   }
-  .nav {
+  .topbar-inner {
+    gap: 8px;
+  }
+  .ink-nav {
     gap: 0;
   }
-  .nav a {
+  .ink-nav a {
     padding-inline: 10px;
   }
 }
 @media (max-width: 374px) {
-  .topbar-inner {
-    gap: 8px;
-  }
-  .nav a {
+  .ink-nav a {
     padding-inline: 8px;
   }
 }
 @media (max-width: 339px) {
-  .nav a {
+  .ink-nav a {
     padding-inline: 6px;
   }
 }
@@ -256,14 +219,21 @@ main {
   }
 }
 
+/* The page's character behind it on wide screens (Ink's glyph), in Shuijiao's own serif so
+   phones without a Chinese serif still get one. */
+[data-ink-glyph]::before {
+  font-family: var(--font-hant-serif);
+}
+
 /* ---------- Building blocks ---------- */
 
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
+.ink-panel {
   margin-bottom: var(--gap);
+}
+
+/* Small print a little larger than Ink's 13px, to go with 16px body text. */
+.ink-small {
+  font-size: 0.875rem;
 }
 
 .grid {
@@ -287,18 +257,17 @@ main {
   margin-top: 12px;
 }
 
-.muted {
-  color: var(--muted);
-}
-
-.small {
-  font-size: 0.875rem;
-}
-
 .stat {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font: 300 2.2rem/1.1 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+
+.stat-label,
+.stat-tile-label {
+  color: var(--muted);
+  font: 500 var(--label-size) / 1.3 var(--font-ui);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
 }
 
 .page-head {
@@ -314,117 +283,81 @@ main {
   margin: 0;
 }
 
-.notice {
+/* A notice holds an icon beside its text, and sits apart from what follows. Body-size text:
+   notices here are sentences to read, not footnotes. */
+.ink-notice {
+  font-size: inherit;
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
   margin-bottom: var(--gap);
 }
 
-.notice.warn {
-  border-color: var(--warn);
-}
-.notice.error {
-  border-color: var(--danger);
-}
-.notice.ok {
-  border-color: var(--ok);
-}
+/* ---------- Controls: Ink's, sized for fingers ---------- */
 
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.badge.auto {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.badge.ok {
-  border-color: var(--ok);
-  color: var(--ok);
-}
-
-/* ---------- Controls ---------- */
-
-button,
-.button {
-  font: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.ink-button {
   min-height: 40px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  cursor: pointer;
-  text-decoration: none;
   max-width: 100%;
   text-align: center;
 }
 
-button:hover,
-.button:hover {
-  border-color: var(--accent);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button.primary,
-.button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-button.danger {
-  color: var(--danger);
-}
-
-button.ghost {
-  background: transparent;
-  border-color: transparent;
-}
-
-button.icon-only {
-  padding: 8px;
+/* A square button with just an icon. Give it an aria-label. */
+.ink-button.icon-only {
   min-width: 40px;
+  padding: 8px;
 }
 
-input[type='text'],
-input[type='search'],
-input[type='number'],
-textarea,
-select {
-  font: inherit;
+/* Icons keep their size in Ink's small-lettered buttons and menu. */
+.ink-button.icon-only .icon,
+.ink-nav .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* A <label> made to look like a button (the file pickers). */
+label.ink-button {
+  cursor: pointer;
+}
+
+/* Buttons whose words are Chinese, a name, or a sentence read better as written. */
+.dup-card > .ink-button,
+.strokes-char,
+.listen-track,
+.listen-controls .ink-button {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+}
+
+/* Chips that are buttons: suggestions to pick. */
+button.ink-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  background: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+button.ink-chip:hover {
+  border-color: var(--text);
+}
+
+/* 16px in fields so iPhones don't zoom in when one is tapped; full width by default. */
+.ink-input,
+.ink-select {
   width: 100%;
+  min-height: 40px;
+  font-size: 1rem;
+}
+
+textarea.ink-input {
+  min-height: 72px;
   padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
+  resize: vertical;
 }
 
 /* Our own dropdown arrow, set a little in from the right edge (the browser's sits right
    against it). Drawn with gradients: the Content Security Policy rules out data: images. */
-select {
+.ink-select {
   appearance: none;
   padding-right: 38px;
   background-image:
@@ -436,77 +369,42 @@ select {
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
-select:hover {
+.ink-select:hover {
   background-image:
     linear-gradient(45deg, transparent 50%, var(--text) 50%),
     linear-gradient(135deg, var(--text) 50%, transparent 50%);
 }
 
-textarea {
-  resize: vertical;
-  min-height: 72px;
-}
-
 input[type='checkbox'],
 input[type='radio'],
 input[type='range'] {
-  accent-color: var(--accent);
+  accent-color: var(--sun);
 }
 
 label.field {
   display: block;
 }
 
-.field-label {
+/* A field's name above it, with room for an "optional" chip beside it. */
+.field > .ink-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
   margin-bottom: 6px;
 }
 
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+.ink-check {
+  font-size: inherit;
 }
 
-.check input {
+.ink-check input {
   width: 18px;
   height: 18px;
   flex: none;
 }
 
-.segmented {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.segmented button {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.segmented button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chip {
-  min-height: 32px;
-  padding: 4px 10px;
-  font-size: 0.9rem;
-  border-radius: 999px;
+.ink-segmented button {
+  min-height: 36px;
 }
 
 /* ---------- Chinese text ---------- */
@@ -570,7 +468,7 @@ label.field {
 .flashcard hr {
   width: 100%;
   border: 0;
-  border-top: 1px dashed var(--border);
+  border-top: var(--hairline);
   margin: 8px 0;
 }
 
@@ -593,51 +491,60 @@ label.field {
   color: var(--text);
 }
 
+/* Pinyin in the UI font (Space Grotesk in Ink), which has every pinyin letter. Fraunces lacks
+   the 3rd tones and ü tones (ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ), which would come out mismatched. */
 .face-pinyin {
-  font-size: 1.5rem;
+  font: 400 1.8rem/1.3 var(--font-ui);
+  letter-spacing: -0.01em;
 }
 
 .face-meaning {
-  font-size: 1.15rem;
   max-width: 40em;
+  font: 400 1.6rem/1.25 var(--font-display);
 }
 
 .face-label {
-  font-size: 0.75rem;
+  font-size: var(--label-size);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   color: var(--muted);
 }
 
+/* The four ratings as one joined row; Good, the usual answer, stands out. */
 .grade-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
   margin-top: 16px;
+  border: var(--hairline);
 }
 
-.grade-bar button {
+.grade-bar .ink-button {
   flex-direction: column;
-  gap: 0;
+  gap: 4px;
   min-height: 56px;
+  border: 0;
+  border-radius: 0;
+}
+
+.grade-bar .ink-button + .ink-button {
+  border-left: var(--hairline);
+}
+
+.grade-bar .ink-button.grade-3 {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .grade-bar .interval {
-  font-size: 0.75rem;
   color: var(--muted);
+  font: 400 0.75rem/1 var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-.grade-1 {
-  border-color: var(--danger);
-}
-.grade-2 {
-  border-color: var(--warn);
-}
-.grade-3 {
-  border-color: var(--ok);
-}
-.grade-4 {
-  border-color: var(--accent);
+.grade-bar .grade-3 .interval {
+  color: inherit;
+  opacity: 0.75;
 }
 
 .kbd {
@@ -720,17 +627,6 @@ label.field {
   text-decoration: line-through;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
 .update-banner {
   position: fixed;
   left: 16px;
@@ -747,15 +643,6 @@ label.field {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  button,
-  .nav a {
-    transition:
-      background-color 0.15s,
-      border-color 0.15s;
-  }
 }
 
 .full {
@@ -778,7 +665,7 @@ label.field {
   column-gap: var(--gap);
 }
 
-.settings-grid > .panel {
+.settings-grid > .ink-panel {
   break-inside: avoid;
   display: inline-block;
   width: 100%;
@@ -794,7 +681,7 @@ label.field {
   border-top: 1px solid var(--border);
 }
 
-.panel > h2 + .setting-row {
+.ink-panel > h2 + .setting-row {
   border-top: 0;
   padding-top: 4px;
 }
@@ -840,24 +727,6 @@ input.narrow {
   width: 6em;
 }
 
-/* Toggle switch built on a real checkbox (keyboard and screen-reader friendly). */
-input.switch {
-  appearance: none;
-  flex: none;
-  width: 46px;
-  height: 26px;
-  margin: 0;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: radial-gradient(circle at 13px 50%, var(--muted) 8px, transparent 9px), var(--surface-2);
-  cursor: pointer;
-}
-
-input.switch:checked {
-  border-color: var(--accent);
-  background: radial-gradient(circle at 32px 50%, var(--on-accent) 8px, transparent 9px), var(--accent);
-}
-
 .log {
   margin: 0;
   padding: 10px 12px;
@@ -865,7 +734,7 @@ input.switch:checked {
   border-radius: var(--radius-sm);
   background: var(--bg);
   border: 1px solid var(--border);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -885,9 +754,9 @@ input.switch:checked {
 
 .section-heading {
   margin: 24px 0 12px;
-  font-size: 0.85rem;
+  font-size: var(--label-size);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   color: var(--muted);
 }
 
@@ -904,22 +773,6 @@ a > .icon {
 
 .deck-tabs {
   margin-bottom: var(--gap);
-}
-
-.deck-tabs .chip {
-  min-height: 36px;
-  text-decoration: none;
-}
-
-.deck-tabs .chip[aria-current='page'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.chip .count {
-  font-size: 0.75rem;
-  opacity: 0.75;
 }
 
 .toolbar {
@@ -939,11 +792,11 @@ a > .icon {
 }
 
 .bulk-bar {
-  border-color: var(--accent);
+  border-color: var(--sun);
 }
 
 .card-list > li.selected {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: var(--sun-soft);
 }
 
 .row-check {
@@ -998,12 +851,6 @@ a > .icon {
 
 .deck-row > .grow {
   flex: 1 1 180px;
-}
-
-.stat-label {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--muted);
 }
 
 /* ---------- Releases ---------- */
@@ -1148,29 +995,6 @@ button.version:hover {
 
 /* ---------- Dialog ---------- */
 
-.dialog {
-  width: min(520px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px); /* phones: the visible part, between the browser's bars */
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.dialog::backdrop {
-  background: rgb(0 0 0 / 0.55);
-}
-
-.dialog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 20px;
-}
-
 .duplicate-list {
   list-style: none;
   margin: 0;
@@ -1239,8 +1063,8 @@ button.version:hover {
 }
 
 .dup-card.chosen {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  border-color: var(--sun);
+  box-shadow: 0 0 0 1px var(--sun);
 }
 
 .dup-card > button {
@@ -1248,16 +1072,16 @@ button.version:hover {
   margin-top: auto;
 }
 
-.dup-card > button[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+.dup-card > .ink-button[aria-pressed='true'] {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--on-sun);
 }
 
 .dup-label {
-  font-size: 0.75rem;
+  font-size: var(--label-size);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   color: var(--muted);
 }
 
@@ -1307,10 +1131,6 @@ button.version:hover {
 .diff-badge {
   border-color: var(--warn);
   color: var(--text);
-}
-
-.dialog.wide {
-  width: min(760px, calc(100vw - 32px));
 }
 
 .face-simplified.primary.long {
@@ -1388,11 +1208,6 @@ button.version:hover {
 
 /* ---------- Course cards ---------- */
 
-.badge.warn {
-  border-color: var(--warn);
-  color: var(--warn);
-}
-
 .course-stats {
   display: flex;
   flex-wrap: wrap;
@@ -1432,12 +1247,11 @@ button.version:hover {
 
 /* ---------- Pager ---------- */
 
-.pager {
-  display: flex;
+.ink-pager {
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
+  padding: 0;
 }
 
 .pager-size {
@@ -1458,7 +1272,7 @@ button.version:hover {
 
 /* ---------- Notices that can be closed ---------- */
 
-.notice > .notice-close {
+.ink-notice > .notice-close {
   flex: none;
   min-height: 0;
   min-width: 0;
@@ -1467,7 +1281,7 @@ button.version:hover {
 }
 
 .site-notice {
-  border-color: var(--accent);
+  border-left-color: var(--sun);
 }
 
 /* ---------- Word-by-word meanings under the answer ---------- */
@@ -1489,10 +1303,10 @@ button.version:hover {
   margin: 8px 0 0;
 }
 
-.notice p {
+.ink-notice p {
   margin: 0;
 }
-.notice ol {
+.ink-notice ol {
   margin: 0;
   padding-left: 1.4em;
 }
@@ -1502,318 +1316,25 @@ button.version:hover {
 .study-head h1 {
   margin-right: auto;
 }
-.version-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 4px 11px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.version-chip:hover {
-  color: var(--text);
-  border-color: var(--text);
-}
-.version-chip-mark {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 /* Progress (Study page) */
 .progress h3 {
-  margin: 8px 0 0;
-  font-size: 1rem;
+  margin: 22px 0 0;
 }
+/* Three numbers in a row, with hairlines between. */
 .stat-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  border: var(--hairline);
 }
 .stat-tile {
-  background: var(--surface-2);
-  border-radius: var(--radius-sm);
   padding: 10px 12px;
 }
+.stat-tile + .stat-tile {
+  border-left: var(--hairline);
+}
 .stat-tile-value {
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-.stat-tile-label {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-/* Calendar of study days: one hue, light to dark (busier days are darker). */
-.heatmap {
-  --cell: 12px;
-  --cell-gap: 3px;
-  display: grid;
-  gap: 4px;
-  justify-content: start;
-}
-.heat-months {
-  display: grid;
-  grid-template-columns: repeat(17, var(--cell));
-  column-gap: var(--cell-gap);
-  margin-left: calc(2.4em + 6px);
-  font-size: 0.7rem;
-  color: var(--muted);
-  white-space: nowrap;
-  height: 1.2em;
-}
-.heat-body {
-  display: flex;
-  gap: 6px;
-}
-.heat-weekdays {
-  display: grid;
-  grid-template-rows: repeat(7, var(--cell));
-  row-gap: var(--cell-gap);
-  width: 2.4em;
-  font-size: 0.7rem;
-  line-height: var(--cell);
-  color: var(--muted);
-}
-.heat-grid {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, var(--cell));
-  grid-auto-columns: var(--cell);
-  gap: var(--cell-gap);
-}
-.heat-cell {
-  display: inline-block;
-  width: var(--cell);
-  height: var(--cell);
-  border-radius: 2px;
-  background: var(--surface-2);
-}
-.heat-1 {
-  background: color-mix(in srgb, var(--accent) 30%, var(--surface-2));
-}
-.heat-2 {
-  background: color-mix(in srgb, var(--accent) 55%, var(--surface-2));
-}
-.heat-3 {
-  background: color-mix(in srgb, var(--accent) 78%, var(--surface-2));
-}
-.heat-4 {
-  background: var(--accent);
-}
-.heat-future {
-  background: transparent;
-}
-.heat-legend {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: calc(2.4em + 6px);
-}
-.heat-legend .heat-cell {
-  width: 10px;
-  height: 10px;
-}
-
-/* Reviews coming up: one thin bar per day. */
-.forecast {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  max-width: 420px;
-}
-.forecast-day {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-}
-.forecast-plot {
-  height: 72px;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid var(--border);
-}
-.forecast-bar {
-  width: 16px;
-  border-radius: 4px 4px 0 0;
-}
-.forecast-count {
-  font-variant-numeric: tabular-nums;
-}
-
-.bar-fill {
-  display: block;
-  background: var(--accent);
-}
-.accuracy-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.accuracy-list li {
-  display: grid;
-  gap: 4px;
-}
-.accuracy-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-.bar-track {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-.bar-track .bar-fill {
-  height: 100%;
-  border-radius: 4px;
-}
-.trouble-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Bar lengths in 5% steps (inline styles aren't used; see ProgressSection). */
-.w-0 {
-  width: 0%;
-}
-.w-5 {
-  width: 5%;
-}
-.w-10 {
-  width: 10%;
-}
-.w-15 {
-  width: 15%;
-}
-.w-20 {
-  width: 20%;
-}
-.w-25 {
-  width: 25%;
-}
-.w-30 {
-  width: 30%;
-}
-.w-35 {
-  width: 35%;
-}
-.w-40 {
-  width: 40%;
-}
-.w-45 {
-  width: 45%;
-}
-.w-50 {
-  width: 50%;
-}
-.w-55 {
-  width: 55%;
-}
-.w-60 {
-  width: 60%;
-}
-.w-65 {
-  width: 65%;
-}
-.w-70 {
-  width: 70%;
-}
-.w-75 {
-  width: 75%;
-}
-.w-80 {
-  width: 80%;
-}
-.w-85 {
-  width: 85%;
-}
-.w-90 {
-  width: 90%;
-}
-.w-95 {
-  width: 95%;
-}
-.w-100 {
-  width: 100%;
-}
-.h-0 {
-  height: 0%;
-}
-.h-5 {
-  height: 5%;
-}
-.h-10 {
-  height: 10%;
-}
-.h-15 {
-  height: 15%;
-}
-.h-20 {
-  height: 20%;
-}
-.h-25 {
-  height: 25%;
-}
-.h-30 {
-  height: 30%;
-}
-.h-35 {
-  height: 35%;
-}
-.h-40 {
-  height: 40%;
-}
-.h-45 {
-  height: 45%;
-}
-.h-50 {
-  height: 50%;
-}
-.h-55 {
-  height: 55%;
-}
-.h-60 {
-  height: 60%;
-}
-.h-65 {
-  height: 65%;
-}
-.h-70 {
-  height: 70%;
-}
-.h-75 {
-  height: 75%;
-}
-.h-80 {
-  height: 80%;
-}
-.h-85 {
-  height: 85%;
-}
-.h-90 {
-  height: 90%;
-}
-.h-95 {
-  height: 95%;
-}
-.h-100 {
-  height: 100%;
+  font: 300 1.8rem/1.1 var(--font-ui);
+  letter-spacing: -0.02em;
 }
 
 .breakdown .gloss-table td:nth-child(3) {
@@ -1872,8 +1393,7 @@ button.version:hover {
   font-size: 1.2rem;
 }
 .strokes-char[aria-pressed='true'] {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--sun);
 }
 /* The writing box: a 田字格 guide (centre lines, faint) like the squares in exercise books. */
 .strokes-canvas {
@@ -1906,50 +1426,9 @@ button.version:hover {
   justify-content: center;
 }
 
-/* A panel that folds up: its heading opens and closes it (the deck list on the Study page). */
-.fold > summary {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  cursor: pointer;
-  list-style: none;
-}
+/* The search box at the top of a folding list (the deck list on the Study page). */
 .fold-search {
   margin-bottom: 10px;
-}
-.fold > summary::-webkit-details-marker {
-  display: none;
-}
-.fold > summary > :is(h2, h3) {
-  flex: 1;
-  margin-bottom: 0;
-}
-.fold[open] > summary {
-  margin-bottom: 12px; /* the heading's usual space, under the whole row so the chevron lines up */
-}
-/* A chevron: points down when open, right when folded. */
-.fold > summary::after {
-  content: '';
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin: 0 4px 0 2px;
-  border-right: 1.5px solid var(--muted);
-  border-bottom: 1.5px solid var(--muted);
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.15s;
-  align-self: center;
-}
-.fold:not([open]) > summary::after {
-  transform: rotate(-45deg);
-}
-.fold > summary:hover::after {
-  border-color: var(--text);
-}
-@media (prefers-reduced-motion: reduce) {
-  .fold > summary::after {
-    transition: none;
-  }
 }
 
 /* Settings → Share cards: long lists of decks or tags scroll inside the panel. */
@@ -1991,10 +1470,6 @@ button.version:hover {
 
 .listen-group + .listen-group {
   margin-top: 16px;
-}
-
-.listen-group > summary > h2 {
-  font-size: 1rem;
 }
 
 .listen-group[open] > summary {
@@ -2039,15 +1514,20 @@ button.version:hover {
   margin: -6px -8px;
 }
 
+/* Track names read as text, not as button labels. */
+.list > li > .listen-track {
+  font-weight: 400;
+}
+
 .listen-track > .grow {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.listen-current .listen-title {
-  color: var(--accent);
-  font-weight: 600;
+/* The playing track: its icon takes the signal colour, like the current page in the menu. */
+.listen-current .listen-track .icon {
+  color: var(--sun);
 }
 
 /* The player stays at the bottom of the screen while you look through the tracks. */

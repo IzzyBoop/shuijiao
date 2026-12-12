@@ -291,7 +291,7 @@ async function between(name, top, bottom = top, pad = 12) {
 
 const main = page.locator('main');
 const panel = (heading) =>
-  page.locator('section.panel', { has: page.getByRole('heading', { name: heading, exact: true }) });
+  page.locator('section.ink-panel', { has: page.getByRole('heading', { name: heading, exact: true }) });
 
 // Getting started: the top of the Study page.
 await go('/');
@@ -301,7 +301,7 @@ if (await hideCourseNote.isVisible()) await hideCourseNote.click();
 await between(
   'start-study',
   main.locator('.page-head'),
-  page.locator('section.panel', { hasText: 'to study' }),
+  page.locator('section.ink-panel', { hasText: 'to study' }),
 );
 
 // Adding cards: a word, filled in and partly checked.
@@ -343,7 +343,7 @@ await between('cards-select', main.locator('.page-head'), page.locator('.card-li
 // Card types.
 await go('/templates');
 await page.getByRole('checkbox', { name: /Characters → sound & meaning/ }).waitFor();
-await between('card-types', main.locator('.page-head'), main.locator('section.panel').first());
+await between('card-types', main.locator('.page-head'), main.locator('section.ink-panel').first());
 
 // Progress.
 await go('/');
@@ -365,7 +365,7 @@ await page.getByRole('button', { name: 'Pause', exact: true }).click();
 // Scroll the lesson menu up under the menu bar, so the tracks show above the player.
 await page.evaluate(() => {
   const find = document.querySelector('.listen-find');
-  const bar = document.querySelector('.topbar');
+  const bar = document.querySelector('.ink-topbar');
   if (find && bar)
     window.scrollTo(
       0,

@@ -37,11 +37,11 @@ export function ImportPage() {
   if (done) return <ImportDone result={done.result} back={done.back} />;
   if (!pending) {
     return (
-      <section class="panel stack">
+      <section class="ink-panel stack">
         <h1>Import a backup</h1>
         <p>There's no backup waiting to be imported.</p>
         <p>
-          <a class="button primary" href={href('/settings')}>
+          <a class="ink-button is-primary" href={href('/settings')}>
             Choose a backup file in Settings
           </a>
         </p>
@@ -74,13 +74,13 @@ function ImportDone({ result, back }: { result: ImportPreview; back: PendingImpo
   };
   if (undo === 'done') {
     return (
-      <section class="panel stack">
+      <section class="ink-panel stack">
         <h1>Import undone</h1>
-        <div class="notice ok" role="status">
+        <div class="ink-notice is-good" role="status">
           <Icon name="check" /> Everything is back as it was before the import.
         </div>
         <div class="row">
-          <a class="button primary" href={href(back.path)}>
+          <a class="ink-button is-primary" href={href(back.path)}>
             Back to {back.label}
           </a>
         </div>
@@ -92,24 +92,24 @@ function ImportDone({ result, back }: { result: ImportPreview; back: PendingImpo
     parts.push(`${plural(result.duplicatesReplaced, 'card')} of yours updated`);
   if (result.duplicatesKeptOld > 0) parts.push(`${plural(result.duplicatesKeptOld, 'duplicate')} skipped`);
   return (
-    <section class="panel stack">
+    <section class="ink-panel stack">
       <h1>Import complete</h1>
-      <div class="notice ok" role="status">
+      <div class="ink-notice is-good" role="status">
         <Icon name="check" /> Imported: {andList(parts)}.
       </div>
       <div class="row">
-        <a class="button primary" href={href('/cards')}>
+        <a class="ink-button is-primary" href={href('/cards')}>
           Go to your cards
         </a>
-        <a class="button" href={href(back.path)}>
+        <a class="ink-button" href={href(back.path)}>
           Back to {back.label}
         </a>
-        <button type="button" disabled={undo === 'busy'} onClick={() => void undoImport()}>
+        <button class="ink-button" type="button" disabled={undo === 'busy'} onClick={() => void undoImport()}>
           Undo this import
         </button>
       </div>
       {error && <ProblemNotice problem={error} />}
-      <p class="small muted">You can also undo it later in Settings, until your next import.</p>
+      <p class="ink-small ink-muted">You can also undo it later in Settings, until your next import.</p>
     </section>
   );
 }
@@ -171,16 +171,16 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
     <>
       <div class="page-head">
         <h1>{TITLE[source]}</h1>
-        <span class="badge truncate">{label}</span>
+        <span class="ink-chip truncate">{label}</span>
       </div>
 
       {error && <ProblemNotice problem={error} />}
 
-      <section class="panel stack">
-        <h2>1. Which decks should the cards go into?</h2>
+      <section class="ink-panel stack">
+        <h2 class="ink-heading">1. Which decks should the cards go into?</h2>
         <fieldset class="choice-group">
-          <legend class="sr-only">Decks for imported cards</legend>
-          <label class="check">
+          <legend class="ink-label ink-sr-only">Decks for imported cards</legend>
+          <label class="ink-check">
             <input
               type="radio"
               name="import-decks"
@@ -190,10 +190,10 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
               }}
             />
             <span>
-              The decks they were in <span class="muted small">(missing decks are created)</span>
+              The decks they were in <span class="ink-muted ink-small">(missing decks are created)</span>
             </span>
           </label>
-          <label class="check">
+          <label class="ink-check">
             <input
               type="radio"
               name="import-decks"
@@ -203,12 +203,12 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
               }}
             />
             <span>
-              All into “My cards” <span class="muted small">(created if you don’t have it)</span>
+              All into “My cards” <span class="ink-muted ink-small">(created if you don’t have it)</span>
             </span>
           </label>
         </fieldset>
         {p && (
-          <p class="small">
+          <p class="ink-small">
             {p.decksCreated.length > 0
               ? `This creates ${p.decksCreated.length === 1 ? 'a deck' : 'decks'}: ${andList(p.decksCreated.map((n) => `“${n}”`))}.`
               : 'No new decks are created.'}
@@ -217,12 +217,12 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
       </section>
 
       {dups.length > 0 && (
-        <section class="panel stack">
-          <h2>2. Cards you already have</h2>
+        <section class="ink-panel stack">
+          <h2 class="ink-heading">2. Cards you already have</h2>
           <p>{describeDuplicates(dups)} What should happen?</p>
           <fieldset class="choice-group">
-            <legend class="sr-only">Duplicate cards</legend>
-            <label class="check">
+            <legend class="ink-label ink-sr-only">Duplicate cards</legend>
+            <label class="ink-check">
               <input
                 type="radio"
                 name="import-dups"
@@ -232,10 +232,11 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
                 }}
               />
               <span>
-                Keep old <span class="muted small">(keep your cards; skip these from the backup)</span>
+                Keep old{' '}
+                <span class="ink-muted ink-small">(keep your cards; skip these from the backup)</span>
               </span>
             </label>
-            <label class="check">
+            <label class="ink-check">
               <input
                 type="radio"
                 name="import-dups"
@@ -246,12 +247,12 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
               />
               <span>
                 Keep new{' '}
-                <span class="muted small">
+                <span class="ink-muted ink-small">
                   (use the backup’s wording for these cards; your study progress is kept)
                 </span>
               </span>
             </label>
-            <label class="check">
+            <label class="ink-check">
               <input
                 type="radio"
                 name="import-dups"
@@ -264,7 +265,7 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
             </label>
           </fieldset>
           {dupMode === 'new' && (
-            <p class="small muted">
+            <p class="ink-small ink-muted">
               Your cards take the backup’s wording and keep their deck and study progress. Nothing is deleted.
             </p>
           )}
@@ -280,18 +281,23 @@ function ImportFlow({ pending, onDone }: { pending: PendingImport; onDone: (r: I
         </section>
       )}
 
-      <section class="panel stack">
-        <h2>{dups.length > 0 ? '3. Import' : '2. Import'}</h2>
-        {p ? <ImportSummary preview={p} /> : <p class="muted">Working out what will change…</p>}
-        <p class="small muted">
+      <section class="ink-panel stack">
+        <h2 class="ink-heading">{dups.length > 0 ? '3. Import' : '2. Import'}</h2>
+        {p ? <ImportSummary preview={p} /> : <p class="ink-muted">Working out what will change…</p>}
+        <p class="ink-small ink-muted">
           Study progress is combined: where a card was studied in both places, the more recent progress is
           kept.
         </p>
         <div class="row">
-          <button type="button" class="primary" disabled={busy || !p} onClick={() => void run()}>
+          <button
+            type="button"
+            class="ink-button is-primary"
+            disabled={busy || !p}
+            onClick={() => void run()}
+          >
             Import
           </button>
-          <button type="button" onClick={cancel}>
+          <button class="ink-button" type="button" onClick={cancel}>
             Cancel
           </button>
         </div>
@@ -335,13 +341,15 @@ function ImportSummary({ preview }: { preview: ImportPreview }) {
         </tbody>
       </table>
       {(preview.duplicatesKeptOld > 0 || preview.duplicatesReplaced > 0) && (
-        <p class="small">
+        <p class="ink-small">
           Duplicates: {preview.duplicatesKeptOld} kept as you have them, {preview.duplicatesReplaced} updated
           with the backup’s wording (keeping your study progress).
         </p>
       )}
       {preview.orphans > 0 && (
-        <p class="small muted">{preview.orphans} records refer to missing cards and will be skipped.</p>
+        <p class="ink-small ink-muted">
+          {preview.orphans} records refer to missing cards and will be skipped.
+        </p>
       )}
     </>
   );
@@ -441,7 +449,7 @@ function CardSummary({
           <DiffText text={card.traditional} other={other.traditional} side={side} />
         </span>
         {(card.simplified !== card.traditional || other.simplified !== other.traditional) && (
-          <span lang="zh-Hans" class="hanzi-simp muted">
+          <span lang="zh-Hans" class="hanzi-simp ink-muted">
             <DiffText text={card.simplified} other={other.simplified} side={side} />
           </span>
         )}
@@ -453,11 +461,11 @@ function CardSummary({
           </span>
         )}
       </Field>
-      <Field changed={card.meaning !== other.meaning} class="small">
+      <Field changed={card.meaning !== other.meaning} class="ink-small">
         <DiffText text={card.meaning} other={other.meaning} side={side} />
       </Field>
       {(card.notes || other.notes) && (
-        <Field changed={card.notes !== other.notes} class="small muted">
+        <Field changed={card.notes !== other.notes} class="ink-small ink-muted">
           {card.notes ? (
             <>
               Notes: <DiffText text={card.notes} other={other.notes} side={side} />
@@ -468,7 +476,7 @@ function CardSummary({
         </Field>
       )}
       {(card.tags.length > 0 || other.tags.length > 0) && (
-        <Field changed={tagsChanged} class="small muted">
+        <Field changed={tagsChanged} class="ink-small ink-muted">
           {card.tags.length === 0 ? (
             <em>(no tags)</em>
           ) : (
@@ -491,14 +499,14 @@ function CardSummary({
         </Field>
       )}
       {card.kind !== other.kind && (
-        <Field changed class="small muted">
+        <Field changed class="ink-small ink-muted">
           {side === 'old' ? <del class="diff-del">{card.kind}</del> : <ins class="diff-add">{card.kind}</ins>}
         </Field>
       )}
-      <div class="row small muted">
-        <span class={`badge${deck !== otherDeck ? ' diff-badge' : ''}`}>{deck}</span>
+      <div class="row ink-small ink-muted">
+        <span class={`ink-chip${deck !== otherDeck ? ' diff-badge' : ''}`}>{deck}</span>
         <span>Changed {new Date(card.updatedAt).toLocaleString()}</span>
-        {newer && <span class="badge ok">Newer</span>}
+        {newer && <span class="ink-chip is-good">Newer</span>}
       </div>
     </div>
   );
@@ -533,11 +541,12 @@ function DuplicateChooser({
   return (
     <div class="stack" id="dup-chooser">
       <div class="row spread">
-        <span class="small">
+        <span class="ink-small">
           Keeping {duplicates.length - newCount} old · {newCount} new
         </span>
         <span class="row">
           <button
+            class="ink-button"
             type="button"
             onClick={() => {
               setAll('old');
@@ -546,6 +555,7 @@ function DuplicateChooser({
             Keep old for all
           </button>
           <button
+            class="ink-button"
             type="button"
             onClick={() => {
               setAll('new');
@@ -562,7 +572,7 @@ function DuplicateChooser({
           const mineLatest = Math.max(...existing.map((c) => c.updatedAt));
           return (
             <li key={incoming.id} class="dup-pair" aria-label={`Duplicate: ${incoming.traditional}`}>
-              <p class="dup-summary small">
+              <p class="dup-summary ink-small">
                 <strong>
                   {sameCard ? 'Edited copy of the same card' : 'Different card, same characters and pinyin'}
                 </strong>
@@ -585,6 +595,7 @@ function DuplicateChooser({
                   />
                 ))}
                 <button
+                  class="ink-button"
                   type="button"
                   aria-pressed={choice === 'old'}
                   onClick={() => {
@@ -605,6 +616,7 @@ function DuplicateChooser({
                   newer={incoming.updatedAt > mineLatest}
                 />
                 <button
+                  class="ink-button"
                   type="button"
                   aria-pressed={choice === 'new'}
                   onClick={() => {

@@ -39,7 +39,7 @@ function Shot({ name, alt, caption }: { name: string; alt: string; caption: stri
         loading="lazy"
         decoding="async"
       />
-      <figcaption class="small muted">{caption}</figcaption>
+      <figcaption class="ink-small ink-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -68,7 +68,7 @@ function GettingStarted() {
         caption="The Study page. The big number is how many cards are waiting for you today."
       />
 
-      <h2>Your cards stay on this device</h2>
+      <h2 class="ink-heading">Your cards stay on this device</h2>
       <p>
         There's no account and no sign-in. Your cards are saved in this browser, on this device, and aren't
         sent anywhere. That also means there's no other copy: if the browser's data is cleared or you lose the
@@ -76,7 +76,7 @@ function GettingStarted() {
         <To path="/help/backup-and-share">backups topic</To> shows how.
       </p>
 
-      <h2>Install it as an app</h2>
+      <h2 class="ink-heading">Install it as an app</h2>
       <p>
         Shuijiao runs in your web browser. Installing it puts it on your home screen or dock, opens it in its
         own window, and makes the browser less likely to clear your cards.
@@ -99,7 +99,7 @@ function GettingStarted() {
         backup first, then import it in the installed app.
       </p>
 
-      <h2>Finding your way around</h2>
+      <h2 class="ink-heading">Finding your way around</h2>
       <p>
         The menu at the top has Study, Add, Cards, Listen, Resources, How to, and Settings. On phones and
         smaller windows it shows only their icons. The rest of this guide goes through them in the order
@@ -140,7 +140,7 @@ function AddingCards() {
         caption="Checking a card before you save it. Each field has its own Looks right box."
       />
 
-      <h2>Words and sentences</h2>
+      <h2 class="ink-heading">Words and sentences</h2>
       <p>
         Shuijiao guesses whether you typed a word or a sentence, and you can change it with the <Ui>Word</Ui>{' '}
         and <Ui>Sentence</Ui> buttons. The difference:
@@ -157,7 +157,7 @@ function AddingCards() {
         </li>
       </ul>
 
-      <h2>When a field needs a closer look</h2>
+      <h2 class="ink-heading">When a field needs a closer look</h2>
       <ul>
         <li>
           Some simplified characters stand for more than one traditional character. When that happens, the
@@ -174,7 +174,7 @@ function AddingCards() {
         </li>
       </ul>
 
-      <h2>Decks and tags</h2>
+      <h2 class="ink-heading">Decks and tags</h2>
       <p>
         Every card is in one deck. New cards go into My cards unless you choose another deck, and{' '}
         <Ui>New deck</Ui> makes one on the spot, for example "Lesson 4". Tags are optional labels separated by
@@ -182,14 +182,14 @@ function AddingCards() {
         with one tag on their own.
       </p>
 
-      <h2>Cards you already have</h2>
+      <h2 class="ink-heading">Cards you already have</h2>
       <p>
         If you already have a card with the same characters, a note says so and links to it. If you save
         anyway, Shuijiao asks first: <Ui>Don't add</Ui> or <Ui>Add anyway</Ui>. A second card is studied
         separately from the first.
       </p>
 
-      <h2>Adding words while you study</h2>
+      <h2 class="ink-heading">Adding words while you study</h2>
       <p>
         The word-by-word list under an answer has a + button next to each word you don't have as a card yet.
         Press it to add that word without leaving your session. A tick means you already have it.
@@ -206,7 +206,7 @@ function Studying() {
         longer. When you forget one, it comes back soon.
       </p>
 
-      <h2>A study session</h2>
+      <h2 class="ink-heading">A study session</h2>
       <ol class="help-steps">
         <li>
           On the <To path="/">Study page</To>, the big number is how many cards are waiting. Under it,{' '}
@@ -237,7 +237,7 @@ function Studying() {
         caption="The answer, with the four buttons that decide when the card comes back."
       />
 
-      <h2>Which button to press</h2>
+      <h2 class="ink-heading">Which button to press</h2>
       <ul>
         <li>
           <Ui>Again</Ui>: you didn't remember it. You'll see it again soon.
@@ -254,7 +254,7 @@ function Studying() {
       </ul>
       <p>Be honest with yourself. Pressing Good on a card you'd forgotten means it comes back too late.</p>
 
-      <h2>On the back of the card</h2>
+      <h2 class="ink-heading">On the back of the card</h2>
       <ul>
         <li>The speaker button plays the pronunciation. On a keyboard, R plays it again.</li>
         <li>
@@ -276,26 +276,26 @@ function Studying() {
         <To path="/settings">Settings</To>.
       </p>
 
-      <h2>How many new cards you get</h2>
+      <h2 class="ink-heading">How many new cards you get</h2>
       <p>
         Shuijiao brings in up to 20 new cards a day, so a big import doesn't arrive all at once. Change the
         number under <Ui>New cards per day</Ui> in <To path="/settings">Settings</To>.
       </p>
 
-      <h2>Studying one deck or tag</h2>
+      <h2 class="ink-heading">Studying one deck or tag</h2>
       <p>
         The <Ui>Decks</Ui> and <Ui>Tags</Ui> lists on the Study page show the counts for each deck and tag,
         with their own <Ui>Study</Ui> and <Ui>Flip through</Ui> buttons. The Decks list appears once you have
         more than one deck. Both lists fold up, and Shuijiao remembers which ones you've closed.
       </p>
 
-      <h2>Study ahead</h2>
+      <h2 class="ink-heading">Study ahead</h2>
       <p>
         When nothing is due, the Study page says <Ui>All done for today</Ui> and offers <Ui>Study ahead</Ui>.
         Your cards come up before they're due, the ones due soonest first, and your answers count as usual.
       </p>
 
-      <h2>Flip through</h2>
+      <h2 class="ink-heading">Flip through</h2>
       <p>
         <Ui>Flip through</Ui> shows your cards one at a time without asking how well you remembered them, so
         it doesn't change when they come up next. It's useful for looking over a deck before a quiz.
@@ -362,7 +362,7 @@ function CourseCards() {
 function CardsAndDecks() {
   return (
     <>
-      <h2>The Cards page</h2>
+      <h2 class="ink-heading">The Cards page</h2>
       <p>
         The <To path="/cards">Cards page</To> lists every card you have. The buttons along the top show one
         deck at a time, with the number of cards in each.
@@ -382,7 +382,7 @@ function CardsAndDecks() {
         </li>
       </ul>
 
-      <h2>Changing several cards at once</h2>
+      <h2 class="ink-heading">Changing several cards at once</h2>
       <ol class="help-steps">
         <li>
           Press <Ui>Select</Ui>, then tick the cards. The box at the top of the bar selects every card on the
@@ -403,7 +403,7 @@ function CardsAndDecks() {
         caption="Three cards selected. The bar changes them all at once."
       />
 
-      <h2>Decks</h2>
+      <h2 class="ink-heading">Decks</h2>
       <p>
         <Ui>Manage decks</Ui>, at the top of the Cards page, opens the <To path="/decks">Decks page</To>.
       </p>
@@ -459,7 +459,7 @@ function CardTypes() {
         caption="The built-in card types. The ticked ones are studied."
       />
 
-      <h2>Making your own</h2>
+      <h2 class="ink-heading">Making your own</h2>
       <ol class="help-steps">
         <li>
           On the Card types page, go to <Ui>Make your own card type</Ui> and give it a name, such as "Hear it,
@@ -511,7 +511,7 @@ function Progress() {
         </li>
       </ul>
 
-      <h2>Cards you keep forgetting</h2>
+      <h2 class="ink-heading">Cards you keep forgetting</h2>
       <p>
         This list shows cards you forgot after you'd already learned them. A note or an example sentence on
         the card can help it stick: press <Ui>Edit</Ui> to add one. Once you remember a card 3 times in a row
@@ -558,7 +558,7 @@ function Listen() {
       </ul>
       <p>Each lesson's Textbook and Student Activities Manual sections fold up, and stay as you left them.</p>
 
-      <h2>Tracks with a problem</h2>
+      <h2 class="ink-heading">Tracks with a problem</h2>
       <p>
         Pearson's list has a few mistakes, such as a file that isn't on their server, or a track that points
         to another lesson's recording. Those tracks are marked, and a note at the top of their section
@@ -577,7 +577,7 @@ function BackupAndShare() {
         of your cards for someone else, without your notes or progress.
       </p>
 
-      <h2>Download a backup</h2>
+      <h2 class="ink-heading">Download a backup</h2>
       <ol class="help-steps">
         <li>
           Go to <To path="/settings">Settings</To> and find <Ui>Backup</Ui>.
@@ -598,7 +598,7 @@ function BackupAndShare() {
         backup.
       </p>
 
-      <h2>Move your cards to another device</h2>
+      <h2 class="ink-heading">Move your cards to another device</h2>
       <ol class="help-steps">
         <li>On the old device, download a backup.</li>
         <li>
@@ -615,7 +615,7 @@ function BackupAndShare() {
         makes sure a file can be imported, without importing it.
       </p>
 
-      <h2>Share cards</h2>
+      <h2 class="ink-heading">Share cards</h2>
       <ol class="help-steps">
         <li>
           In Settings, under <Ui>Share cards</Ui>, tick the decks, the tags, or both. A card is included if
@@ -639,13 +639,13 @@ function BackupAndShare() {
         decks.
       </p>
 
-      <h2>Undo an import</h2>
+      <h2 class="ink-heading">Undo an import</h2>
       <p>
         Before every import, Shuijiao keeps a copy of how things were. In Settings, under{' '}
         <Ui>Storage in this browser</Ui>, <Ui>Undo the last import…</Ui> puts it back, until your next import.
       </p>
 
-      <h2>Keeping your cards safe</h2>
+      <h2 class="ink-heading">Keeping your cards safe</h2>
       <p>
         <Ui>Storage in this browser</Ui> also shows how many cards you have and how much space they use. If it
         says your cards may be cleared when space runs low, press <Ui>Protect my data from clean-up</Ui>. Some
@@ -658,7 +658,7 @@ function BackupAndShare() {
 function SettingsAndHelp() {
   return (
     <>
-      <h2>Appearance</h2>
+      <h2 class="ink-heading">Appearance</h2>
       <ul>
         <li>
           <Ui>Site style</Ui>: <Ui>Classic</Ui>, or <Ui>墨 Ink</Ui>, a look with serif type and ink and paper
@@ -687,14 +687,14 @@ function SettingsAndHelp() {
         caption="Appearance, in Settings."
       />
 
-      <h2>Pronunciation</h2>
+      <h2 class="ink-heading">Pronunciation</h2>
       <p>
         Shuijiao uses your device's own speech voices. Choose one under <Ui>Voice</Ui> and set its{' '}
         <Ui>Speed</Ui>. Premium voices sound much better, if your device has them. If it has no Chinese voice,
         this section tells you so.
       </p>
 
-      <h2>Study</h2>
+      <h2 class="ink-heading">Study</h2>
       <ul>
         <li>
           <Ui>New cards per day</Ui>: how many cards you haven't studied yet can come up each day.
@@ -710,7 +710,7 @@ function SettingsAndHelp() {
         </li>
       </ul>
 
-      <h2>Other places to look</h2>
+      <h2 class="ink-heading">Other places to look</h2>
       <ul>
         <li>
           The <To path="/resources">Resources page</To> has course audio and useful sites. Under{' '}

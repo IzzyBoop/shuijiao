@@ -16,7 +16,7 @@ export function UpdateBanner() {
         </span>
         <button
           type="button"
-          class="primary"
+          class="ink-button is-primary"
           onClick={() => {
             window.location.reload();
           }}
@@ -40,14 +40,14 @@ export function UpdateBanner() {
         <span class="row">
           <button
             type="button"
-            class="ghost"
+            class="ink-button is-quiet"
             onClick={() => {
               setDismissed(true);
             }}
           >
             Later
           </button>
-          <button type="button" class="primary" onClick={update}>
+          <button type="button" class="ink-button is-primary" onClick={update}>
             Reload
           </button>
         </span>

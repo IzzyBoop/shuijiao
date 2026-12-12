@@ -8,8 +8,8 @@ import { ChromeNotice } from './ChromeNotice';
 import { UpdateBanner } from './UpdateBanner';
 import { ErrorBoundary } from '../core/ui/ErrorBoundary';
 
-/** Each page's character, drawn behind it in the 墨 Ink style (see styles/ink.css). */
-const ORNAMENT: Record<string, string> = {
+/** Each page's character, drawn big and outlined behind it in the Ink look (Ink's glyph). */
+const GLYPH: Record<string, string> = {
   '': '學',
   review: '習',
   'study-ahead': '習',
@@ -42,9 +42,9 @@ export function App() {
   }, [path]);
 
   return (
-    <div class="app">
+    <div class="app ink-app">
       <a
-        class="sr-only"
+        class="ink-skip"
         href="#main"
         onClick={(e) => {
           e.preventDefault();
@@ -53,9 +53,9 @@ export function App() {
       >
         Skip to content
       </a>
-      <header class="topbar">
+      <header class="ink-topbar">
         <div class="topbar-inner">
-          <a class="brand" href={href('/')} aria-label="水餃 (shuǐjiǎo), home">
+          <a class="ink-brand" href={href('/')} aria-label="水餃 (shuǐjiǎo), home">
             <span class="brand-mark" aria-hidden="true">
               🥟
             </span>
@@ -66,7 +66,7 @@ export function App() {
               (shuǐjiǎo)
             </span>
           </a>
-          <nav class="nav" aria-label="Main">
+          <nav class="ink-nav" aria-label="Main">
             {MAIN_NAV.map((item) => (
               <a
                 key={item.path}
@@ -86,7 +86,12 @@ export function App() {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} data-ornament={ORNAMENT[path.split('/')[1] ?? ''] ?? '水'}>
+      <main
+        id="main"
+        class="ink-sections"
+        tabIndex={-1}
+        data-ink-glyph={GLYPH[path.split('/')[1] ?? ''] ?? '水'}
+      >
         <ChromeNotice />
         {match ? (
           // A crash on one page leaves the menu working; going to another page tries again.
@@ -94,7 +99,7 @@ export function App() {
             <match.route.component params={match.params} />
           </ErrorBoundary>
         ) : (
-          <div class="panel">
+          <div class="ink-panel">
             <h1>Page not found</h1>
             <p>
               <a href={href('/')}>Back to studying</a>
@@ -103,7 +108,7 @@ export function App() {
         )}
       </main>
 
-      <footer class="footer">
+      <footer class="ink-footer">
         <div class="footer-inner">
           <span>Your cards are stored only in this browser.</span>
           <VersionEgg version={__APP_VERSION__} />

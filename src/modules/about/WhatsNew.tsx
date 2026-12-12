@@ -7,19 +7,23 @@ import releases from 'virtual:changelog';
 export function WhatsNew() {
   if (releases.length === 0) return null;
   return (
-    <section class="panel stack" aria-labelledby="whats-new">
-      <h2 id="whats-new">What's new</h2>
+    <section class="ink-panel stack" aria-labelledby="whats-new">
+      <h2 class="ink-heading" id="whats-new">
+        What's new
+      </h2>
       <div class="releases">
         {releases.map((release, i) => (
           <details key={release.version} class="release" open={i === 0}>
             <summary>
               <span class="release-version">Version {release.version}</span>
               {release.date && (
-                <span class="small muted">
+                <span class="ink-small ink-muted">
                   <time dateTime={release.date}>{release.date}</time>
                 </span>
               )}
-              {release.version === __APP_VERSION__ && <span class="badge ok">You're on this version</span>}
+              {release.version === __APP_VERSION__ && (
+                <span class="ink-chip is-good">You're on this version</span>
+              )}
             </summary>
             <div class="release-body">
               {release.intro && <p>{release.intro}</p>}

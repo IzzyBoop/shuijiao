@@ -15,7 +15,7 @@ export function LoadError({
   what?: string;
 }) {
   return (
-    <section class="panel stack" role="alert">
+    <section class="ink-panel stack" role="alert">
       <h1>Couldn't load {what}</h1>
       <p>
         The portal couldn't read {what} from this browser's storage. This can happen in a private window, when
@@ -27,10 +27,11 @@ export function LoadError({
         report it.
       </p>
       <div class="row">
-        <button type="button" class="primary" onClick={retry}>
+        <button type="button" class="ink-button is-primary" onClick={retry}>
           Try again
         </button>
         <button
+          class="ink-button"
           type="button"
           onClick={() => {
             window.location.reload();
@@ -43,8 +44,8 @@ export function LoadError({
         </ExternalLink>
       </div>
       <details>
-        <summary class="small">Details</summary>
-        <pre class="small crash-details">{error}</pre>
+        <summary class="ink-small">Details</summary>
+        <pre class="ink-small crash-details">{error}</pre>
       </details>
     </section>
   );

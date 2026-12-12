@@ -51,7 +51,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      class="icon-only ghost theme-toggle"
+      class="ink-button is-quiet icon-only theme-toggle"
       onClick={() => {
         setThemeState({ ...s, mode: next });
       }}

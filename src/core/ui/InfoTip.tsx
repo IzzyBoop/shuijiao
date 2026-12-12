@@ -71,7 +71,7 @@ export function InfoTip({ label, children }: { label: string; children: Componen
     >
       <button
         type="button"
-        class="icon-only ghost infotip-button"
+        class="ink-button is-quiet icon-only infotip-button"
         aria-label={label}
         aria-expanded={open}
         aria-describedby={open ? id : undefined}

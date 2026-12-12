@@ -12,7 +12,7 @@ export function ChromeNotice() {
   const [show, setShow] = useState(() => !isGoogleChrome() && !isAppleTouch() && !chromeNoticeClosed());
   if (!show) return null;
   return (
-    <div class="notice site-notice">
+    <div class="ink-notice site-notice">
       <Icon name="sound" />
       <span class="grow">
         水餃 works best in <strong>Google Chrome</strong>, which has the most reliable Chinese voices for
@@ -21,7 +21,7 @@ export function ChromeNotice() {
       </span>
       <button
         type="button"
-        class="icon-only ghost notice-close"
+        class="ink-button is-quiet icon-only notice-close"
         aria-label="Close this message"
         title="Close"
         onClick={() => {

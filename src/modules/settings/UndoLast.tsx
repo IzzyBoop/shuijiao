@@ -48,20 +48,21 @@ export function UndoLast({ refresh, onUndone }: { refresh: number; onUndone: () 
   return (
     <>
       {message && (
-        <div class={`notice ${message.kind}`} role="status">
+        <div class={`ink-notice ${message.kind === 'ok' ? 'is-good' : 'is-bad'}`} role="status">
           {message.text}
           <ReportLink problem={message} />
         </div>
       )}
       {u && (
         <div class="stack">
-          <p class="small">
+          <p class="ink-small">
             {u.kind === 'erase' ? 'You erased all study data' : `You imported ${u.label}`} on{' '}
             {when(u.takenAt)}. A copy of everything from just before is kept in this browser, so you can undo
             it.
           </p>
           <div class="row">
             <button
+              class="ink-button"
               type="button"
               onClick={() => {
                 setConfirming(true);
@@ -69,7 +70,7 @@ export function UndoLast({ refresh, onUndone }: { refresh: number; onUndone: () 
             >
               Undo the last {what}…
             </button>
-            <button type="button" onClick={() => void discard()}>
+            <button class="ink-button" type="button" onClick={() => void discard()}>
               Delete the copy
             </button>
           </div>
@@ -83,7 +84,7 @@ export function UndoLast({ refresh, onUndone }: { refresh: number; onUndone: () 
               <>
                 <button
                   type="button"
-                  class="primary"
+                  class="ink-button is-primary"
                   autofocus
                   onClick={() => {
                     setConfirming(false);
@@ -91,7 +92,7 @@ export function UndoLast({ refresh, onUndone }: { refresh: number; onUndone: () 
                 >
                   Cancel
                 </button>
-                <button type="button" class="danger" disabled={busy} onClick={() => void run()}>
+                <button type="button" class="ink-button is-danger" disabled={busy} onClick={() => void run()}>
                   Undo the {what}
                 </button>
               </>

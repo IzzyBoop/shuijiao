@@ -102,7 +102,7 @@ export function CardBreakdown({
   if (!showBreakdown || !result || result.parts.length === 0) return null;
   return (
     <section class="breakdown" aria-label={result.by === 'word' ? 'Word by word' : 'Character by character'}>
-      <div class="breakdown-title small muted">
+      <div class="breakdown-title ink-small ink-muted">
         {result.by === 'word' ? 'Word by word' : 'Character by character'}
       </div>
       <table class="gloss-table">
@@ -125,7 +125,7 @@ export function CardBreakdown({
                   ) : (
                     <button
                       type="button"
-                      class="ghost icon-only"
+                      class="ink-button is-quiet icon-only"
                       aria-label={`Add ${p.traditional} as a card`}
                       title="Add as a card"
                       onClick={() => {

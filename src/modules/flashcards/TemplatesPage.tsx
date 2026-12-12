@@ -49,12 +49,13 @@ function TemplateBuilder({ onSaved }: { onSaved: () => void }) {
   };
 
   return (
-    <section class="panel stack">
-      <h2>Make your own card type</h2>
+    <section class="ink-panel stack">
+      <h2 class="ink-heading">Make your own card type</h2>
       {error && <ProblemNotice problem={error} />}
       <label class="field">
-        <span class="field-label">Name</span>
+        <span class="ink-label">Name</span>
         <input
+          class="ink-input"
           type="text"
           value={name}
           maxLength={LIMITS.templateName}
@@ -95,7 +96,7 @@ function TemplateBuilder({ onSaved }: { onSaved: () => void }) {
         </tbody>
       </table>
       <div>
-        <button type="button" class="primary" disabled={!valid} onClick={() => void save()}>
+        <button type="button" class="ink-button is-primary" disabled={!valid} onClick={() => void save()}>
           <Icon name="plus" /> Create card type
         </button>
       </div>
@@ -136,16 +137,16 @@ export function TemplatesPage() {
       <div class="page-head">
         <h1>Card types</h1>
       </div>
-      <p class="muted">
+      <p class="ink-muted">
         A card type decides what is on the front (what you're asked) and the back (the answer). Each type you
         switch on is studied separately for every card, so turning on two types doubles your reviews.
       </p>
       {problem && <ProblemNotice problem={problem} />}
-      <section class="panel">
+      <section class="ink-panel">
         <ul class="list">
           {(data.data ?? []).map((t) => (
             <li key={t.id}>
-              <label class="check grow">
+              <label class="ink-check grow">
                 <input
                   type="checkbox"
                   checked={active.has(t.id)}
@@ -156,7 +157,7 @@ export function TemplatesPage() {
                 />
                 <span>
                   <strong>{t.name}</strong>
-                  <span class="small muted">
+                  <span class="ink-small ink-muted">
                     {' '}
                     · Front: {describe(t.front)} · Back: {describe(t.back)}
                   </span>
@@ -165,7 +166,7 @@ export function TemplatesPage() {
               {!t.builtin && (
                 <button
                   type="button"
-                  class="icon-only ghost danger"
+                  class="ink-button is-danger is-quiet icon-only"
                   aria-label={`Delete ${t.name}`}
                   onClick={() => void remove(t)}
                 >

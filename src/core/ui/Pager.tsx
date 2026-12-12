@@ -81,11 +81,12 @@ export function Pager<T>({
   };
 
   return (
-    <nav class="pager" aria-label={bottom ? `${label}, bottom` : label}>
+    <nav class="ink-pager" aria-label={bottom ? `${label}, bottom` : label}>
       {!bottom && !fixed && (
-        <label class="pager-size small">
+        <label class="pager-size ink-small">
           Show
           <select
+            class="ink-select"
             value={String(pageSize)}
             onChange={(e) => {
               const v = Number(e.currentTarget.value);
@@ -101,12 +102,13 @@ export function Pager<T>({
           per page
         </label>
       )}
-      <span class="small muted">
+      <span class="ink-small ink-muted">
         {start + 1}–{start + shown.length} of {total}
       </span>
       {pages > 1 && (
         <span class="pager-nav">
           <button
+            class="ink-button"
             type="button"
             disabled={page === 0}
             onClick={() => {
@@ -115,10 +117,11 @@ export function Pager<T>({
           >
             ← Previous
           </button>
-          <span class="small">
+          <span class="ink-small">
             Page {page + 1} of {pages}
           </span>
           <button
+            class="ink-button"
             type="button"
             disabled={page >= pages - 1}
             onClick={() => {

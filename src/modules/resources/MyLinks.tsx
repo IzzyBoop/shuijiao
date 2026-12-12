@@ -75,29 +75,31 @@ export function MyLinks() {
   const list = links.data ?? [];
 
   return (
-    <section class="panel stack" aria-labelledby="my-links-heading">
+    <section class="ink-panel stack" aria-labelledby="my-links-heading">
       <div>
-        <h2 id="my-links-heading">My links</h2>
-        <p class="muted small">
+        <h2 class="ink-heading" id="my-links-heading">
+          My links
+        </h2>
+        <p class="ink-muted ink-small">
           Your own useful sites. Only you can see these: they're saved in this browser and included in your
           backups.
         </p>
       </div>
 
       {list.length === 0 ? (
-        <p class="muted small">{links.loading ? 'Loading…' : 'You haven’t added any links yet.'}</p>
+        <p class="ink-muted ink-small">{links.loading ? 'Loading…' : 'You haven’t added any links yet.'}</p>
       ) : (
         <ul class="list">
           {list.map((link) => (
             <li key={link.id}>
               <div class="grow">
                 <ExternalLink url={link.url}>{link.title}</ExternalLink>
-                <div class="muted small truncate">{new URL(link.url).hostname}</div>
-                {link.note && <div class="small">{link.note}</div>}
+                <div class="ink-muted ink-small truncate">{new URL(link.url).hostname}</div>
+                {link.note && <div class="ink-small">{link.note}</div>}
               </div>
               <button
                 type="button"
-                class="icon-only"
+                class="ink-button icon-only"
                 aria-label={`Edit ${link.title}`}
                 onClick={() => {
                   edit(link);
@@ -107,7 +109,7 @@ export function MyLinks() {
               </button>
               <button
                 type="button"
-                class="icon-only ghost danger"
+                class="ink-button is-danger is-quiet icon-only"
                 aria-label={`Remove ${link.title}`}
                 onClick={() => void remove(link)}
               >
@@ -126,17 +128,18 @@ export function MyLinks() {
           void save();
         }}
       >
-        <h3>{editing ? 'Edit link' : 'Add a link'}</h3>
+        <h3 class="ink-label">{editing ? 'Edit link' : 'Add a link'}</h3>
         {error && (
-          <div class="notice error" role="alert">
+          <div class="ink-notice is-bad" role="alert">
             {problemText(error)}
             <ReportLink problem={error} />
           </div>
         )}
         <div class="grid">
           <label class="field">
-            <span class="field-label">Web address</span>
+            <span class="ink-label">Web address</span>
             <input
+              class="ink-input"
               type="text"
               inputMode="url"
               autocomplete="off"
@@ -148,10 +151,11 @@ export function MyLinks() {
             />
           </label>
           <label class="field">
-            <span class="field-label">
-              Title <span class="badge">optional</span>
+            <span class="ink-label">
+              Title <span class="ink-chip">optional</span>
             </span>
             <input
+              class="ink-input"
               type="text"
               placeholder="e.g. Grammar videos"
               maxLength={LIMITS.linkTitle}
@@ -161,10 +165,11 @@ export function MyLinks() {
           </label>
         </div>
         <label class="field mt">
-          <span class="field-label">
-            Note <span class="badge">optional</span>
+          <span class="ink-label">
+            Note <span class="ink-chip">optional</span>
           </span>
           <input
+            class="ink-input"
             type="text"
             placeholder="What it's good for"
             maxLength={LIMITS.linkNote}
@@ -173,11 +178,11 @@ export function MyLinks() {
           />
         </label>
         <div class="row mt">
-          <button type="submit" class="primary" disabled={!draft.url.trim()}>
+          <button type="submit" class="ink-button is-primary" disabled={!draft.url.trim()}>
             <Icon name={editing ? 'check' : 'plus'} /> {editing ? 'Save changes' : 'Add link'}
           </button>
           {editing && (
-            <button type="button" onClick={reset}>
+            <button class="ink-button" type="button" onClick={reset}>
               Cancel
             </button>
           )}

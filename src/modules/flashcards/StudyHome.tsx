@@ -40,7 +40,7 @@ export function StudyHome() {
   const [backupSnoozed, setBackupSnoozed] = useState(() => backupReminderSnoozed());
 
   if (data.error) return <LoadError error={data.error} retry={data.reload} />;
-  if (!data.data) return <p class="muted">Loading…</p>;
+  if (!data.data) return <p class="ink-muted">Loading…</p>;
 
   const { all, perDeck, perTag, lastBackup, decks } = data.data;
   const counts = countQueue(all.queue);
@@ -53,25 +53,25 @@ export function StudyHome() {
       <div class="page-head study-head">
         <h1>Study</h1>
         <a
-          class="version-chip"
+          class="ink-version"
           href={href('/about')}
           aria-label={`Version ${__APP_VERSION__}: what's new`}
           title="What's new"
         >
-          <span class="version-chip-mark" aria-hidden="true" />v{__APP_VERSION__}
+          <span class="ink-version-mark" aria-hidden="true" />v{__APP_VERSION__}
         </a>
         <div class="row">
-          <a class="button" href={href('/course')}>
+          <a class="ink-button" href={href('/course')}>
             <Icon name="book" /> Course cards
           </a>
-          <a class="button" href={href('/add')}>
+          <a class="ink-button" href={href('/add')}>
             <Icon name="plus" /> Add card
           </a>
         </div>
       </div>
 
       {backupOld && !backupSnoozed && (
-        <div class="notice warn">
+        <div class="ink-notice is-caution">
           <Icon name="alert" />
           <span class="grow">
             Your cards are stored only in this browser. <a href={href('/settings')}>Download a backup</a> so
@@ -79,7 +79,7 @@ export function StudyHome() {
           </span>
           <button
             type="button"
-            class="icon-only ghost notice-close"
+            class="ink-button is-quiet icon-only notice-close"
             aria-label="Hide this reminder for a week"
             title="Hide for a week"
             onClick={() => {
@@ -96,8 +96,8 @@ export function StudyHome() {
       {all.totalCards > 0 && <CourseBanner />}
 
       {all.totalCards === 0 ? (
-        <section class="panel stack">
-          <h2>Welcome! 歡迎!</h2>
+        <section class="ink-panel stack">
+          <h2 class="ink-heading">Welcome! 歡迎!</h2>
           <p>
             Start by adding words or sentences from class. Type them in Chinese, in traditional or simplified,
             and the portal fills in the other script, pinyin, and meaning for you to check.
@@ -111,26 +111,26 @@ export function StudyHome() {
             time.
           </p>
           {importError && (
-            <div class="notice error" role="alert">
+            <div class="ink-notice is-bad" role="alert">
               {importError}
             </div>
           )}
           <div class="row">
-            <a class="button primary" href={href('/add')}>
+            <a class="ink-button is-primary" href={href('/add')}>
               <Icon name="plus" /> Add your first card
             </a>
             <ImportBackupButton back={{ path: '/', label: 'Study' }} onError={setImportError} />
           </div>
         </section>
       ) : (
-        <section class="panel">
+        <section class="ink-panel">
           <div class="row spread">
             {counts.due + counts.fresh > 0 ? (
               <div>
                 <div class="stat">
                   {counts.due + counts.fresh} <span class="stat-label">to study</span>
                 </div>
-                <div class="muted">
+                <div class="ink-muted">
                   {counts.due} due · {counts.fresh} new · {plural(all.totalCards, 'card')} total
                 </div>
               </div>
@@ -139,19 +139,19 @@ export function StudyHome() {
                 <div class="stat-done">
                   <Icon name="check" /> All done for today
                 </div>
-                <div class="muted">Nothing is due · {plural(all.totalCards, 'card')} total</div>
+                <div class="ink-muted">Nothing is due · {plural(all.totalCards, 'card')} total</div>
               </div>
             )}
             <div class="row">
-              <a class="button" href={href('/browse')}>
+              <a class="ink-button" href={href('/browse')}>
                 <Icon name="cards" /> Flip through
               </a>
               {counts.due + counts.fresh > 0 ? (
-                <a class="button primary" href={href('/review')}>
+                <a class="ink-button is-primary" href={href('/review')}>
                   <Icon name="study" /> Study now
                 </a>
               ) : (
-                <a class="button" href={href('/study-ahead')}>
+                <a class="ink-button" href={href('/study-ahead')}>
                   <Icon name="study" /> Study ahead
                 </a>
               )}
@@ -177,19 +177,19 @@ export function StudyHome() {
               <li key={deck.id} class="deck-row">
                 <div class="grow">
                   <div class="truncate">{deck.name}</div>
-                  <div class="muted small">
+                  <div class="ink-muted ink-small">
                     {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
                   </div>
                 </div>
                 <div class="row">
-                  <a class="button" href={href(`/cards/deck/${deck.id}`)}>
+                  <a class="ink-button" href={href(`/cards/deck/${deck.id}`)}>
                     Cards
                   </a>
-                  <a class="button" href={href(`/browse/${deck.id}`)}>
+                  <a class="ink-button" href={href(`/browse/${deck.id}`)}>
                     Flip through
                   </a>
                   {/* With nothing due, the session page offers to study ahead. */}
-                  <a class="button" href={href(`/review/${deck.id}`)}>
+                  <a class="ink-button" href={href(`/review/${deck.id}`)}>
                     Study
                   </a>
                 </div>
@@ -210,7 +210,7 @@ export function StudyHome() {
             updateStudyPrefs({ tagsOpen: open });
           }}
           intro={
-            <p class="muted small">
+            <p class="ink-muted ink-small">
               Study just the cards with one tag. Add tags to cards when you add or edit them, or several at
               once on the <a href={href('/cards')}>Cards</a> page.
             </p>
@@ -223,15 +223,19 @@ export function StudyHome() {
               <li key={tag} class="deck-row">
                 <div class="grow">
                   <div class="truncate">#{tag}</div>
-                  <div class="muted small">
+                  <div class="ink-muted ink-small">
                     {c.due} due · {c.fresh} new · {plural(session.totalCards, 'card')}
                   </div>
                 </div>
                 <div class="row">
-                  <a class="button" href={href(`/browse/tag/${slug}`)} aria-label={`Flip through #${tag}`}>
+                  <a
+                    class="ink-button"
+                    href={href(`/browse/tag/${slug}`)}
+                    aria-label={`Flip through #${tag}`}
+                  >
                     Flip through
                   </a>
-                  <a class="button" href={href(`/review/tag/${slug}`)} aria-label={`Study #${tag}`}>
+                  <a class="ink-button" href={href(`/review/tag/${slug}`)} aria-label={`Study #${tag}`}>
                     Study
                   </a>
                 </div>
@@ -243,17 +247,17 @@ export function StudyHome() {
 
       {all.totalCards > 0 && <ProgressSection decks={decks} />}
 
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         Studying: {andList(all.templates.map((t) => t.name))} ·{' '}
         <a href={href('/templates')}>Change card types</a>
       </p>
       {/* New students already have the guide in the welcome panel. */}
       {all.totalCards > 0 && (
-        <p class="small muted">
+        <p class="ink-small ink-muted">
           Not sure how something works? See the <a href={href('/help')}>How-to guide</a>.
         </p>
       )}
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         Something not working, or an idea for the portal?{' '}
         <ExternalLink url={reportProblemUrl()}>Report an issue or suggest a feature</ExternalLink>
       </p>
@@ -291,9 +295,9 @@ function FoldList<T>({
   const paging = usePaging(found, [q], LIST_PAGE);
   const topId = `${noun}-list`;
   return (
-    <section class="panel" id={topId}>
+    <section class="ink-panel" id={topId}>
       <details
-        class="fold"
+        class="ink-fold"
         open={open}
         onToggle={(e) => {
           const now = e.currentTarget.open;
@@ -301,14 +305,14 @@ function FoldList<T>({
         }}
       >
         <summary>
-          <h2>{title}</h2>
-          {!open && <span class="fold-count muted small">{plural(items.length, noun)}</span>}
+          <h2 class="ink-heading">{title}</h2>
+          {!open && <span class="fold-count ink-muted ink-small">{plural(items.length, noun)}</span>}
         </summary>
         {intro}
         {items.length > LIST_PAGE && (
           <input
             type="search"
-            class="fold-search"
+            class="ink-input fold-search"
             value={query}
             placeholder={`Find a ${noun}`}
             aria-label={`Find a ${noun}`}
@@ -319,7 +323,7 @@ function FoldList<T>({
         )}
         <Pager paging={paging} label={`${title} pages`} />
         {found.length === 0 ? (
-          <p class="small muted">
+          <p class="ink-small ink-muted">
             No {noun} matches “{query.trim()}”.
           </p>
         ) : (

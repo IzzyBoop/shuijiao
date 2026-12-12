@@ -27,7 +27,7 @@ export function SettingRow({
         <label class="setting-label" for={id}>
           {label}
         </label>
-        {hint !== undefined && <div class="small muted">{hint}</div>}
+        {hint !== undefined && <div class="ink-small ink-muted">{hint}</div>}
       </div>
       <div class={`setting-control${wide ? ' wide' : ''}${compact ? ' compact' : ''}`}>{children}</div>
     </div>

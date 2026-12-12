@@ -155,7 +155,7 @@ export function CardsPage({ params }: RouteProps) {
 
   if (deckId && data.data && !deck) {
     return (
-      <div class="panel">
+      <div class="ink-panel">
         That deck doesn't exist any more. <a href={href('/cards')}>Show all cards</a>
       </div>
     );
@@ -166,40 +166,39 @@ export function CardsPage({ params }: RouteProps) {
       <div class="page-head">
         <h1>{deck ? deck.name : 'Cards'}</h1>
         <div class="row">
-          <a class="button" href={href('/decks')}>
+          <a class="ink-button" href={href('/decks')}>
             Manage decks
           </a>
           {deck && (
-            <a class="button" href={href(`/browse/${deck.id}`)}>
+            <a class="ink-button" href={href(`/browse/${deck.id}`)}>
               <Icon name="cards" /> Flip through
             </a>
           )}
-          <a class="button primary" href={href(deck ? `/add/deck/${deck.id}` : '/add')}>
+          <a class="ink-button is-primary" href={href(deck ? `/add/deck/${deck.id}` : '/add')}>
             <Icon name="plus" /> Add card
           </a>
         </div>
       </div>
 
-      <nav class="chips deck-tabs" aria-label="Decks">
-        <a class="chip button" href={href('/cards')} aria-current={!deckId ? 'page' : undefined}>
-          All <span class="count">{data.data?.cards.length ?? 0}</span>
+      <nav class="ink-tabs deck-tabs" aria-label="Decks">
+        <a href={href('/cards')} aria-current={!deckId ? 'page' : undefined}>
+          All <span class="ink-tab-count">{data.data?.cards.length ?? 0}</span>
         </a>
         {decks.map((d) => (
           <a
             key={d.id}
-            class="chip button"
             href={href(`/cards/deck/${d.id}`)}
             aria-current={deckId === d.id ? 'page' : undefined}
           >
-            {d.name} <span class="count">{counts.get(d.id) ?? 0}</span>
+            {d.name} <span class="ink-tab-count">{counts.get(d.id) ?? 0}</span>
           </a>
         ))}
       </nav>
 
-      <div class="panel toolbar">
+      <div class="ink-panel toolbar">
         <input
           type="search"
-          class="grow"
+          class="ink-input grow"
           placeholder="Search characters, pinyin, meaning, notes, or tags"
           aria-label="Search cards"
           value={query}
@@ -209,6 +208,7 @@ export function CardsPage({ params }: RouteProps) {
           }}
         />
         <select
+          class="ink-select"
           aria-label="Words or sentences"
           value={kind}
           onChange={(e) => {
@@ -221,6 +221,7 @@ export function CardsPage({ params }: RouteProps) {
           <option value="sentence">Sentences</option>
         </select>
         <select
+          class="ink-select"
           aria-label="Number of characters"
           value={length}
           onChange={(e) => {
@@ -233,6 +234,7 @@ export function CardsPage({ params }: RouteProps) {
           <option value="many">2+ characters</option>
         </select>
         <select
+          class="ink-select"
           aria-label="Sort"
           value={sort}
           onChange={(e) => {
@@ -246,6 +248,7 @@ export function CardsPage({ params }: RouteProps) {
           ))}
         </select>
         <button
+          class="ink-button"
           type="button"
           aria-pressed={selecting}
           onClick={() => {
@@ -287,16 +290,16 @@ export function CardsPage({ params }: RouteProps) {
       )}
 
       {error && (
-        <div class="notice error" role="alert">
+        <div class="ink-notice is-bad" role="alert">
           {problemText(error)}
           <ReportLink problem={error} />
         </div>
       )}
 
-      <section class="panel stack" id="card-list">
+      <section class="ink-panel stack" id="card-list">
         <Pager paging={paging} label="Card pages" />
         {shown.length === 0 ? (
-          <p class="muted">
+          <p class="ink-muted">
             {data.loading
               ? 'Loading…'
               : query
@@ -339,18 +342,18 @@ export function CardsPage({ params }: RouteProps) {
                     <div class="row">
                       <Trad text={c.traditional} class="card-row-hanzi" />
                       {prefs.showSimplified && c.simplified !== c.traditional && (
-                        <Simp text={c.simplified} class="muted" />
+                        <Simp text={c.simplified} class="ink-muted" />
                       )}
                       <Pinyin text={c.pinyin} />
-                      {!deckId && <span class="badge">{deckName.get(c.deckId) ?? 'Unknown deck'}</span>}
+                      {!deckId && <span class="ink-chip">{deckName.get(c.deckId) ?? 'Unknown deck'}</span>}
                     </div>
-                    <div class="muted small truncate">{c.meaning}</div>
+                    <div class="ink-muted ink-small truncate">{c.meaning}</div>
                   </div>
                   {!selecting && (
                     <>
                       <button
                         type="button"
-                        class="icon-only"
+                        class="ink-button icon-only"
                         aria-label={`Edit ${c.traditional}`}
                         onClick={() => {
                           setEditingId(c.id);
@@ -360,7 +363,7 @@ export function CardsPage({ params }: RouteProps) {
                       </button>
                       <button
                         type="button"
-                        class="icon-only ghost danger"
+                        class="ink-button is-danger is-quiet icon-only"
                         aria-label={`Delete ${c.traditional}`}
                         onClick={() => void remove([c.id])}
                       >
@@ -375,7 +378,7 @@ export function CardsPage({ params }: RouteProps) {
         )}
         <Pager paging={paging} label="Card pages" bottom topId="card-list" />
       </section>
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         {query.trim() || kind !== 'all' || length !== 'any' ? `${filtered.length} of ` : ''}
         {total} card{total === 1 ? '' : 's'}
       </p>
@@ -383,7 +386,7 @@ export function CardsPage({ params }: RouteProps) {
       {undo && (
         <div class="update-banner" role="status">
           <span>{undo.message}</span>
-          <button type="button" class="primary" onClick={() => void restore(undo)}>
+          <button type="button" class="ink-button is-primary" onClick={() => void restore(undo)}>
             Undo
           </button>
         </div>
@@ -428,11 +431,11 @@ function BulkBar({
   const tags = cleanTags(tagText);
   const none = count === 0;
   return (
-    <div class="panel bulk-bar stack" role="region" aria-label="Selected cards">
+    <div class="ink-panel bulk-bar stack" role="region" aria-label="Selected cards">
       <div class="toolbar">
         {paged ? (
           <>
-            <label class="check">
+            <label class="ink-check">
               <input
                 type="checkbox"
                 checked={pageSelected}
@@ -444,6 +447,7 @@ function BulkBar({
             </label>
             {!allSelected && (
               <button
+                class="ink-button"
                 type="button"
                 onClick={() => {
                   onSelectAll(true);
@@ -454,7 +458,7 @@ function BulkBar({
             )}
           </>
         ) : (
-          <label class="check">
+          <label class="ink-check">
             <input
               type="checkbox"
               checked={allSelected}
@@ -468,7 +472,7 @@ function BulkBar({
         {count > 0 && (
           <button
             type="button"
-            class="ghost"
+            class="ink-button is-quiet"
             onClick={() => {
               onSelectAll(false);
             }}
@@ -476,15 +480,16 @@ function BulkBar({
             Clear selection
           </button>
         )}
-        <span class="muted" aria-hidden="true">
+        <span class="ink-muted" aria-hidden="true">
           ·
         </span>
         <strong>{count} selected</strong>
-        {offPage > 0 && <span class="small muted">({offPage} not on this page)</span>}
+        {offPage > 0 && <span class="ink-small ink-muted">({offPage} not on this page)</span>}
       </div>
       <div class="toolbar">
-        <span class="small muted bulk-label">Type</span>
+        <span class="ink-small ink-muted bulk-label">Type</span>
         <button
+          class="ink-button"
           type="button"
           disabled={none}
           onClick={() => {
@@ -494,6 +499,7 @@ function BulkBar({
           Make words
         </button>
         <button
+          class="ink-button"
           type="button"
           disabled={none}
           onClick={() => {
@@ -504,10 +510,10 @@ function BulkBar({
         </button>
       </div>
       <div class="toolbar">
-        <span class="small muted bulk-label">Tags</span>
+        <span class="ink-small ink-muted bulk-label">Tags</span>
         <input
           type="text"
-          class="grow"
+          class="ink-input grow"
           aria-label="Tags to add or remove"
           placeholder="lesson-3, food"
           value={tagText}
@@ -516,6 +522,7 @@ function BulkBar({
           }}
         />
         <button
+          class="ink-button"
           type="button"
           disabled={none || tags.length === 0}
           onClick={() => {
@@ -526,6 +533,7 @@ function BulkBar({
           Add tag
         </button>
         <button
+          class="ink-button"
           type="button"
           disabled={none || tags.length === 0}
           onClick={() => {
@@ -537,8 +545,9 @@ function BulkBar({
         </button>
       </div>
       <div class="toolbar">
-        <span class="small muted bulk-label">Deck</span>
+        <span class="ink-small ink-muted bulk-label">Deck</span>
         <select
+          class="ink-select"
           aria-label="Move selected cards to deck"
           value={target}
           onChange={(e) => {
@@ -553,6 +562,7 @@ function BulkBar({
           ))}
         </select>
         <button
+          class="ink-button"
           type="button"
           disabled={none || !target}
           onClick={() => {
@@ -564,7 +574,7 @@ function BulkBar({
           Move
         </button>
         <span class="grow" />
-        <button type="button" class="danger" disabled={none} onClick={onDelete}>
+        <button type="button" class="ink-button is-danger" disabled={none} onClick={onDelete}>
           <Icon name="trash" /> Delete
         </button>
       </div>
@@ -595,7 +605,7 @@ function QuickEdit({
         onSaved={onSaved}
         onDeckCreated={onDeckCreated}
         footer={
-          <a href={href(`/cards/${card.id}`)} class="small">
+          <a href={href(`/cards/${card.id}`)} class="ink-small">
             Open full editor (auto-fill, audio)
           </a>
         }

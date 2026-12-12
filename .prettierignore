@@ -4,5 +4,7 @@ package-lock.json
 playwright-report/
 public/course/
 public/dict/
+# Ink, the shared look, is a copy kept as Ink's own repository formats it (see src/ink/README.md).
+src/ink/
 src/core/lang/dict-meta.json
 test-results/

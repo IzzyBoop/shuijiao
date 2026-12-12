@@ -50,12 +50,12 @@ export function ImportBackupButton({
   };
 
   return (
-    <label class={primary ? 'button primary' : 'button'}>
+    <label class={primary ? 'ink-button is-primary' : 'ink-button'}>
       <Icon name="upload" /> {label}
       <input
         type="file"
         accept=".json,.gz,application/json,application/gzip,application/x-gzip"
-        class="sr-only"
+        class="ink-sr-only"
         disabled={busy}
         onChange={(e) => void chooseFile(e.currentTarget)}
       />

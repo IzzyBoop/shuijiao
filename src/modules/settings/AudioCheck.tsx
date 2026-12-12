@@ -80,16 +80,16 @@ export function AudioCheck() {
     <details class="mt">
       <summary>Audio not working? Run an audio check</summary>
       <div class="stack mt">
-        <p class="small muted">
+        <p class="ink-small ink-muted">
           Plays a short phrase and shows what your browser reports. If the chosen voice fails, the portal
           automatically retries with your browser's default Chinese voice.
         </p>
         <div class="row">
-          <button type="button" disabled={running} onClick={() => void run()}>
+          <button class="ink-button" type="button" disabled={running} onClick={() => void run()}>
             {running ? 'Checking…' : 'Run audio check'}
           </button>
           {lines.length > 0 && !running && (
-            <button type="button" class="ghost" onClick={() => void copy()}>
+            <button type="button" class="ink-button is-quiet" onClick={() => void copy()}>
               {copied ? 'Copied' : 'Copy report'}
             </button>
           )}

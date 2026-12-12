@@ -138,15 +138,15 @@ function ReviewSession({
   });
 
   if (session.error) return <LoadError error={session.error} retry={session.reload} />;
-  if (!queue) return <p class="muted">Loading…</p>;
+  if (!queue) return <p class="ink-muted">Loading…</p>;
 
   if (!item) {
     const aheadPath = tag ? `/study-ahead/tag/${tag}` : deckId ? `/study-ahead/${deckId}` : '/study-ahead';
     const hasCards = (session.data?.totalCards ?? 0) > 0;
     return (
-      <section class="panel stack">
+      <section class="ink-panel stack">
         <h1>{done > 0 ? 'Session complete 🎉' : 'Nothing to study right now'}</h1>
-        <p class="muted">
+        <p class="ink-muted">
           {done > 0
             ? `You reviewed ${done} card${done === 1 ? '' : 's'}.`
             : hasCards
@@ -154,21 +154,21 @@ function ReviewSession({
               : 'There are no cards here yet. Add some to start studying.'}
         </p>
         {hasCards && !ahead && (
-          <p class="muted">
+          <p class="ink-muted">
             Want to study ahead? Your cards come up before they're due, the ones due soonest first, and your
             answers count as usual. Nothing is reset.
           </p>
         )}
         <div class="row">
           {hasCards && !ahead && (
-            <a class="button primary" href={href(aheadPath)}>
+            <a class="ink-button is-primary" href={href(aheadPath)}>
               Study ahead
             </a>
           )}
-          <a class={hasCards && !ahead ? 'button' : 'button primary'} href={href('/')}>
+          <a class={hasCards && !ahead ? 'ink-button' : 'ink-button is-primary'} href={href('/')}>
             Back to Study
           </a>
-          <a class="button" href={href('/add')}>
+          <a class="ink-button" href={href('/add')}>
             Add cards
           </a>
         </div>
@@ -182,21 +182,21 @@ function ReviewSession({
   return (
     <>
       <div class="page-head">
-        <span class="muted small">
+        <span class="ink-muted ink-small">
           {ahead && 'Studying ahead · '}
           {queue.length} left · {item.template.name}
         </span>
         <span class="row">
           <button
             type="button"
-            class="ghost"
+            class="ink-button is-quiet"
             onClick={() => {
               setEditing(true);
             }}
           >
             <Icon name="edit" /> Edit card <span class="kbd">E</span>
           </button>
-          <a href={href('/')} class="small">
+          <a href={href('/')} class="ink-small">
             End session
           </a>
         </span>
@@ -216,7 +216,7 @@ function ReviewSession({
         <div class="grade-bar" key="show">
           <button
             type="button"
-            class="primary span-all"
+            class="ink-button is-primary span-all"
             onClick={() => {
               setShown(true);
             }}
@@ -227,7 +227,7 @@ function ReviewSession({
       ) : (
         <div class="grade-bar" key="rate" role="group" aria-label="How well did you remember?">
           {GRADES.map(({ grade: g, label, key }) => (
-            <button key={g} type="button" class={`grade-${g}`} onClick={() => void grade(g)}>
+            <button key={g} type="button" class={`ink-button grade-${g}`} onClick={() => void grade(g)}>
               <span>{label}</span>
               <span class="interval">
                 {formatInterval(intervals[g] - now)} · <span class="kbd">{key}</span>

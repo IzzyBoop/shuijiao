@@ -45,7 +45,7 @@ export function ReportLink({ problem }: { problem: ProblemOrText }) {
 /** An error message, with a "Report the problem" link when it's an unexpected failure. */
 export function ProblemNotice({ problem }: { problem: ProblemOrText }) {
   return (
-    <div class="notice error" role="alert">
+    <div class="ink-notice is-bad" role="alert">
       <span class="grow">
         {asProblem(problem).text}
         <ReportLink problem={problem} />

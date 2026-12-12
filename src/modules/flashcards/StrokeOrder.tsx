@@ -170,7 +170,7 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
   };
 
   const button = (label: string, onClick: () => void) => (
-    <button type="button" disabled={status !== 'ready'} onClick={onClick}>
+    <button class="ink-button" type="button" disabled={status !== 'ready'} onClick={onClick}>
       {label}
     </button>
   );
@@ -185,7 +185,7 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
                 <button
                   key={`${script}-${c}`}
                   type="button"
-                  class="strokes-char hanzi-trad"
+                  class="ink-button strokes-char hanzi-trad"
                   lang={script === 'simp' ? 'zh-Hans' : 'zh-Hant'}
                   aria-pressed={c === char}
                   onClick={() => {
@@ -198,9 +198,10 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
             </div>
           )}
           {differs && (
-            <div class="segmented" role="group" aria-label="Characters">
+            <div class="ink-segmented" role="group" aria-label="Characters">
               {(['trad', 'simp'] as const).map((sc) => (
                 <button
+                  class="ink-button"
                   key={sc}
                   type="button"
                   aria-pressed={script === sc}
@@ -225,12 +226,13 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
           aria-label={`How to write ${char}${count ? `, ${count} strokes` : ''}`}
         />
         {status === 'unavailable' && (
-          <p class="small muted strokes-message">Stroke order isn't available for {char}.</p>
+          <p class="ink-small ink-muted strokes-message">Stroke order isn't available for {char}.</p>
         )}
         {status === 'error' && (
-          <p class="small muted strokes-message">
+          <p class="ink-small ink-muted strokes-message">
             Couldn't load the stroke order. Check your connection.{' '}
             <button
+              class="ink-button"
               type="button"
               onClick={() => {
                 setRetry((n) => n + 1);
@@ -242,7 +244,7 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
         )}
       </div>
 
-      <p class="small muted strokes-count" aria-live="polite">
+      <p class="ink-small ink-muted strokes-count" aria-live="polite">
         {status === 'ready' && (step === null ? `${count} strokes` : `Stroke ${step} of ${count}`)}
         {status === 'loading' && 'Loading…'}
       </p>
@@ -252,9 +254,10 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
         {button('Next stroke', nextStroke)}
         {button('Show all', showAll)}
       </div>
-      <div class="segmented strokes-speed" role="group" aria-label="Speed">
+      <div class="ink-segmented strokes-speed" role="group" aria-label="Speed">
         {STROKE_SPEEDS.map((sp) => (
           <button
+            class="ink-button"
             key={sp}
             type="button"
             aria-pressed={speed === sp}

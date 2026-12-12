@@ -42,16 +42,17 @@ function AppearancePanel() {
   const prefs = useStudyPrefs();
   const family = THEME_FAMILIES.find((f) => f.id === theme.familyId);
   return (
-    <section class="panel">
-      <h2>Appearance</h2>
+    <section class="ink-panel">
+      <h2 class="ink-heading">Appearance</h2>
       <SettingRow
         id="set-style"
         label="Site style"
         hint="墨 Ink is a different look: serif type, ink and paper colours."
       >
-        <div class="segmented" role="group" aria-label="Site style" id="set-style">
+        <div class="ink-segmented" role="group" aria-label="Site style" id="set-style">
           {SITE_STYLES.map(([style, label]) => (
             <button
+              class="ink-button"
               key={style}
               type="button"
               aria-pressed={theme.style === style}
@@ -65,9 +66,10 @@ function AppearancePanel() {
         </div>
       </SettingRow>
       <SettingRow id="set-mode" label="Mode">
-        <div class="segmented" role="group" aria-label="Colour mode" id="set-mode">
+        <div class="ink-segmented" role="group" aria-label="Colour mode" id="set-mode">
           {THEME_MODES.map((m) => (
             <button
+              class="ink-button"
               key={m}
               type="button"
               aria-pressed={theme.mode === m}
@@ -81,7 +83,7 @@ function AppearancePanel() {
         </div>
       </SettingRow>
       {theme.style === 'ink' ? (
-        <p class="small muted">
+        <p class="ink-small ink-muted">
           墨 Ink has its own colours: black ink in dark mode, paper in light mode. Switch back to Classic to
           choose a colour theme.{' '}
           <ExternalLink url={reportProblemUrl('Feedback on the 墨 Ink style.')}>
@@ -92,6 +94,7 @@ function AppearancePanel() {
         <>
           <SettingRow id="set-theme" label="Theme">
             <select
+              class="ink-select"
               id="set-theme"
               aria-label="Theme"
               value={theme.familyId}
@@ -110,6 +113,7 @@ function AppearancePanel() {
           {family && family.dark.length > 1 && (
             <SettingRow id="set-dark" label="Dark variant">
               <select
+                class="ink-select"
                 id="set-dark"
                 aria-label="Dark variant"
                 value={theme.darkId}
@@ -133,6 +137,7 @@ function AppearancePanel() {
         hint="Uses your device's fonts if it has them. If not (most phones), Serif and Handwriting download what they need as characters appear, then work offline."
       >
         <select
+          class="ink-select"
           id="set-font"
           aria-label="Character style"
           value={prefs.hanziFont}
@@ -152,7 +157,7 @@ function AppearancePanel() {
         <input
           id="set-tones"
           type="checkbox"
-          class="switch"
+          class="ink-switch"
           checked={prefs.toneColors}
           onChange={(e) => {
             updateStudyPrefs({ toneColors: e.currentTarget.checked });
@@ -168,7 +173,7 @@ function AppearancePanel() {
         <input
           id="set-simp"
           type="checkbox"
-          class="switch"
+          class="ink-switch"
           checked={prefs.showSimplified}
           onChange={(e) => {
             updateStudyPrefs({ showSimplified: e.currentTarget.checked });
@@ -182,13 +187,13 @@ function AppearancePanel() {
 function StudyPanel() {
   const prefs = useStudyPrefs();
   return (
-    <section class="panel">
-      <h2>Study</h2>
+    <section class="ink-panel">
+      <h2 class="ink-heading">Study</h2>
       <SettingRow id="set-new" label="New cards per day" compact>
         <input
           id="set-new"
           type="number"
-          class="narrow"
+          class="ink-input narrow"
           min={0}
           max={500}
           value={prefs.newPerDay}
@@ -202,7 +207,7 @@ function StudyPanel() {
         <input
           id="set-autoplay"
           type="checkbox"
-          class="switch"
+          class="ink-switch"
           checked={prefs.autoPlay}
           onChange={(e) => {
             updateStudyPrefs({ autoPlay: e.currentTarget.checked });
@@ -218,7 +223,7 @@ function StudyPanel() {
         <input
           id="set-breakdown"
           type="checkbox"
-          class="switch"
+          class="ink-switch"
           checked={prefs.showBreakdown}
           onChange={(e) => {
             updateStudyPrefs({ showBreakdown: e.currentTarget.checked });
@@ -234,7 +239,7 @@ function StudyPanel() {
         <input
           id="set-strokes"
           type="checkbox"
-          class="switch"
+          class="ink-switch"
           checked={prefs.showStrokes}
           onChange={(e) => {
             updateStudyPrefs({ showStrokes: e.currentTarget.checked });
@@ -255,9 +260,11 @@ function VoicePanel() {
   const [problem, setProblem] = useState<string | null>(null);
   if (!ttsSupported()) {
     return (
-      <section class="panel">
-        <h2>Pronunciation</h2>
-        <div class="notice warn">This browser doesn't support speech, so the play buttons won't work.</div>
+      <section class="ink-panel">
+        <h2 class="ink-heading">Pronunciation</h2>
+        <div class="ink-notice is-caution">
+          This browser doesn't support speech, so the play buttons won't work.
+        </div>
       </section>
     );
   }
@@ -284,13 +291,13 @@ function VoicePanel() {
   );
 
   return (
-    <section class="panel">
-      <h2>Pronunciation</h2>
+    <section class="ink-panel">
+      <h2 class="ink-heading">Pronunciation</h2>
       {isFirefoxOnMac() && (
-        <div class="notice warn">
+        <div class="ink-notice is-caution">
           <div>
             <strong>Firefox on Mac often can't play Chinese audio.</strong>
-            <p class="small">
+            <p class="ink-small">
               It uses an older Apple speech system that only sees some voices and is often silent or makes a
               clicking sound. Everything else works in Firefox; for pronunciation, use Chrome, Edge, or
               Safari.
@@ -299,10 +306,10 @@ function VoicePanel() {
         </div>
       )}
       {!voices.loading && list.length === 0 && (
-        <div class="notice warn">
+        <div class="ink-notice is-caution">
           <div>
             <strong>No Chinese voice is installed on this device.</strong>
-            <p class="small">
+            <p class="ink-small">
               Add one in your system settings, then reload: on iPhone/iPad and Mac, Settings → Accessibility →
               Spoken Content → Voices → Chinese (China mainland). On Windows, Settings → Time &amp; language →
               Speech → Add voices → Chinese (Simplified, China). On Android, Settings → Text-to-speech →
@@ -312,7 +319,7 @@ function VoicePanel() {
         </div>
       )}
       {list.length > 0 && !hasMainland && (
-        <div class="notice warn">
+        <div class="ink-notice is-caution">
           No standard Mainland voice was found; some words may be pronounced with Taiwan or Hong Kong
           readings. On a Mac or iPhone, add “Tingting” under Accessibility → Spoken Content → Voices.
         </div>
@@ -329,6 +336,7 @@ function VoicePanel() {
           }
         >
           <select
+            class="ink-select"
             id="set-voice"
             aria-label="Voice"
             value={selected?.voiceURI ?? ''}
@@ -357,11 +365,11 @@ function VoicePanel() {
         />
       </SettingRow>
       <div class="mt">
-        <button type="button" disabled={testing} onClick={() => void test()}>
+        <button class="ink-button" type="button" disabled={testing} onClick={() => void test()}>
           {testing ? 'Playing…' : 'Test voice'}
         </button>
         {problem && (
-          <p class="small warn-text mt" role="status">
+          <p class="ink-small warn-text mt" role="status">
             {problem}
           </p>
         )}
@@ -414,10 +422,10 @@ function StoragePanel() {
   };
 
   return (
-    <section class="panel stack">
-      <h2>Storage in this browser</h2>
+    <section class="ink-panel stack">
+      <h2 class="ink-heading">Storage in this browser</h2>
       {info.data && (
-        <p class="muted">
+        <p class="ink-muted">
           {info.data.cards} cards · {(info.data.used / 1e6).toFixed(1)} MB used ·{' '}
           {info.data.persisted
             ? 'protected from automatic clean-up'
@@ -425,14 +433,14 @@ function StoragePanel() {
         </p>
       )}
       {message && (
-        <div class="notice" role="status">
+        <div class="ink-notice" role="status">
           {message}
         </div>
       )}
       {problem && <ProblemNotice problem={problem} />}
       {info.data && !info.data.persisted && (
         <div>
-          <button type="button" onClick={() => void askPersist()}>
+          <button class="ink-button" type="button" onClick={() => void askPersist()}>
             Protect my data from clean-up
           </button>
         </div>
@@ -447,11 +455,11 @@ function StoragePanel() {
       <details>
         <summary>Erase all study data</summary>
         <div class="stack mt">
-          <p class="small">
+          <p class="ink-small">
             This deletes every card, deck, and review in this browser. Download a backup first. Type{' '}
             <strong>ERASE</strong> to confirm.
           </p>
-          <label class="check small">
+          <label class="ink-check ink-small">
             <input
               type="checkbox"
               checked={keepCopy}
@@ -465,7 +473,7 @@ function StoragePanel() {
           <div class="row">
             <input
               type="text"
-              class="grow"
+              class="ink-input grow"
               value={confirmText}
               onInput={(e) => {
                 setConfirmText(e.currentTarget.value);
@@ -475,7 +483,7 @@ function StoragePanel() {
             />
             <button
               type="button"
-              class="danger"
+              class="ink-button is-danger"
               disabled={confirmText !== 'ERASE'}
               onClick={() => void erase()}
             >

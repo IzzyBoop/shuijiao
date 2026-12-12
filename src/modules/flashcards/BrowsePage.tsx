@@ -86,7 +86,7 @@ export function BrowsePage({ params }: RouteProps) {
   });
 
   if (data.error) return <LoadError error={data.error} retry={data.reload} />;
-  if (!data.data || !template) return <p class="muted">Loading…</p>;
+  if (!data.data || !template) return <p class="ink-muted">Loading…</p>;
 
   return (
     <>
@@ -97,6 +97,7 @@ export function BrowsePage({ params }: RouteProps) {
         </h1>
         <div class="row">
           <select
+            class="ink-select"
             aria-label="Card type"
             value={template.id}
             onChange={(e) => {
@@ -111,6 +112,7 @@ export function BrowsePage({ params }: RouteProps) {
             ))}
           </select>
           <button
+            class="ink-button"
             type="button"
             onClick={() => {
               setOrder(shuffled(order));
@@ -122,6 +124,7 @@ export function BrowsePage({ params }: RouteProps) {
           </button>
           {card && (
             <button
+              class="ink-button"
               type="button"
               onClick={() => {
                 setEditing(true);
@@ -133,7 +136,7 @@ export function BrowsePage({ params }: RouteProps) {
         </div>
       </div>
       {!card ? (
-        <div class="panel">
+        <div class="ink-panel">
           No cards yet. <a href={href('/add')}>Add some</a>.
         </div>
       ) : (
@@ -151,6 +154,7 @@ export function BrowsePage({ params }: RouteProps) {
           </div>
           <div class="flip-controls mt">
             <button
+              class="ink-button"
               type="button"
               aria-label="Previous card"
               onClick={() => {
@@ -161,7 +165,7 @@ export function BrowsePage({ params }: RouteProps) {
             </button>
             <button
               type="button"
-              class="primary"
+              class="ink-button is-primary"
               onClick={() => {
                 setFlipped((f) => !f);
               }}
@@ -169,6 +173,7 @@ export function BrowsePage({ params }: RouteProps) {
               {flipped ? 'Hide answer' : 'Show answer'} <span class="kbd">Space</span>
             </button>
             <button
+              class="ink-button"
               type="button"
               aria-label="Next card"
               onClick={() => {
@@ -178,7 +183,7 @@ export function BrowsePage({ params }: RouteProps) {
               <span class="flip-label">Next</span> →
             </button>
           </div>
-          <p class="muted small center mt">
+          <p class="ink-muted ink-small center mt">
             Card {index + 1} of {order.length} · ← → to move · E to edit
           </p>
         </>

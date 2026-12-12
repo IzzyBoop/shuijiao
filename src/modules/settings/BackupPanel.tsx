@@ -99,18 +99,18 @@ export function BackupPanel() {
         }.`;
 
   return (
-    <section class="panel stack" id="backup">
-      <h2>Backup</h2>
-      <p class="muted">
+    <section class="ink-panel stack" id="backup">
+      <h2 class="ink-heading">Backup</h2>
+      <p class="ink-muted">
         Your cards live only in this browser. Download a backup now and then, and use it to move your cards to
         another device. {lastText}
       </p>
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         A backup is everything: all your cards and notes, your study progress, and your settings. It's for
         you. To give some cards to someone else, use Share cards on this page instead.
       </p>
       {status && (
-        <div class={`notice ${status.kind}`} role="status">
+        <div class={`ink-notice ${status.kind === 'ok' ? 'is-good' : 'is-bad'}`} role="status">
           {status.text}
           {status.report !== undefined && (
             <>
@@ -121,7 +121,7 @@ export function BackupPanel() {
         </div>
       )}
       <div class="row">
-        <button type="button" class="primary" disabled={busy} onClick={() => void exportNow()}>
+        <button type="button" class="ink-button is-primary" disabled={busy} onClick={() => void exportNow()}>
           <Icon name="download" /> Download backup
         </button>
         <ImportBackupButton
@@ -132,17 +132,17 @@ export function BackupPanel() {
         />
       </div>
       <div class="stack-tight">
-        <label class="button">
+        <label class="ink-button">
           <Icon name="check" /> Check a backup file…
           <input
             type="file"
             accept=".json,.gz,application/json,application/gzip,application/x-gzip"
-            class="sr-only"
+            class="ink-sr-only"
             disabled={busy}
             onChange={(e) => void checkFile(e.currentTarget)}
           />
         </label>
-        <p class="small muted">Makes sure a backup file can be imported, without importing it.</p>
+        <p class="ink-small ink-muted">Makes sure a backup file can be imported, without importing it.</p>
       </div>
     </section>
   );

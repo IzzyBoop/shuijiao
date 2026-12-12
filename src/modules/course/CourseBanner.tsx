@@ -55,7 +55,7 @@ export function CourseBanner() {
   ].filter((s): s is string => typeof s === 'string');
   const date = new Date(n.updatedAt).toLocaleDateString(undefined, { dateStyle: 'medium' });
   return (
-    <div class="notice" role="status">
+    <div class="ink-notice" role="status">
       <Icon name="book" />
       <span class="grow">
         {n.firstLook ? 'The course cards have ' : `The course cards were updated on ${date}: `}
@@ -63,7 +63,7 @@ export function CourseBanner() {
       </span>
       <button
         type="button"
-        class="icon-only ghost notice-close"
+        class="ink-button is-quiet icon-only notice-close"
         aria-label="Hide until the course cards change again"
         title="Hide until they change again"
         onClick={() => {

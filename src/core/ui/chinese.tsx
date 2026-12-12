@@ -59,7 +59,7 @@ export function AudioButton({ text, label = 'Play pronunciation' }: { text: stri
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   if (!ttsSupported()) {
-    return <span class="muted small">Audio isn't supported in this browser.</span>;
+    return <span class="ink-muted ink-small">Audio isn't supported in this browser.</span>;
   }
   const play = async () => {
     setPlaying(true);
@@ -69,12 +69,18 @@ export function AudioButton({ text, label = 'Play pronunciation' }: { text: stri
   };
   return (
     <span class="audio-button">
-      <button type="button" onClick={() => void play()} aria-label={label} disabled={playing || !text}>
+      <button
+        class="ink-button"
+        type="button"
+        onClick={() => void play()}
+        aria-label={label}
+        disabled={playing || !text}
+      >
         <Icon name="sound" />
         <span>{playing ? 'Playing…' : 'Play'}</span>
       </button>
       {problem && (
-        <span class="small warn-text" role="status">
+        <span class="ink-small warn-text" role="status">
           {problem}
         </span>
       )}

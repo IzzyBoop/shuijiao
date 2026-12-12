@@ -20,10 +20,11 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const shortDate = (time: number) =>
   new Date(time).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 /**
- * A share (0–1) in steps of 5%, for the bar classes .w-N / .h-N in app.css: inline
- * styles aren't used (see the Content Security Policy in SECURITY.md).
+ * A share (0–1) as a whole percentage, for SVG bar lengths. The bars are SVG shapes so
+ * their sizes are attributes, not inline styles (see the Content Security Policy in
+ * SECURITY.md).
  */
-const step = (share: number) => Math.round(Math.min(1, Math.max(0, share)) * 20) * 5;
+const percent = (share: number) => Math.round(Math.min(1, Math.max(0, share)) * 100);
 const weekdayName = (time: number) => new Date(time).toLocaleDateString(undefined, { weekday: 'short' });
 
 /**
@@ -64,10 +65,12 @@ export function ProgressSection({ decks }: { decks: readonly Deck[] }) {
   const p = data.data;
   if (!p) return null; // loading, or it failed: the rest of the page matters more
   return (
-    <section class="panel stack progress" aria-labelledby="progress-heading">
-      <h2 id="progress-heading">Progress</h2>
+    <section class="ink-panel stack progress" aria-labelledby="progress-heading">
+      <h2 class="ink-heading" id="progress-heading">
+        Progress
+      </h2>
       {!p.reviewed ? (
-        <p class="muted">Your progress shows up here once you've studied a few cards.</p>
+        <p class="ink-muted">Your progress shows up here once you've studied a few cards.</p>
       ) : (
         <>
           <div class="stat-tiles">
@@ -85,41 +88,47 @@ export function ProgressSection({ decks }: { decks: readonly Deck[] }) {
             </div>
           </div>
 
-          <h3>Study days</h3>
+          <h3 class="ink-label">Study days</h3>
           <Heatmap weeks={p.weeks} />
 
-          <h3>Coming up</h3>
+          <h3 class="ink-label">Coming up</h3>
           <ForecastBars coming={p.coming} />
 
           {p.accuracy.length > 0 && (
             <>
-              <h3>Remembered in the last 30 days</h3>
-              <ul class="accuracy-list">
+              <h3 class="ink-label">Remembered in the last 30 days</h3>
+              <ul class="ink-meters is-stacked accuracy-list">
                 {p.accuracy.map(({ deck, answers, share }) => (
-                  <li key={deck.id}>
-                    <div class="accuracy-head">
-                      <span>{deck.name}</span>
-                      <strong>{Math.round(share * 100)}%</strong>
-                    </div>
-                    <span class="bar-track" aria-hidden="true">
-                      <span class={`bar-fill w-${step(share)}`} />
+                  <li key={deck.id} class="ink-meter">
+                    <span class="ink-meter-label">
+                      {deck.name}
+                      <small>Good or Easy, of {plural(answers, 'answer')}</small>
                     </span>
-                    <span class="small muted">Good or Easy, of {plural(answers, 'answer')}</span>
+                    <svg
+                      class="ink-meter-bar"
+                      viewBox="0 0 100 6"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <rect class="ink-meter-track" width="100" height="6" />
+                      <rect class="ink-meter-fill" width={percent(share)} height="6" />
+                    </svg>
+                    <span class="ink-meter-count">{percent(share)}%</span>
                   </li>
                 ))}
               </ul>
             </>
           )}
 
-          <h3>Cards you keep forgetting</h3>
+          <h3 class="ink-label">Cards you keep forgetting</h3>
           {p.trouble.length === 0 ? (
-            <p class="muted small">
+            <p class="ink-muted ink-small">
               None right now. A card you forget after learning it shows up here until you've remembered it{' '}
               {RECOVERED_AFTER} times in a row.
             </p>
           ) : (
             <>
-              <p class="muted small">
+              <p class="ink-muted ink-small">
                 Forgotten after you'd learned them. A note or an example sentence on the card can help it
                 stick. Remember one {RECOVERED_AFTER} times in a row and it leaves this list.
               </p>
@@ -128,11 +137,13 @@ export function ProgressSection({ decks }: { decks: readonly Deck[] }) {
                   <li key={card.id}>
                     <div class="grow">
                       <Trad text={card.traditional} /> <Pinyin text={card.pinyin} />
-                      <div class="muted small truncate">{card.meaning}</div>
+                      <div class="ink-muted ink-small truncate">{card.meaning}</div>
                     </div>
-                    <span class="small muted">forgotten {lapses === 1 ? 'once' : `${lapses} times`}</span>
+                    <span class="ink-small ink-muted">
+                      forgotten {lapses === 1 ? 'once' : `${lapses} times`}
+                    </span>
                     <a
-                      class="button"
+                      class="ink-button"
                       href={href(`/cards/${card.id}`)}
                       aria-label={`Edit ${card.traditional}`}
                     >
@@ -164,17 +175,17 @@ function Heatmap({ weeks }: { weeks: HeatDay[][] }) {
   };
   return (
     <div
-      class="heatmap"
+      class="ink-heatmap"
       role="img"
       aria-label={`Reviews per day over the last ${weeks.length} weeks: you studied on ${plural(studied, 'day')}.`}
     >
-      <div class="heat-months" aria-hidden="true">
+      <div class="ink-heatmap-months" aria-hidden="true">
         {weeks.map((column, i) => (
           <span key={i}>{month(column, i)}</span>
         ))}
       </div>
-      <div class="heat-body" aria-hidden="true">
-        <div class="heat-weekdays">
+      <div class="ink-heatmap-body" aria-hidden="true">
+        <div class="ink-heatmap-days">
           <span>Mon</span>
           <span />
           <span>Wed</span>
@@ -183,22 +194,22 @@ function Heatmap({ weeks }: { weeks: HeatDay[][] }) {
           <span />
           <span />
         </div>
-        <div class="heat-grid">
+        <div class="ink-heatmap-grid">
           {weeks.flat().map((d) => (
             <span
               key={d.key}
-              class={`heat-cell heat-${d.level}${d.future ? ' heat-future' : ''}`}
+              class={`ink-heat ${d.future ? 'is-future' : `is-${d.level}`}`}
               title={d.future ? undefined : `${shortDate(d.time)}: ${plural(d.count, 'answer')}`}
             />
           ))}
         </div>
       </div>
-      <div class="heat-legend small muted" aria-hidden="true">
-        Less
+      <div class="ink-heatmap-key" aria-hidden="true">
+        <span>Less</span>
         {([0, 1, 2, 3, 4] as const).map((l) => (
-          <span key={l} class={`heat-cell heat-${l}`} />
+          <span key={l} class={`ink-heat is-${l}`} />
         ))}
-        More
+        <span>More</span>
       </div>
     </div>
   );
@@ -207,26 +218,36 @@ function Heatmap({ weeks }: { weeks: HeatDay[][] }) {
 function ForecastBars({ coming }: { coming: Forecast }) {
   const max = Math.max(1, ...coming.days.map((d) => d.count));
   const label = (time: number, i: number) => (i === 0 ? 'Today' : weekdayName(time));
+  // A day with any reviews gets at least a sliver of bar, so it doesn't read as empty.
+  const height = (count: number) => (count === 0 ? 0 : Math.max(4, Math.round((count / max) * 64)));
   return (
     <>
-      <div
-        class="forecast"
+      <ul
+        class="ink-bars forecast"
         role="img"
         aria-label={`Cards due: ${coming.days.map((d, i) => `${label(d.time, i)} ${d.count}`).join(', ')}.`}
       >
         {coming.days.map((d, i) => (
-          <div key={d.time} class="forecast-day" title={`${shortDate(d.time)}: ${plural(d.count, 'card')}`}>
-            <span class="forecast-count small">{d.count}</span>
-            <span class="forecast-plot">
-              <span
-                class={`bar-fill forecast-bar h-${d.count === 0 ? 0 : Math.max(5, step(d.count / max))}`}
+          <li
+            key={d.time}
+            class={i === 0 ? 'is-current' : undefined}
+            title={`${shortDate(d.time)}: ${plural(d.count, 'card')}`}
+          >
+            <span class="ink-bars-count">{d.count}</span>
+            <svg class="ink-bars-plot" viewBox="0 0 16 64" preserveAspectRatio="none">
+              <rect
+                class="ink-bars-fill"
+                x="0"
+                y={64 - height(d.count)}
+                width="16"
+                height={height(d.count)}
               />
-            </span>
-            <span class="forecast-label small muted">{label(d.time, i)}</span>
-          </div>
+            </svg>
+            <span class="ink-bars-name">{label(d.time, i)}</span>
+          </li>
         ))}
-      </div>
-      <p class="small muted">{plural(coming.next30, 'review')} due in the next 30 days.</p>
+      </ul>
+      <p class="ink-small ink-muted">{plural(coming.next30, 'review')} due in the next 30 days.</p>
     </>
   );
 }

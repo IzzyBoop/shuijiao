@@ -60,23 +60,23 @@ export function SharePanel() {
   };
 
   return (
-    <section class="panel stack" id="share">
-      <h2>Share cards</h2>
-      <p class="muted">
+    <section class="ink-panel stack" id="share">
+      <h2 class="ink-heading">Share cards</h2>
+      <p class="ink-muted">
         Make a file of some of your cards to give to a classmate, a friend, or your teacher. Pick decks, tags,
         or both: a card goes in if it's in any deck or has any tag you pick, and only once, even if it matches
         both.
       </p>
-      <p class="small muted">
+      <p class="ink-small ink-muted">
         Unlike a backup, it holds only those cards (characters, pinyin, meaning, and tags) and the names of
         their decks. Your notes and your study progress stay with you. Whoever gets it adds the cards with{' '}
         <strong>Import shared cards</strong>; cards they already have aren't added twice.
       </p>
 
       {!d ? (
-        <p class="muted small">Loading…</p>
+        <p class="ink-muted ink-small">Loading…</p>
       ) : d.cards.length === 0 ? (
-        <p class="muted small">You have no cards to share yet.</p>
+        <p class="ink-muted ink-small">You have no cards to share yet.</p>
       ) : (
         <>
           <PickList
@@ -99,19 +99,24 @@ export function SharePanel() {
               onChange={setTags}
             />
           )}
-          <p class="small" aria-live="polite">
+          <p class="ink-small" aria-live="polite">
             {chosen === 0 ? 'Pick at least one deck or tag.' : `${plural(chosen, 'card')} chosen.`}
           </p>
         </>
       )}
 
       {status && (
-        <div class={`notice ${status.kind}`} role="status">
+        <div class={`ink-notice ${status.kind === 'ok' ? 'is-good' : 'is-bad'}`} role="status">
           {status.text}
         </div>
       )}
       <div class="row">
-        <button type="button" class="primary" disabled={busy || chosen === 0} onClick={() => void download()}>
+        <button
+          type="button"
+          class="ink-button is-primary"
+          disabled={busy || chosen === 0}
+          onClick={() => void download()}
+        >
           <Icon name="download" /> Download shared cards
         </button>
         <ImportBackupButton
@@ -170,16 +175,17 @@ function PickList({
   };
 
   return (
-    <details class="fold share-fold" open={!long}>
+    <details class="ink-fold share-fold" open={!long}>
       <summary>
-        <h3>{title}</h3>
-        <span class="fold-count muted small">
+        <h3 class="ink-label">{title}</h3>
+        <span class="fold-count ink-muted ink-small">
           {picked} of {items.length} chosen
         </span>
       </summary>
       {long && (
         <div class="share-tools">
           <input
+            class="ink-input"
             type="search"
             value={query}
             placeholder={`Find a ${noun}`}
@@ -190,6 +196,7 @@ function PickList({
           />
           <div class="row">
             <button
+              class="ink-button"
               type="button"
               disabled={shown.length === 0}
               onClick={() => {
@@ -202,6 +209,7 @@ function PickList({
               {q ? 'Select these' : 'Select all'}
             </button>
             <button
+              class="ink-button"
               type="button"
               disabled={picked === 0}
               onClick={() => {
@@ -217,14 +225,14 @@ function PickList({
         </div>
       )}
       <fieldset class={long ? 'choice-group share-pick long' : 'choice-group share-pick'}>
-        <legend class="sr-only">{title}</legend>
+        <legend class="ink-label ink-sr-only">{title}</legend>
         {shown.length === 0 && (
-          <p class="small muted">
+          <p class="ink-small ink-muted">
             No {noun} matches “{query.trim()}”.
           </p>
         )}
         {shown.map((item) => (
-          <label key={item.key} class="check">
+          <label key={item.key} class="ink-check">
             <input
               type="checkbox"
               checked={chosen.has(item.key)}
@@ -233,7 +241,7 @@ function PickList({
               }}
             />
             <span>
-              {item.label} <span class="small muted">· {plural(item.count, 'card')}</span>
+              {item.label} <span class="ink-small ink-muted">· {plural(item.count, 'card')}</span>
             </span>
           </label>
         ))}

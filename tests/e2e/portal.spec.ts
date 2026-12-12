@@ -283,7 +283,7 @@ test('you can study or flip through just the cards with one tag', async ({ page 
   await expect(page.getByRole('heading', { name: 'Import complete' })).toBeVisible();
 
   await page.goto('./#/');
-  const tags = page.locator('section.panel', { has: page.getByRole('heading', { name: 'Tags' }) });
+  const tags = page.locator('section.ink-panel', { has: page.getByRole('heading', { name: 'Tags' }) });
   await expect(tags).toContainText('#quiz Friday');
   await expect(tags).toContainText('#量詞');
 
@@ -756,7 +756,7 @@ test('the list of decks on the Study page folds up and stays as you left it', as
   await expect(page.getByText(/Imported: 2 new cards/)).toBeVisible();
 
   await page.goto('./#/');
-  const decks = page.locator('section.panel', { has: page.getByRole('heading', { name: 'Decks' }) });
+  const decks = page.locator('section.ink-panel', { has: page.getByRole('heading', { name: 'Decks' }) });
   const lesson1 = decks.getByText('Lesson 1');
   await expect(lesson1).toBeVisible(); // open at first
   await decks.getByRole('heading', { name: 'Decks' }).click();
@@ -923,7 +923,7 @@ test('import lets you keep the original decks or put everything in My cards', as
 
   await page.goto('./#/cards');
   await expect(page.getByRole('link', { name: /Lesson/ })).toHaveCount(0);
-  await expect(page.locator('.card-list .badge', { hasText: 'My cards' })).toHaveCount(2);
+  await expect(page.locator('.card-list .ink-chip', { hasText: 'My cards' })).toHaveCount(2);
 });
 
 test('imports go into your existing deck with the same name, and same-name decks can be merged', async ({
@@ -1298,7 +1298,7 @@ test.describe('course cards', () => {
     await expect(page.getByRole('heading', { name: 'Import complete' })).toBeVisible();
     await page.goto('./#/');
     await expect(page.getByRole('heading', { name: 'Study' })).toBeVisible();
-    const banner = page.locator('.notice', { hasText: 'The course cards' });
+    const banner = page.locator('.ink-notice', { hasText: 'The course cards' });
     await expect(page.locator('.stat')).toBeVisible();
     await expect(banner).toHaveCount(0);
 
@@ -1330,7 +1330,7 @@ test.describe('course cards', () => {
     await addCard(page, '銀行'); // a card of your own (none of the course cards)
     await page.route('**/course/course-deck.json', (route) => route.fulfill({ json: course }));
     await page.goto('./#/');
-    const banner = page.locator('.notice', { hasText: 'The course cards' });
+    const banner = page.locator('.ink-notice', { hasText: 'The course cards' });
     await expect(banner).toContainText("The course cards have 3 cards you don't have yet.");
     await banner.getByRole('link', { name: 'See the course cards' }).click();
     await expect(page.getByRole('button', { name: 'Import these cards' })).toBeVisible(); // loaded
@@ -1353,7 +1353,7 @@ test.describe('course cards', () => {
     await expect(banner).toHaveCount(0);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Study' })).toBeVisible();
-    await expect(page.locator('section.panel').first()).toBeVisible();
+    await expect(page.locator('section.ink-panel').first()).toBeVisible();
     await expect(banner).toHaveCount(0);
   });
   test('shows what is in them and imports them through the usual import steps', async ({ page }) => {
@@ -1695,7 +1695,7 @@ test('"My cards" can be deleted, moving its cards to another deck', async ({ pag
   await addCard(page, '谢谢');
   await page.goto('./#/cards');
   await expect(page.getByText('謝謝')).toBeVisible();
-  await expect(page.locator('.card-list .badge', { hasText: 'Lesson 1' })).toHaveCount(2);
+  await expect(page.locator('.card-list .ink-chip', { hasText: 'Lesson 1' })).toHaveCount(2);
 });
 
 test('students can add their own links, safely', async ({ page }) => {
@@ -1775,14 +1775,17 @@ test('the 墨 Ink style can be switched on and off, and Classic never loads its 
   const html = page.locator('html');
   await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
   await expect(html).not.toHaveAttribute('data-style', 'ink');
+  await expect(html).toHaveAttribute('data-palette', 'classic'); // the colour themes, not Ink's
   expect(fonts).toEqual([]);
 
   await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   await expect(html).toHaveAttribute('data-style', 'ink');
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(html).toHaveAttribute('data-theme', 'ink');
+  await expect(html).toHaveAttribute('data-palette', 'ink');
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(html).toHaveAttribute('data-theme', 'ink-paper');
+  await expect(html).toHaveAttribute('data-palette', 'ink-paper');
   await expect(page.getByLabel('Theme', { exact: true })).toHaveCount(0); // Ink has its own colours
   await expect(page.getByText('墨 Ink has its own colours')).toBeVisible();
   await expect.poll(() => fonts.length).toBeGreaterThan(0); // its fonts load now
@@ -1791,10 +1794,67 @@ test('the 墨 Ink style can be switched on and off, and Classic never loads its 
   await page.reload();
   await expect(html).toHaveAttribute('data-style', 'ink');
   await expect(html).toHaveAttribute('data-theme', 'ink-paper');
+  await expect(html).toHaveAttribute('data-palette', 'ink-paper');
 
   await page.getByRole('button', { name: 'Classic', exact: true }).click();
   await expect(html).not.toHaveAttribute('data-style', 'ink');
+  await expect(html).toHaveAttribute('data-palette', 'classic');
   await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
+});
+
+test('"Skip to content" shows when the Tab key reaches it, in both looks', async ({ page }) => {
+  for (const style of ['classic', 'ink']) {
+    await page.goto('./');
+    await page.evaluate((s) => {
+      localStorage.setItem('portal.theme.style', s);
+    }, style);
+    await page.goto('./#/settings');
+    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    // Big enough to read, and on the screen (not a 1px box, as it once was).
+    const box = await skip.boundingBox();
+    expect(box?.width, style).toBeGreaterThan(40);
+    await expect(skip).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+  }
+});
+
+test('Classic keeps its own look on the shared Ink parts; Ink shows its own', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 }); // wide enough for Ink's background glyph
+  await page.goto('./#/settings');
+  const look = () =>
+    page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const heading = document.querySelector('main h2.ink-heading');
+      const button = document.querySelector('main .ink-button');
+      return {
+        sun: root.getPropertyValue('--sun').trim(),
+        accent: root.getPropertyValue('--accent').trim(),
+        heading: heading ? getComputedStyle(heading).textTransform : '',
+        corner: button ? getComputedStyle(button).borderTopLeftRadius : '',
+        glyph: getComputedStyle(document.querySelector('main') ?? document.body, '::before').content,
+        grain: getComputedStyle(document.body, '::after').content,
+      };
+    });
+
+  await page.getByRole('button', { name: 'Classic', exact: true }).click();
+  const classic = await look();
+  expect(classic.sun).toBe(classic.accent); // Ink's signal colour is the theme's accent
+  expect(classic.heading).toBe('none'); // sentence case
+  expect(classic.corner).toBe('8px'); // rounded
+  expect(classic.glyph).toBe('none');
+  expect(classic.grain).toBe('none');
+
+  await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
+  const ink = await look();
+  expect(ink.sun).not.toBe(ink.accent);
+  expect(ink.heading).toBe('uppercase');
+  expect(ink.corner).toBe('2px');
+  expect(ink.glyph).toBe('"設"'); // the Settings page's character
+  expect(ink.grain).not.toBe('none');
 });
 
 test('the 墨 Ink menu bar is slightly glassy, and solid for people who ask for more contrast', async ({
@@ -1803,7 +1863,7 @@ test('the 墨 Ink menu bar is slightly glassy, and solid for people who ask for 
   await page.goto('./#/settings');
   await page.getByRole('button', { name: '墨 Ink', exact: true }).click();
   const bar = () =>
-    page.locator('.topbar').evaluate((el) => {
+    page.locator('.ink-topbar').evaluate((el) => {
       const s = getComputedStyle(el);
       return { blur: s.backdropFilter, fill: s.backgroundColor };
     });
@@ -1944,7 +2004,7 @@ test.describe('on an iPhone', () => {
   test('the Study page explains how to keep your cards from being deleted by Safari', async ({ page }) => {
     await addCard(page, '銀行');
     await page.goto('./#/');
-    const tip = page.locator('.notice', { hasText: "Safari deletes a website's data" });
+    const tip = page.locator('.ink-notice', { hasText: "Safari deletes a website's data" });
     await expect(tip).toBeVisible();
     await expect(tip).toContainText('Add to Home Screen');
     await expect(tip).toContainText('import the backup there');
@@ -1993,7 +2053,7 @@ test('the backup reminder can be hidden for a week', async ({ page }, testInfo) 
   await expect(page.getByText(/Imported: 10 new cards/)).toBeVisible();
 
   await page.goto('./#/');
-  const reminder = page.locator('.notice', { hasText: "so you don't lose them" });
+  const reminder = page.locator('.ink-notice', { hasText: "so you don't lose them" });
   await expect(reminder).toBeVisible();
   await reminder.getByRole('button', { name: 'Hide this reminder for a week' }).click();
   await expect(reminder).toHaveCount(0);

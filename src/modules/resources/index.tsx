@@ -16,21 +16,21 @@ function ResourcesPage() {
       <div class="page-head">
         <h1>Resources</h1>
       </div>
-      <p class="muted">Course audio and useful sites. Links open in a new tab.</p>
-      <h2 class="section-heading">Course resources</h2>
+      <p class="ink-muted">Course audio and useful sites. Links open in a new tab.</p>
+      <h2 class="ink-heading section-heading">Course resources</h2>
       {categories.map((cat) => (
-        <section class="panel" key={cat.name}>
-          <h2>{cat.name}</h2>
-          {cat.description && <p class="muted">{cat.description}</p>}
+        <section class="ink-panel" key={cat.name}>
+          <h2 class="ink-heading">{cat.name}</h2>
+          {cat.description && <p class="ink-muted">{cat.description}</p>}
           {cat.links.length === 0 ? (
-            <p class="muted small">No links here yet.</p>
+            <p class="ink-muted ink-small">No links here yet.</p>
           ) : (
             <ul class="list">
               {cat.links.map((link) => (
                 <li key={`${link.title}|${link.url}`}>
                   <div class="grow">
                     <ExternalLink url={link.url}>{link.title}</ExternalLink>
-                    {link.description && <div class="muted small">{link.description}</div>}
+                    {link.description && <div class="ink-muted ink-small">{link.description}</div>}
                   </div>
                 </li>
               ))}
