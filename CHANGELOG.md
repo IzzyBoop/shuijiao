@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.12] - 2026-12-12
+
 ### Changed
 
 - **A refreshed 墨 Ink.** Ink is rebuilt on a cleaner, shared set of parts. Switches, the
