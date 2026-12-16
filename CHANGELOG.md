@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.16] - 2026-12-16
+
 ### Changed
 
 - **Course cards updated.** There's a new Lesson 3 deck with 21 words, from 哪 (nǎ) and 國 (guó)
