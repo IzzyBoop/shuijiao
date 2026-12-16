@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BACKUP_FORMAT, parseBackup, type Backup } from '../../src/core/db/backup-schema';
 import type { Card } from '../../src/core/db/model';
+import { sameReading } from '../../src/core/lang/reading';
 import type { ImportDuplicate } from '../../src/core/db/store';
 import { summarizeCourse } from '../../src/modules/course/course-deck';
 
@@ -51,6 +52,26 @@ describe('published course cards', () => {
     expect(b.reviewLogs).toEqual([]);
     expect(b.links).toEqual([]);
     expect(b.templates).toEqual([]);
+  });
+
+  it.runIf(existsSync(PUBLISHED))('keep pinyin to the reading and meanings tidy', () => {
+    const result = parseBackup(readFileSync(PUBLISHED, 'utf8'));
+    if (!result.ok) throw new Error(result.errors.join(' '));
+    for (const c of result.backup.cards) {
+      // A note in the pinyin ("yìdiǎnr (yìdiǎr in the textbook)") stops the card matching
+      // a student's own copy, so importing the course would give them a second one. Brackets
+      // are fine only when the characters have them too (對（了）, Duì (le)).
+      if (!/[(（]/.test(c.traditional)) expect(c.pinyin, c.traditional).not.toMatch(/[()（）]/);
+      expect(c.meaning, c.traditional).not.toMatch(/[;；,，]\s*$/);
+    }
+  });
+
+  it.runIf(existsSync(PUBLISHED))('match a student’s own 一點兒 card', () => {
+    const result = parseBackup(readFileSync(PUBLISHED, 'utf8'));
+    if (!result.ok) throw new Error(result.errors.join(' '));
+    const course = result.backup.cards.find((c) => c.traditional === '一點兒');
+    if (!course) throw new Error('The course has no 一點兒 card');
+    expect(sameReading(course.pinyin, 'yìdiǎnr', '一點兒')).toBe(true);
   });
 });
 
