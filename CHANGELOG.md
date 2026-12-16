@@ -9,6 +9,17 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Changed
+
+- **Course cards updated.** There's a new Lesson 3 deck with 21 words, from 哪 (nǎ) and 國 (guó)
+  to the names of countries and languages. Lesson 2 has two new words, 小姐 (xiǎojiě) and 先生
+  (xiānshēng). Nine Lesson 2 cards have reworded meanings, mostly sentences with 叫, which now
+  say "is called" (for example, "My classmate is called Xiǎoměi."). The notes on six cards
+  (measure words, and "also pronounced shuí") are gone. If you've already added the course
+  cards, the Course cards page shows which of yours are different, and you choose which version
+  to keep when you import.
+- Removed Herobrine.
+
 ## [2026.12.12] - 2026-12-12
 
 ### Changed
