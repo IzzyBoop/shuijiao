@@ -2686,6 +2686,33 @@ test.describe('the "new: writing practice" announcement', () => {
   });
 });
 
+test('About: Check for updates looks straight away and says you are on the newest version', async ({
+  page,
+}) => {
+  await page.goto('./#/about');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  const check = page.locator('.update-check');
+  await expect(check.getByRole('status')).toHaveText('');
+  await check.getByRole('button', { name: 'Check for updates' }).click();
+  await expect(check.getByRole('status')).toHaveText("You're on the newest version.");
+  await expect(check.getByRole('button', { name: 'Reload' })).toHaveCount(0);
+  await expect(page.locator('.update-banner')).toHaveCount(0);
+});
+
+test.describe('where the browser has no service worker', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('About: Check for updates says to reload the page instead', async ({ page }) => {
+    await page.goto('./#/about');
+    const check = page.locator('.update-check');
+    await check.getByRole('button', { name: 'Check for updates' }).click();
+    await expect(check.getByRole('status')).toContainText("This window can't update itself.");
+  });
+});
+
 test('stroke files are cached as they are viewed, never downloaded up front', async ({ page }) => {
   const sw = await (await page.request.get('./sw.js')).text();
   const precache = /const PRECACHE = (\[[^\]]*\]);/.exec(sw)?.[1] ?? '';

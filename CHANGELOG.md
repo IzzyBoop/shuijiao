@@ -9,6 +9,22 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **Check for updates.** The About page has a **Check for updates** button next to the version.
+  It looks for a new version straight away and tells you whether you're on the newest one, or
+  offers to reload into it.
+
+### Fixed
+
+- **The installed app notices new versions sooner.** An app on the Home Screen could stay on an
+  old version for days without offering the new one. Phones and tablets freeze an installed app
+  and wake it where it was, so it rarely looked for updates; and when a look failed because the
+  device had only just woken up, it waited 10 minutes before trying again. It now looks whenever
+  it wakes up or comes back into view (at most once a minute), tries again straight away after a
+  failed look, and looks every 15 minutes while open instead of every hour.
+- Removed Herobrine.
+
 ## [2026.12.21-1] - 2026-12-21
 
 ### Fixed

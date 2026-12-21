@@ -853,6 +853,11 @@ a > .icon {
   flex: 1 1 180px;
 }
 
+/* "Check for updates" under the About page's heading. */
+.update-check {
+  margin-bottom: var(--gap);
+}
+
 /* ---------- Releases ---------- */
 
 .release + .release {

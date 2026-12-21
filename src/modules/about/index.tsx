@@ -2,6 +2,7 @@ import type { PortalModule } from '../../core/modules';
 import { ExternalLink } from '../../core/ui/ExternalLink';
 import { reportProblemUrl } from '../../core/report';
 import dictionaryInfo from '../../core/lang/dict-meta.json';
+import { UpdateCheck } from './UpdateCheck';
 import { WhatsNew } from './WhatsNew';
 
 function AboutPage() {
@@ -11,6 +12,7 @@ function AboutPage() {
         <h1>About</h1>
         <span class="ink-chip">Version {__APP_VERSION__}</span>
       </div>
+      <UpdateCheck />
 
       <section class="ink-panel stack">
         <h2 class="ink-heading">Your privacy</h2>

@@ -1,4 +1,5 @@
-import { setAppStatus } from './app-status';
+import { getAppStatus, setAppStatus } from './app-status';
+import { throttledCheck } from './update-check';
 
 /**
  * Registers the service worker under Trusted Types. The CSP allows exactly one
@@ -80,23 +81,49 @@ export async function registerServiceWorker(): Promise<void> {
 }
 
 /**
- * The browser only looks for a new version when the page is opened. An installed app or
- * a tab left open for days would never notice one, so look again whenever the portal
- * comes back into view (at most every 10 minutes) and every hour while it is open.
+ * The browser only looks for a new version when the page is opened. An installed app is
+ * rarely opened afresh (phones and tablets freeze it and wake it where it was), and a tab
+ * can stay open for days, so neither would notice one. So look again whenever the portal
+ * wakes up or comes back into view (at most once a minute; devices differ in which of
+ * these signals they give) and every 15 minutes while it is open.
  */
 function watchForUpdates(reg: ServiceWorkerRegistration): void {
-  let last = Date.now();
-  const check = () => {
-    if (Date.now() - last < 10 * 60_000) return;
-    last = Date.now();
-    reg.update().catch(() => {
-      // Offline, or the site is unreachable: try again next time.
-    });
-  };
+  const check = throttledCheck(() => reg.update(), 60_000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') check();
   });
-  window.setInterval(check, 60 * 60_000);
+  for (const signal of ['pageshow', 'focus', 'online']) window.addEventListener(signal, check);
+  window.setInterval(check, 15 * 60_000);
+}
+
+/** What "Check for updates" found. */
+export type UpdateCheck = 'ready' | 'current' | 'failed' | 'unavailable';
+
+/**
+ * Looks for a new version right now, and waits for it to download. 'ready' means it can
+ * be switched to (the app status has the way to do it); 'unavailable' means this browser
+ * window has no service worker (private windows, some in-app browsers).
+ */
+export async function checkForUpdate(): Promise<UpdateCheck> {
+  const sw = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+  const reg = await sw?.getRegistration().catch(() => undefined);
+  if (!sw?.controller || !reg) return 'unavailable';
+  try {
+    await reg.update();
+  } catch {
+    return 'failed';
+  }
+  const worker = reg.waiting ?? reg.installing;
+  if (!worker) return getAppStatus().update ? 'ready' : 'current';
+  if (worker.state !== 'installed') {
+    await new Promise<void>((resolve) => {
+      worker.addEventListener('statechange', () => {
+        if (worker.state !== 'installing') resolve();
+      });
+      window.setTimeout(resolve, 60_000);
+    });
+  }
+  return worker.state === 'installed' && getAppStatus().update ? 'ready' : 'failed';
 }
 
 /**

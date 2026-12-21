@@ -725,7 +725,8 @@ function SettingsAndHelp() {
         </li>
         <li>
           <To path="/about">About &amp; what's new</To>, at the bottom of every page, covers privacy, credits,
-          and what changed in each version.
+          and what changed in each version. Shuijiao updates itself and tells you when a new version is ready.
+          If you think you've missed one, <Ui>Check for updates</Ui> there looks straight away.
         </li>
         <li>
           Something not working, or have an idea? Use <Ui>Report an issue or suggest a feature</Ui> at the
