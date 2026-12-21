@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.21] - 2026-12-21
+
 ### Added
 
 - **Write the characters yourself.** Under **筆順 Stroke order** there's now a **Practice** mode
