@@ -2560,6 +2560,7 @@ test('stroke order practice: strokes are checked as they are drawn, and the card
   await expect(page.getByRole('img', { name: /How to write 二, 2 strokes/ })).toBeVisible();
   await page.getByRole('button', { name: 'Practice' }).click();
   await expect(page.getByRole('button', { name: 'From memory' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible(); // the box is ready to draw in
   await drawWithMouse(page, await strokePath(page, '二', 0));
   await expect(page.getByText('Draw stroke 2 of 2')).toBeVisible();
 
