@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.21-2] - 2026-12-21
+
 ### Added
 
 - **Check for updates.** The About page has a **Check for updates** button next to the version.
