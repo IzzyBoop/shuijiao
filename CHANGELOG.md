@@ -9,6 +9,14 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Fixed
+
+- **The writing practice update can go out.** Version 2026.12.21 was prepared but never went
+  live: a safety check stopped it because of a security warning in a tool used to build the site
+  (not in the site itself). That tool is now updated. Everything listed under 2026.12.21 below
+  arrives with this version.
+- Removed Herobrine.
+
 ## [2026.12.21] - 2026-12-21
 
 ### Added
