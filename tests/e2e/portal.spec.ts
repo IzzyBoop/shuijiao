@@ -2483,6 +2483,148 @@ test('stroke order says so when a character has none, and can be turned off', as
   await expect(page.locator('details.strokes')).toHaveCount(0);
 });
 
+/** Where one stroke of a character runs across the writing box on screen, from the stroke data. */
+async function strokePath(page: Page, char: string, index: number): Promise<{ x: number; y: number }[]> {
+  const code = (char.codePointAt(0) ?? 0).toString(16);
+  const data = (await (await page.request.get(`./strokes/${code}.json`)).json()) as {
+    medians: [number, number][][];
+  };
+  const box = await page.locator('.strokes-canvas svg').boundingBox();
+  if (!box) throw new Error('no writing box');
+  const padding = 8;
+  const scale = (box.width - 2 * padding) / 1024;
+  return (data.medians[index] ?? []).map(([x, y]) => ({
+    x: box.x + padding + x * scale,
+    y: box.y + box.height - padding - (y + 124) * scale,
+  }));
+}
+
+async function drawWithMouse(page: Page, points: { x: number; y: number }[]): Promise<void> {
+  const [first, ...rest] = points;
+  if (!first) throw new Error('nothing to draw');
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  for (const p of rest) await page.mouse.move(p.x, p.y, { steps: 6 });
+  await page.mouse.up();
+}
+
+async function openStrokePractice(page: Page, text: string): Promise<void> {
+  await addCard(page, text);
+  await page.goto('./#/');
+  await page.getByRole('link', { name: 'Study now' }).click();
+  await expect(page.locator('.flashcard')).toContainText(text);
+  await page.keyboard.press('Space');
+  await page.locator('details.strokes summary').click();
+  await expect(page.getByText(/^\d+ strokes$/)).toBeVisible();
+  await page.getByRole('button', { name: 'Practice' }).click();
+}
+
+test('stroke order practice: strokes are checked as they are drawn, and the card is not rated', async ({
+  page,
+}) => {
+  await openStrokePractice(page, '二');
+  const box = page.getByRole('img', { name: 'Writing box for 二: draw each stroke in order' });
+  await expect(box.locator('svg')).toBeVisible();
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Replay' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Trace' })).toHaveAttribute('aria-pressed', 'true');
+
+  // A line down the middle is not the first stroke of 二.
+  await box.scrollIntoViewIfNeeded();
+  const size = await box.boundingBox();
+  if (!size) throw new Error('no writing box');
+  const middle = size.x + size.width / 2;
+  await drawWithMouse(page, [
+    { x: middle, y: size.y + 30 },
+    { x: middle, y: size.y + size.height - 30 },
+  ]);
+  await expect(page.getByText('Draw stroke 1 of 2 · 1 mistake')).toBeVisible();
+
+  await drawWithMouse(page, await strokePath(page, '二', 0));
+  await expect(page.getByText('Draw stroke 2 of 2 · 1 mistake')).toBeVisible();
+  await drawWithMouse(page, await strokePath(page, '二', 1));
+  await expect(page.getByText('Finished, with 1 mistake.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hint' })).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+  await drawWithMouse(page, await strokePath(page, '二', 0));
+  await drawWithMouse(page, await strokePath(page, '二', 1));
+  await expect(page.getByText('Well done! No mistakes.')).toBeVisible();
+
+  // Writing from memory is remembered; going back to Watch brings the animation controls back.
+  await page.getByRole('button', { name: 'From memory' }).click();
+  await expect(page.getByText(/No outline: write it from memory/)).toBeVisible();
+  await page.getByRole('button', { name: 'Watch' }).click();
+  await expect(page.getByRole('button', { name: 'Replay' })).toBeEnabled();
+  await expect(page.getByRole('img', { name: /How to write 二, 2 strokes/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Practice' }).click();
+  await expect(page.getByRole('button', { name: 'From memory' })).toHaveAttribute('aria-pressed', 'true');
+  await drawWithMouse(page, await strokePath(page, '二', 0));
+  await expect(page.getByText('Draw stroke 2 of 2')).toBeVisible();
+
+  // None of that rated the card: it is still the one being studied.
+  await expect(page.locator('.flashcard')).toContainText('二');
+  await expect(page.getByRole('button', { name: 'Good' })).toBeVisible();
+});
+
+test.describe('on a phone', () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 520 } });
+
+  test('stroke order practice works by touch, in a bigger box, without scrolling the page', async ({
+    page,
+  }) => {
+    await openStrokePractice(page, '二');
+    await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+    const box = page.locator('.strokes-canvas');
+    await box.scrollIntoViewIfNeeded();
+    const size = await box.boundingBox();
+    if (!size) throw new Error('no writing box');
+    expect(size.width).toBeGreaterThan(220);
+    expect(size.width).toBeLessThanOrEqual(360);
+    expect(Math.round(size.height)).toBe(Math.round(size.width));
+    await expect
+      .poll(async () => (await page.locator('.strokes-canvas svg').boundingBox())?.width ?? 0)
+      .toBeGreaterThan(220);
+
+    const touch = await page.context().newCDPSession(page);
+    const drawWithFinger = async (points: { x: number; y: number }[]) => {
+      const [first, ...rest] = points;
+      if (!first) throw new Error('nothing to draw');
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [first] });
+      let from = first;
+      for (const to of rest) {
+        for (let i = 1; i <= 6; i++) {
+          const at = { x: from.x + ((to.x - from.x) * i) / 6, y: from.y + ((to.y - from.y) * i) / 6 };
+          await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [at] });
+        }
+        from = to;
+      }
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+
+    const scrollable = await page.evaluate(
+      () => document.documentElement.scrollHeight > window.innerHeight + 100,
+    );
+    expect(scrollable).toBe(true);
+    const before = await page.evaluate(() => window.scrollY);
+
+    // A drag down the box is a (wrong) stroke, not a scroll.
+    const middle = size.x + size.width / 2;
+    await drawWithFinger([
+      { x: middle, y: size.y + 30 },
+      { x: middle, y: size.y + size.height - 30 },
+    ]);
+    await expect(page.getByText('Draw stroke 1 of 2 · 1 mistake')).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+
+    await drawWithFinger(await strokePath(page, '二', 0));
+    await expect(page.getByText('Draw stroke 2 of 2 · 1 mistake')).toBeVisible();
+    await drawWithFinger(await strokePath(page, '二', 1));
+    await expect(page.getByText('Finished, with 1 mistake.')).toBeVisible();
+  });
+});
+
 test('stroke files are cached as they are viewed, never downloaded up front', async ({ page }) => {
   const sw = await (await page.request.get('./sw.js')).text();
   const precache = /const PRECACHE = (\[[^\]]*\]);/.exec(sw)?.[1] ?? '';

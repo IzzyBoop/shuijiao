@@ -13,20 +13,26 @@ const SPEED: Record<StrokeSpeed, { label: string; speed: number; delay: number }
   fast: { label: 'Fast', speed: 2.2, delay: 100 },
 };
 const SIZE = 220;
+/** Misses on one stroke before practice flashes it as a hint. */
+const HINT_AFTER = 3;
 
 const reducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Colours from the current theme: strokes in the text colour, the radical in the accent
- *  (Ink's orange in 墨 Ink), and strokes still to come as a faint outline. */
+ *  (Ink's orange in 墨 Ink), and strokes still to come as a faint outline. In practice, the
+ *  line being drawn is the text colour and hints flash in the accent. */
 function themeColours() {
   const css = getComputedStyle(document.documentElement);
   const value = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
   const ink = document.documentElement.dataset.style === 'ink';
+  const accent = ink ? value('--sun', '#ce5e32') : value('--accent', '#0969da');
   return {
     strokeColor: value('--text', '#333'),
-    radicalColor: ink ? value('--sun', '#ce5e32') : value('--accent', '#0969da'),
+    radicalColor: accent,
     outlineColor: value('--surface-2', '#ddd'),
+    drawingColor: value('--text', '#333'),
+    highlightColor: accent,
   };
 }
 
@@ -52,8 +58,9 @@ function useThemeKey(): string {
 
 /**
  * "筆順 Stroke order" under the answer: how each character of the card is written,
- * animated stroke by stroke (mainland standard). Folded up until opened; the student's
- * choice is remembered. Keys pressed inside it don't reach the study session.
+ * animated stroke by stroke (mainland standard), with a practice mode for writing it
+ * yourself by mouse, finger, or pencil. Folded up until opened; the student's choice is
+ * remembered. Keys pressed inside it don't reach the study session.
  */
 export function StrokeOrder({ card }: { card: Card }) {
   const prefs = useStudyPrefs();
@@ -79,12 +86,12 @@ export function StrokeOrder({ card }: { card: Card }) {
         </span>{' '}
         Stroke order
       </summary>
-      {open && <StrokePanel card={card} speed={prefs.strokeSpeed} />}
+      {open && <StrokePanel card={card} speed={prefs.strokeSpeed} outline={prefs.practiceOutline} />}
     </details>
   );
 }
 
-function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
+function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed; outline: boolean }) {
   const trad = strokeChars(card.traditional);
   const simp = strokeChars(card.simplified);
   const differs = simp.length > 0 && simp.join('') !== trad.join('');
@@ -97,9 +104,40 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
   /** Strokes shown in step mode; null while animating or showing the whole character. */
   const [step, setStep] = useState<number | null>(null);
   const [retry, setRetry] = useState(0);
+  const [practising, setPractising] = useState(false);
+  /** Practice so far: strokes written, misses, and whether the character is finished. */
+  const [progress, setProgress] = useState({ done: 0, mistakes: 0, finished: false });
   const themeKey = useThemeKey();
   const box = useRef<HTMLDivElement>(null);
   const writer = useRef<Writer | null>(null);
+  const size = useRef(SIZE);
+  /** The writing box's width after the window changed it, so the drawing is redone to fit. */
+  const [resized, setResized] = useState(0);
+  const practisingNow = useRef(practising);
+  practisingNow.current = practising;
+  const outlineNow = useRef(outline);
+  outlineNow.current = outline;
+
+  /** Starts (or restarts) practice: the student writes each stroke in order and it is checked. */
+  const beginPractice = (w: Writer) => {
+    const current = () => writer.current === w;
+    setStep(null);
+    setProgress({ done: 0, mistakes: 0, finished: false });
+    void (outlineNow.current ? w.showOutline({ duration: 0 }) : w.hideOutline({ duration: 0 }));
+    void w.quiz({
+      showHintAfterMisses: HINT_AFTER,
+      highlightOnComplete: !reducedMotion(),
+      onCorrectStroke: (d) => {
+        if (current()) setProgress((p) => ({ ...p, done: d.strokeNum + 1, mistakes: d.totalMistakes }));
+      },
+      onMistake: (d) => {
+        if (current()) setProgress((p) => ({ ...p, mistakes: d.totalMistakes }));
+      },
+      onComplete: (d) => {
+        if (current()) setProgress((p) => ({ ...p, mistakes: d.totalMistakes, finished: true }));
+      },
+    });
+  };
 
   useEffect(() => {
     const el = box.current;
@@ -107,16 +145,18 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
     let alive = true;
     setStatus('loading');
     setStep(null);
+    // Practice has a bigger box that fits a phone: measure it once it's laid out.
+    size.current = el.clientWidth || SIZE;
     void loadWriter().then(({ default: HanziWriter }) => {
       if (!alive) return;
       el.replaceChildren();
       const s = SPEED[speed];
-      writer.current = HanziWriter.create(el, char, {
-        width: SIZE,
-        height: SIZE,
+      const w = HanziWriter.create(el, char, {
+        width: size.current,
+        height: size.current,
         padding: 8,
         showCharacter: false,
-        showOutline: true,
+        showOutline: !practisingNow.current || outlineNow.current,
         strokeAnimationSpeed: reducedMotion() ? 8 : s.speed,
         delayBetweenStrokes: reducedMotion() ? 0 : s.delay,
         ...themeColours(),
@@ -134,20 +174,50 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
         onLoadCharDataSuccess: () => {
           if (!alive) return;
           setStatus('ready');
-          if (reducedMotion()) void writer.current?.showCharacter();
-          else void writer.current?.animateCharacter();
+          if (practisingNow.current) beginPractice(w);
+          else if (reducedMotion()) void w.showCharacter();
+          else void w.animateCharacter();
         },
         onLoadCharDataError: (err) => {
           if (alive) setStatus(err instanceof StrokesUnavailable ? 'unavailable' : 'error');
         },
       });
+      writer.current = w;
     });
     return () => {
       alive = false;
       writer.current = null;
       el.replaceChildren(); // removes the drawing (the library's own teardown uses innerHTML)
     };
-  }, [char, speed, themeKey, retry]);
+  }, [char, speed, themeKey, retry, practising, resized]);
+
+  // When the box changes size on its own (a phone turned sideways), draw it again to fit.
+  // (The library's own resize uses innerHTML, which our Trusted Types policy rightly blocks.)
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(() => {
+      const now = el.clientWidth;
+      if (now > 0 && now !== size.current) setResized(now);
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const w = writer.current;
+    if (!practising || !w || status !== 'ready') return;
+    void (outline ? w.showOutline() : w.hideOutline());
+  }, [outline]);
+
+  const startAgain = () => {
+    if (writer.current) beginPractice(writer.current);
+  };
+  const hint = () => {
+    if (!progress.finished) void writer.current?.highlightStroke(progress.done);
+  };
 
   const replay = () => {
     setStep(null);
@@ -169,11 +239,21 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
     void writer.current?.showCharacter({ duration: 0 });
   };
 
-  const button = (label: string, onClick: () => void) => (
-    <button class="ink-button" type="button" disabled={status !== 'ready'} onClick={onClick}>
+  const button = (label: string, onClick: () => void, disabled = false) => (
+    <button class="ink-button" type="button" disabled={disabled || status !== 'ready'} onClick={onClick}>
       {label}
     </button>
   );
+
+  const mistakes = `${progress.mistakes} ${progress.mistakes === 1 ? 'mistake' : 'mistakes'}`;
+  let countText: string;
+  if (status === 'loading') countText = 'Loading…';
+  else if (status !== 'ready') countText = '';
+  else if (!practising) countText = step === null ? `${count} strokes` : `Stroke ${step} of ${count}`;
+  else if (progress.finished)
+    countText = progress.mistakes === 0 ? 'Well done! No mistakes.' : `Finished, with ${mistakes}.`;
+  else
+    countText = `Draw stroke ${progress.done + 1} of ${count}${progress.mistakes > 0 ? ` · ${mistakes}` : ''}`;
 
   return (
     <div class="strokes-panel">
@@ -218,12 +298,32 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
         </div>
       )}
 
+      <div class="ink-segmented" role="group" aria-label="Watch or practice">
+        {([false, true] as const).map((practise) => (
+          <button
+            class="ink-button"
+            key={String(practise)}
+            type="button"
+            aria-pressed={practising === practise}
+            onClick={() => {
+              setPractising(practise);
+            }}
+          >
+            {practise ? 'Practice' : 'Watch'}
+          </button>
+        ))}
+      </div>
+
       <div class="strokes-stage">
         <div
           ref={box}
-          class="strokes-canvas"
+          class={practising ? 'strokes-canvas is-practice' : 'strokes-canvas'}
           role="img"
-          aria-label={`How to write ${char}${count ? `, ${count} strokes` : ''}`}
+          aria-label={
+            practising
+              ? `Writing box for ${char}: draw each stroke in order`
+              : `How to write ${char}${count ? `, ${count} strokes` : ''}`
+          }
         />
         {status === 'unavailable' && (
           <p class="ink-small ink-muted strokes-message">Stroke order isn't available for {char}.</p>
@@ -245,30 +345,62 @@ function StrokePanel({ card, speed }: { card: Card; speed: StrokeSpeed }) {
       </div>
 
       <p class="ink-small ink-muted strokes-count" aria-live="polite">
-        {status === 'ready' && (step === null ? `${count} strokes` : `Stroke ${step} of ${count}`)}
-        {status === 'loading' && 'Loading…'}
+        {countText}
       </p>
 
-      <div class="row strokes-controls">
-        {button('Replay', replay)}
-        {button('Next stroke', nextStroke)}
-        {button('Show all', showAll)}
-      </div>
-      <div class="ink-segmented strokes-speed" role="group" aria-label="Speed">
-        {STROKE_SPEEDS.map((sp) => (
-          <button
-            class="ink-button"
-            key={sp}
-            type="button"
-            aria-pressed={speed === sp}
-            onClick={() => {
-              updateStudyPrefs({ strokeSpeed: sp });
-            }}
-          >
-            {SPEED[sp].label}
-          </button>
-        ))}
-      </div>
+      {practising ? (
+        <>
+          <div class="row strokes-controls">
+            {button('Start again', startAgain)}
+            {button('Hint', hint, progress.finished)}
+          </div>
+          <div class="ink-segmented" role="group" aria-label="Outline">
+            {([true, false] as const).map((trace) => (
+              <button
+                class="ink-button"
+                key={String(trace)}
+                type="button"
+                aria-pressed={outline === trace}
+                onClick={() => {
+                  updateStudyPrefs({ practiceOutline: trace });
+                }}
+              >
+                {trace ? 'Trace' : 'From memory'}
+              </button>
+            ))}
+          </div>
+          <p class="ink-small ink-muted strokes-tip">
+            {outline
+              ? 'Draw over the faint outline, one stroke at a time.'
+              : 'No outline: write it from memory, one stroke at a time.'}{' '}
+            After {HINT_AFTER} misses, the stroke flashes as a hint. This is only practice, so it doesn't rate
+            the card.
+          </p>
+        </>
+      ) : (
+        <>
+          <div class="row strokes-controls">
+            {button('Replay', replay)}
+            {button('Next stroke', nextStroke)}
+            {button('Show all', showAll)}
+          </div>
+          <div class="ink-segmented strokes-speed" role="group" aria-label="Speed">
+            {STROKE_SPEEDS.map((sp) => (
+              <button
+                class="ink-button"
+                key={sp}
+                type="button"
+                aria-pressed={speed === sp}
+                onClick={() => {
+                  updateStudyPrefs({ strokeSpeed: sp });
+                }}
+              >
+                {SPEED[sp].label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -1406,8 +1406,27 @@ button.version:hover {
     linear-gradient(var(--surface-2), var(--surface-2)) center / 1px 100% no-repeat,
     var(--surface);
 }
+.strokes-canvas svg {
+  display: block;
+}
+/* Practice: a bigger box that fits a phone, and a drag inside it draws (no scrolling,
+   text selection, or long-press menu). */
+.strokes-canvas.is-practice {
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 .strokes-stage {
   position: relative;
+  justify-self: stretch;
+  display: grid;
+  justify-items: center;
 }
 .strokes-message {
   position: absolute;
@@ -1424,6 +1443,11 @@ button.version:hover {
 }
 .strokes-controls {
   justify-content: center;
+}
+.strokes-tip {
+  margin: 0;
+  max-width: 34em;
+  text-align: center;
 }
 
 /* The search box at the top of a folding list (the deck list on the Study page). */

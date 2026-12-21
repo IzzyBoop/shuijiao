@@ -9,6 +9,16 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **Write the characters yourself.** Under **筆順 Stroke order** there's now a **Practice** mode
+  next to **Watch**. Draw each stroke in the box with a mouse, a finger, or an Apple Pencil. A
+  stroke that's right snaps into place, and one that's wrong fades away so you can try again.
+  After three misses, the stroke flashes as a hint, or you can ask for a **Hint** yourself.
+  **Trace** shows a faint outline to draw over, and **From memory** hides it. The box is bigger
+  while you practise and fits a phone screen. It's only practice: it never rates the card.
+- Removed Herobrine.
+
 ## [2026.12.16] - 2026-12-16
 
 ### Changed

@@ -28,6 +28,8 @@ export interface StudyPrefs {
   /** Whether the stroke order section is open (it stays as the student left it). */
   strokesOpen: boolean;
   strokeSpeed: StrokeSpeed;
+  /** Writing practice: show the faint outline to trace (off means writing from memory). */
+  practiceOutline: boolean;
   /** Whether the list of decks on the Study page is open (it stays as the student left it). */
   decksOpen: boolean;
   /** The same for the list of tags. */
@@ -60,6 +62,7 @@ function load(): StudyPrefs {
     showStrokes: readPref('study.showStrokes', true, isBoolean),
     strokesOpen: readPref('study.strokesOpen', false, isBoolean),
     strokeSpeed: readPref('study.strokeSpeed', 'normal', isOneOf(STROKE_SPEEDS)),
+    practiceOutline: readPref('study.practiceOutline', true, isBoolean),
     decksOpen: readPref('study.decksOpen', true, isBoolean),
     tagsOpen: readPref('study.tagsOpen', true, isBoolean),
   };
