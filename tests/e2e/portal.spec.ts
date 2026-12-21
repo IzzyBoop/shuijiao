@@ -2464,6 +2464,17 @@ test('stroke order: folded under the answer, drawn from our own site, and rememb
   expect(strokeRequests.every((u) => new URL(u).origin === new URL(page.url()).origin)).toBe(true);
 });
 
+test('stroke order says "1 stroke" for a one-stroke character', async ({ page }) => {
+  await addCard(page, '一');
+  await page.goto('./#/');
+  await page.getByRole('link', { name: 'Study now' }).click();
+  await expect(page.locator('.flashcard')).toContainText('一');
+  await page.keyboard.press('Space');
+  await page.locator('details.strokes summary').click();
+  await expect(page.getByRole('img', { name: 'How to write 一, 1 stroke', exact: true })).toBeVisible();
+  await expect(page.locator('.strokes-count')).toHaveText('1 stroke');
+});
+
 test('stroke order says so when a character has none, and can be turned off', async ({ page }) => {
   await addCard(page, '囍', 'double happiness');
   await page.goto('./#/');

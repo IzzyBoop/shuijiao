@@ -9,6 +9,12 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Fixed
+
+- **"1 stroke", not "1 strokes".** Stroke order said "1 strokes" for a character written in a
+  single stroke, such as 一. It now says "1 stroke".
+- Removed Herobrine.
+
 ## [2026.12.21-2] - 2026-12-21
 
 ### Added

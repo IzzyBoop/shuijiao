@@ -17,6 +17,8 @@ const SIZE = 220;
 /** Misses on one stroke before practice flashes it as a hint. */
 const HINT_AFTER = 3;
 
+const strokesText = (n: number) => `${n} ${n === 1 ? 'stroke' : 'strokes'}`;
+
 const reducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -250,7 +252,7 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
   let countText: string;
   if (status === 'loading') countText = 'Loading…';
   else if (status !== 'ready') countText = '';
-  else if (!practising) countText = step === null ? `${count} strokes` : `Stroke ${step} of ${count}`;
+  else if (!practising) countText = step === null ? strokesText(count) : `Stroke ${step} of ${count}`;
   else if (progress.finished)
     countText = progress.mistakes === 0 ? 'Well done! No mistakes.' : `Finished, with ${mistakes}.`;
   else
@@ -324,7 +326,7 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
           aria-label={
             practising
               ? `Writing box for ${char}: draw each stroke in order`
-              : `How to write ${char}${count ? `, ${count} strokes` : ''}`
+              : `How to write ${char}${count ? `, ${strokesText(count)}` : ''}`
           }
         />
         {status === 'unavailable' && (
