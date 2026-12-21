@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Card } from '../../core/db/model';
+import { closePracticeNews } from '../../core/notices';
 import { loadStrokes, strokeChars, StrokesUnavailable } from '../../core/lang/strokes';
 import { STROKE_SPEEDS, updateStudyPrefs, useStudyPrefs, type StrokeSpeed } from '../../core/study-prefs';
 
@@ -307,6 +308,7 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
             aria-pressed={practising === practise}
             onClick={() => {
               setPractising(practise);
+              if (practise) closePracticeNews(); // they've found it: no need to announce it
             }}
           >
             {practise ? 'Practice' : 'Watch'}

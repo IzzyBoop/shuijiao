@@ -1284,6 +1284,206 @@ button.version:hover {
   border-left-color: var(--sun);
 }
 
+/* ---------- "New: write the characters yourself" on the Study page ---------- */
+
+.practice-news {
+  align-items: center;
+}
+.practice-news > .notice-close {
+  align-self: flex-start;
+}
+/* A small writing box where 水 is written the way Practice works: a line is drawn, then
+   the stroke snaps in. It plays three times and rests on the whole character; with reduced
+   motion it is just the character. */
+.practice-demo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--surface-2), var(--surface-2)) center / 100% 1px no-repeat,
+    linear-gradient(var(--surface-2), var(--surface-2)) center / 1px 100% no-repeat,
+    var(--surface);
+}
+.practice-demo-outline {
+  fill: var(--border);
+}
+.practice-demo-stroke {
+  fill: var(--text);
+}
+.practice-demo-pen {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 56;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-demo-stroke.s1 {
+    animation: practice-demo-stroke-1 8s 3;
+  }
+  .practice-demo-pen.s1 {
+    animation: practice-demo-pen-1 8s linear 3;
+  }
+  .practice-demo-stroke.s2 {
+    animation: practice-demo-stroke-2 8s 3;
+  }
+  .practice-demo-pen.s2 {
+    animation: practice-demo-pen-2 8s linear 3;
+  }
+  .practice-demo-stroke.s3 {
+    animation: practice-demo-stroke-3 8s 3;
+  }
+  .practice-demo-pen.s3 {
+    animation: practice-demo-pen-3 8s linear 3;
+  }
+  .practice-demo-stroke.s4 {
+    animation: practice-demo-stroke-4 8s 3;
+  }
+  .practice-demo-pen.s4 {
+    animation: practice-demo-pen-4 8s linear 3;
+  }
+}
+@keyframes practice-demo-pen-1 {
+  0%,
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  5.25% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  13.75% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  17.5%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes practice-demo-stroke-1 {
+  0%,
+  13.75% {
+    opacity: 0;
+  }
+  16.88%,
+  92.5% {
+    opacity: 1;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes practice-demo-pen-2 {
+  0%,
+  21.25% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  21.5% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  30% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  33.75%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes practice-demo-stroke-2 {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  33.13%,
+  92.5% {
+    opacity: 1;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes practice-demo-pen-3 {
+  0%,
+  37.5% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  37.75% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  46.25% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes practice-demo-stroke-3 {
+  0%,
+  46.25% {
+    opacity: 0;
+  }
+  49.38%,
+  92.5% {
+    opacity: 1;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes practice-demo-pen-4 {
+  0%,
+  53.75% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  54% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  62.5% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  66.25%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes practice-demo-stroke-4 {
+  0%,
+  62.5% {
+    opacity: 0;
+  }
+  65.63%,
+  92.5% {
+    opacity: 1;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Word-by-word meanings under the answer ---------- */
 
 .breakdown {

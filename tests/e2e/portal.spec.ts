@@ -2625,6 +2625,66 @@ test.describe('on a phone', () => {
   });
 });
 
+test.describe('the "new: writing practice" announcement', () => {
+  // It stops showing on 1 February 2027, so these tests keep the date before that.
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-25T12:00:00Z'));
+  });
+  const news = (page: Page) => page.locator('.practice-news');
+
+  test('shows on the Study page to students with cards, until it is closed', async ({ page }) => {
+    await page.goto('./#/');
+    await expect(page.getByRole('heading', { name: 'Welcome! 歡迎!' })).toBeVisible();
+    await expect(news(page)).toHaveCount(0); // not for someone just starting
+
+    await addCard(page, '二');
+    await page.goto('./#/');
+    await expect(news(page)).toContainText('New: write the characters yourself.');
+    await expect(news(page).locator('svg.practice-demo')).toBeVisible();
+    await page.reload();
+    await expect(news(page)).toBeVisible();
+
+    await news(page).getByRole('button', { name: 'Close this message' }).click();
+    await expect(news(page)).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('link', { name: 'Study now' })).toBeVisible();
+    await expect(news(page)).toHaveCount(0);
+  });
+
+  test('links to the guide, goes away once Practice has been tried, and ends when it is old news', async ({
+    page,
+  }) => {
+    await addCard(page, '二');
+    await page.goto('./#/');
+    await news(page).getByRole('link', { name: 'How it works' }).click();
+    await expect(page).toHaveURL(/#\/help\/studying$/);
+    await expect(page.getByText('To write a character yourself')).toBeVisible();
+
+    await page.goto('./#/');
+    await expect(news(page)).toBeVisible();
+    await page.getByRole('link', { name: 'Study now' }).click();
+    await expect(page.locator('.flashcard')).toContainText('二');
+    await page.keyboard.press('Space');
+    await page.locator('details.strokes summary').click();
+    await page.getByRole('button', { name: 'Practice' }).click();
+    await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+    await page.goto('./#/');
+    await expect(page.getByRole('link', { name: 'Study now' })).toBeVisible();
+    await expect(news(page)).toHaveCount(0);
+
+    // Even if it was never closed, nobody sees it from February 2027.
+    await page.evaluate(() => {
+      localStorage.removeItem('portal.notice.practiceClosed');
+    });
+    await page.reload();
+    await expect(news(page)).toBeVisible();
+    await page.clock.setFixedTime(new Date('2027-02-01T00:00:00Z'));
+    await page.reload();
+    await expect(page.getByRole('link', { name: 'Study now' })).toBeVisible();
+    await expect(news(page)).toHaveCount(0);
+  });
+});
+
 test('stroke files are cached as they are viewed, never downloaded up front', async ({ page }) => {
   const sw = await (await page.request.get('./sw.js')).text();
   const precache = /const PRECACHE = (\[[^\]]*\]);/.exec(sw)?.[1] ?? '';

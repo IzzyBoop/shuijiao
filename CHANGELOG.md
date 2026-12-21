@@ -17,6 +17,9 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   After three misses, the stroke flashes as a hint, or you can ask for a **Hint** yourself.
   **Trace** shows a faint outline to draw over, and **From memory** hides it. The box is bigger
   while you practise and fits a phone screen. It's only practice: it never rates the card.
+- **A note about it on the Study page.** The first time you open the new version, a message
+  with a small animation of 水 being written points you to Practice. It goes away for good when
+  you close it or try Practice, and new students with no cards don't see it.
 - Removed Herobrine.
 
 ## [2026.12.16] - 2026-12-16

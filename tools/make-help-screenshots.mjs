@@ -201,6 +201,7 @@ await context.addInitScript(() => {
   localStorage.setItem('portal.notice.backupClosedAt', String(Date.now()));
   localStorage.setItem('portal.notice.storageClosedAt', String(Date.now()));
   localStorage.setItem('portal.notice.chromeClosed', 'true');
+  localStorage.setItem('portal.notice.practiceClosed', 'true');
 });
 // Nothing from outside this computer. (Routes added later take priority over this one.)
 await context.route(/^https?:\/\/(?!127\.0\.0\.1:4173\/)/, (route) => route.abort());

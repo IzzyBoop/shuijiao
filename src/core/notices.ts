@@ -31,6 +31,21 @@ export function closeChromeNotice(): void {
   writePref('notice.chromeClosed', true);
 }
 
+/**
+ * The "New: write the characters yourself" announcement on the Study page. It goes away
+ * for good once closed, or once the student has tried Practice. After this date it is no
+ * longer news, so nobody is shown it.
+ */
+export const PRACTICE_NEWS_UNTIL = Date.UTC(2027, 1, 1);
+
+export function practiceNewsClosed(now = Date.now()): boolean {
+  return now >= PRACTICE_NEWS_UNTIL || readPref('notice.practiceClosed', false, isBoolean);
+}
+
+export function closePracticeNews(): void {
+  writePref('notice.practiceClosed', true);
+}
+
 interface UserAgentData {
   brands?: readonly { brand: string }[];
 }

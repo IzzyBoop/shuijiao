@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { backupReminderAfterMs, erasesIdleSites, isFirefox } from '../../src/core/notices';
+import {
+  backupReminderAfterMs,
+  closePracticeNews,
+  erasesIdleSites,
+  isFirefox,
+  PRACTICE_NEWS_UNTIL,
+  practiceNewsClosed,
+} from '../../src/core/notices';
 
 const DAY = 86_400_000;
 const UA = {
@@ -41,5 +48,21 @@ describe('keeping cards safe in each browser', () => {
     expect(backupReminderAfterMs()).toBe(14 * DAY);
     browser(UA.macChrome);
     expect(backupReminderAfterMs()).toBe(14 * DAY);
+  });
+});
+
+describe('the "new: writing practice" announcement', () => {
+  it('shows until it is closed, and to nobody once it is no longer news', () => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => kept.set(k, v),
+    });
+    const before = PRACTICE_NEWS_UNTIL - DAY;
+    expect(practiceNewsClosed(before)).toBe(false);
+    expect(practiceNewsClosed(PRACTICE_NEWS_UNTIL)).toBe(true);
+    closePracticeNews();
+    expect(practiceNewsClosed(before)).toBe(true);
+    expect([...kept.keys()]).toEqual(['portal.notice.practiceClosed']);
   });
 });

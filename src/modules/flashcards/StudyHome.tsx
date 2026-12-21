@@ -9,6 +9,7 @@ import { Icon } from '../../core/ui/Icon';
 import { useAsync } from '../../core/ui/useAsync';
 import { loadOverview } from './session-data';
 import { tagSlug } from '../../core/tags';
+import { PracticeNews } from './PracticeNews';
 import { StorageTip } from './StorageTip';
 import { ProgressSection } from './ProgressSection';
 import { CourseBanner } from '../course/CourseBanner';
@@ -92,6 +93,7 @@ export function StudyHome() {
         </div>
       )}
 
+      {all.totalCards > 0 && <PracticeNews />}
       {all.totalCards > 0 && <StorageTip />}
       {all.totalCards > 0 && <CourseBanner />}
 
