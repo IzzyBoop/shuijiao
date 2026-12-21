@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.21-1] - 2026-12-21
+
 ### Fixed
 
 - **The writing practice update can go out.** Version 2026.12.21 was prepared but never went
