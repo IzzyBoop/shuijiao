@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.23] - 2026-12-23
+
 ### Fixed
 
 - **"1 stroke", not "1 strokes".** Stroke order said "1 strokes" for a character written in a
