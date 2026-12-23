@@ -13,6 +13,11 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 - **"1 stroke", not "1 strokes".** Stroke order said "1 strokes" for a character written in a
   single stroke, such as 一. It now says "1 stroke".
+- **Writing practice is more forgiving about where strokes land.** If you wrote a character a
+  little small or off-centre, practice could mark a right stroke as a mistake. That happened
+  because it expected each stroke close to where the model draws it. It now allows more room, so
+  the right shape in roughly the right place counts. A wrong stroke, or strokes out of order, is
+  still a mistake.
 - Removed Herobrine.
 
 ## [2026.12.21-2] - 2026-12-21

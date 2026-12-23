@@ -16,6 +16,12 @@ const SPEED: Record<StrokeSpeed, { label: string; speed: number; delay: number }
 const SIZE = 220;
 /** Misses on one stroke before practice flashes it as a hint. */
 const HINT_AFTER = 3;
+/**
+ * How forgiving practice is about where a stroke lands (Hanzi Writer's default is 1). At 1, a
+ * character written a little small or off-centre often had a right stroke marked wrong; at 1.5
+ * it passes, while a wrong stroke (二's bottom line drawn first) is still a mistake.
+ */
+const LENIENCY = 1.5;
 
 const strokesText = (n: number) => `${n} ${n === 1 ? 'stroke' : 'strokes'}`;
 
@@ -129,6 +135,7 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
     void (outlineNow.current ? w.showOutline({ duration: 0 }) : w.hideOutline({ duration: 0 }));
     void w.quiz({
       showHintAfterMisses: HINT_AFTER,
+      leniency: LENIENCY,
       highlightOnComplete: !reducedMotion(),
       onCorrectStroke: (d) => {
         if (current()) setProgress((p) => ({ ...p, done: d.strokeNum + 1, mistakes: d.totalMistakes }));

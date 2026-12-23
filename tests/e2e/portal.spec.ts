@@ -2494,8 +2494,16 @@ test('stroke order says so when a character has none, and can be turned off', as
   await expect(page.locator('details.strokes')).toHaveCount(0);
 });
 
-/** Where one stroke of a character runs across the writing box on screen, from the stroke data. */
-async function strokePath(page: Page, char: string, index: number): Promise<{ x: number; y: number }[]> {
+/**
+ * Where one stroke of a character runs across the writing box on screen, from the stroke data.
+ * `size` below 1 draws it as part of a character written smaller, around the box's centre.
+ */
+async function strokePath(
+  page: Page,
+  char: string,
+  index: number,
+  size = 1,
+): Promise<{ x: number; y: number }[]> {
   const code = (char.codePointAt(0) ?? 0).toString(16);
   const data = (await (await page.request.get(`./strokes/${code}.json`)).json()) as {
     medians: [number, number][][];
@@ -2504,10 +2512,12 @@ async function strokePath(page: Page, char: string, index: number): Promise<{ x:
   if (!box) throw new Error('no writing box');
   const padding = 8;
   const scale = (box.width - 2 * padding) / 1024;
-  return (data.medians[index] ?? []).map(([x, y]) => ({
-    x: box.x + padding + x * scale,
-    y: box.y + box.height - padding - (y + 124) * scale,
-  }));
+  // The middle of the box in stroke-data units (x 0–1024, y −124–900).
+  const [cx, cy] = [512, 388];
+  return (data.medians[index] ?? []).map(([mx, my]) => {
+    const [x, y] = [cx + (mx - cx) * size, cy + (my - cy) * size];
+    return { x: box.x + padding + x * scale, y: box.y + box.height - padding - (y + 124) * scale };
+  });
 }
 
 async function drawWithMouse(page: Page, points: { x: number; y: number }[]): Promise<void> {
@@ -2578,6 +2588,24 @@ test('stroke order practice: strokes are checked as they are drawn, and the card
   // None of that rated the card: it is still the one being studied.
   await expect(page.locator('.flashcard')).toContainText('二');
   await expect(page.getByRole('button', { name: 'Good' })).toBeVisible();
+});
+
+test('stroke order practice forgives a character written a little small', async ({ page }) => {
+  // 客 written at 70% of the box: every stroke is right, just not quite where the model puts it.
+  await openStrokePractice(page, '客');
+  await expect(page.getByText('Draw stroke 1 of 9')).toBeVisible();
+  await page.locator('.strokes-canvas').scrollIntoViewIfNeeded();
+  for (let i = 0; i < 9; i++) await drawWithMouse(page, await strokePath(page, '客', i, 0.7));
+  await expect(page.getByText('Well done! No mistakes.')).toBeVisible();
+});
+
+test('stroke order practice still marks the wrong stroke as a mistake', async ({ page }) => {
+  // Drawing the bottom line of 二 first is a mistake, however forgiving practice is.
+  await openStrokePractice(page, '二');
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+  await page.locator('.strokes-canvas').scrollIntoViewIfNeeded();
+  await drawWithMouse(page, await strokePath(page, '二', 1));
+  await expect(page.getByText('Draw stroke 1 of 2 · 1 mistake')).toBeVisible();
 });
 
 test.describe('on a phone', () => {
