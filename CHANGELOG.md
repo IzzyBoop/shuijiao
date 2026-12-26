@@ -9,6 +9,14 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Fixed
+
+- **Course card corrected again: 請看第一頁.** The last update changed 欽點第一頁 to 請點第一頁,
+  but the right sentence is 請看第一頁 ("Please look at page 1"), 请看第一页 in simplified, with
+  the pinyin Qǐng kàn dì yī yè. If you added either earlier version, the Course page shows it as
+  **Yours is different**, so you can take the corrected card and keep your progress.
+- Removed Herobrine.
+
 ## [2026.12.26-1] - 2026-12-26
 
 ### Fixed
