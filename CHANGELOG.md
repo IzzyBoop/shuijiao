@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.26-2] - 2026-12-26
+
 ### Fixed
 
 - **Course card corrected again: 請看第一頁.** The last update changed 欽點第一頁 to 請點第一頁,
