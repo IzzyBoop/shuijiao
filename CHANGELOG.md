@@ -9,6 +9,8 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+## [2026.12.26] - 2026-12-26
+
 ### Added
 
 - **See a card's deck and tags under its answer.** When you study or flip through, the answer
