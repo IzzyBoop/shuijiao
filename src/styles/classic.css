@@ -213,6 +213,17 @@
   color: var(--text);
   font-size: 0.9rem;
 }
+/* The deck and tags under a card's answer: rounded pills that read as tappable, no underline.
+   The deck takes the accent; tags are plain grey pills with a solid edge. */
+:where([data-palette='classic']) .card-links .ink-chip {
+  min-height: 28px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+:where([data-palette='classic']) .ink-chip.card-tag {
+  border-style: solid;
+}
 
 :where([data-palette='classic']) .ink-version {
   min-height: 32px;

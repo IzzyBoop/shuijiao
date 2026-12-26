@@ -9,6 +9,7 @@ import { Icon } from '../../core/ui/Icon';
 import { useAsync } from '../../core/ui/useAsync';
 import { useStudyPrefs } from '../../core/study-prefs';
 import { Pager, usePaging } from '../../core/ui/Pager';
+import { hasTagSlug, tagForSlug } from '../../core/tags';
 import { rememberCardList } from './return-path';
 import { CardEditForm } from './CardEditForm';
 import { problemFrom, problemText, ReportLink, type ProblemOrText } from '../../core/ui/problem';
@@ -42,6 +43,8 @@ type LengthFilter = 'any' | 'one' | 'many';
 
 export function CardsPage({ params }: RouteProps) {
   const deckId = params.deckId;
+  /** A tag's slug (core/tags.ts): only cards with that tag. */
+  const tagSlug = params.tag;
   const prefs = useStudyPrefs();
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('newest');
@@ -59,10 +62,10 @@ export function CardsPage({ params }: RouteProps) {
   }, []);
 
   useEffect(() => {
-    rememberCardList(deckId ? `/cards/deck/${deckId}` : '/cards');
+    rememberCardList(deckId ? `/cards/deck/${deckId}` : tagSlug ? `/cards/tag/${tagSlug}` : '/cards');
     setSelected(new Set());
     setEditingId(null);
-  }, [deckId]);
+  }, [deckId, tagSlug]);
 
   // The undo bar disappears after a while.
   useEffect(() => {
@@ -83,10 +86,15 @@ export function CardsPage({ params }: RouteProps) {
     return m;
   }, [data.data]);
   const deck = deckId ? decks.find((d) => d.id === deckId) : undefined;
+  const tag = tagSlug && data.data ? tagForSlug(data.data.cards, tagSlug) : undefined;
+  const tagged = useMemo(
+    () => (tagSlug ? (data.data?.cards ?? []).filter((c) => hasTagSlug(c.tags, tagSlug)) : undefined),
+    [data.data, tagSlug],
+  );
 
   const filtered = useMemo(() => {
     const q = fold(query.trim());
-    return (data.data?.cards ?? [])
+    return (tagged ?? data.data?.cards ?? [])
       .filter((c) => !deckId || c.deckId === deckId)
       .filter((c) => kind === 'all' || c.kind === kind)
       .filter((c) => length === 'any' || (length === 'one' ? hanCount(c) === 1 : hanCount(c) >= 2))
@@ -98,10 +106,10 @@ export function CardsPage({ params }: RouteProps) {
           ),
       )
       .sort(sorters[sort]);
-  }, [data.data, deckId, query, sort, kind, length]);
-  const paging = usePaging(filtered, [deckId, query, kind, length, sort]);
+  }, [data.data, tagged, deckId, query, sort, kind, length]);
+  const paging = usePaging(filtered, [deckId, tagSlug, query, kind, length, sort]);
   const shown = paging.shown;
-  const total = deck ? (counts.get(deck.id) ?? 0) : (data.data?.cards.length ?? 0);
+  const total = deck ? (counts.get(deck.id) ?? 0) : (tagged ?? data.data?.cards ?? []).length;
 
   const run = async (action: () => Promise<void>) => {
     setError(null);
@@ -160,17 +168,24 @@ export function CardsPage({ params }: RouteProps) {
       </div>
     );
   }
+  if (tagSlug && data.data && !tag) {
+    return (
+      <div class="ink-panel">
+        No cards have that tag any more. <a href={href('/cards')}>Show all cards</a>
+      </div>
+    );
+  }
 
   return (
     <>
       <div class="page-head">
-        <h1>{deck ? deck.name : 'Cards'}</h1>
+        <h1>{deck ? deck.name : tag ? `#${tag}` : 'Cards'}</h1>
         <div class="row">
           <a class="ink-button" href={href('/decks')}>
             Manage decks
           </a>
-          {deck && (
-            <a class="ink-button" href={href(`/browse/${deck.id}`)}>
+          {(deck !== undefined || tagSlug !== undefined) && (
+            <a class="ink-button" href={href(deck ? `/browse/${deck.id}` : `/browse/tag/${tagSlug}`)}>
               <Icon name="cards" /> Flip through
             </a>
           )}
@@ -181,7 +196,7 @@ export function CardsPage({ params }: RouteProps) {
       </div>
 
       <nav class="ink-tabs deck-tabs" aria-label="Decks">
-        <a href={href('/cards')} aria-current={!deckId ? 'page' : undefined}>
+        <a href={href('/cards')} aria-current={!deckId && !tagSlug ? 'page' : undefined}>
           All <span class="ink-tab-count">{data.data?.cards.length ?? 0}</span>
         </a>
         {decks.map((d) => (
@@ -306,7 +321,9 @@ export function CardsPage({ params }: RouteProps) {
                 ? 'No cards match your search.'
                 : deck
                   ? 'This deck has no cards yet.'
-                  : 'No cards yet.'}
+                  : tag
+                    ? 'No cards have this tag.'
+                    : 'No cards yet.'}
           </p>
         ) : (
           <ul class="list card-list">

@@ -472,6 +472,27 @@ label.field {
   margin: 8px 0;
 }
 
+/* Under the answer: the card's deck (a signal chip) and tags (dashed, like Ink's markers but in
+   the tag's own case and a size that is easy to tap). Each opens those cards. */
+.card-links {
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-links .ink-chip {
+  min-height: 28px;
+  padding: 3px 10px;
+}
+.ink-chip.card-tag {
+  border-style: dashed;
+  color: var(--muted);
+}
+.ink-chip.card-tag:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
 .face-traditional {
   font-size: clamp(2.5rem, 12vw, 4.5rem);
   line-height: 1.2;

@@ -29,6 +29,7 @@ export const flashcardsModule: PortalModule = {
     { path: '/add/deck/:deckId', title: 'Add card', component: CardEditor },
     { path: '/cards', title: 'Cards', component: CardsPage },
     { path: '/cards/deck/:deckId', title: 'Cards', component: CardsPage },
+    { path: '/cards/tag/:tag', title: 'Cards', component: CardsPage },
     { path: '/cards/:id', title: 'Edit card', component: CardEditor },
     { path: '/decks', title: 'Decks', component: DecksPage },
     { path: '/templates', title: 'Card types', component: TemplatesPage },

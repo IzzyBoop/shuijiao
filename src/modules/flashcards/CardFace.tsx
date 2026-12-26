@@ -1,4 +1,8 @@
 import type { Card, CardField } from '../../core/db/model';
+import { store } from '../../core/db/store';
+import { href } from '../../core/router';
+import { tagSlug } from '../../core/tags';
+import { useAsync } from '../../core/ui/useAsync';
 import { AudioButton, Pinyin, Simp, Trad } from '../../core/ui/chinese';
 import { CardBreakdown, useWarmBreakdown } from './CardBreakdown';
 import { StrokeOrder } from './StrokeOrder';
@@ -71,10 +75,40 @@ export function CardSide({
 }
 
 /**
- * A flashcard's contents: the front, and once turned over, the back with its notes and
- * the word-by-word meanings. Screen readers announce the front when a new card comes up
- * and the answer when it is shown, but not the word-by-word table, which would make
- * every answer very long to listen to; it can still be read like the rest of the page.
+ * Under the answer: the card's deck and tags, each a link to those cards on the Cards page.
+ * The deck's name is looked up again when the card moves to another deck (Edit card).
+ */
+function CardLinks({ card }: { card: Card }) {
+  const decks = useAsync(() => store.listDecks(), [card.deckId]);
+  const deck = decks.data?.find((d) => d.id === card.deckId);
+  if (!deck && card.tags.length === 0) return null;
+  return (
+    <ul class="ink-chips card-links" aria-label="Deck and tags">
+      {deck && (
+        <li>
+          <a class="ink-chip is-signal" href={href(`/cards/deck/${deck.id}`)}>
+            <span class="ink-sr-only">Deck: </span>
+            {deck.name}
+          </a>
+        </li>
+      )}
+      {card.tags.map((t) => (
+        <li key={t}>
+          <a class="ink-chip card-tag" href={href(`/cards/tag/${tagSlug(t)}`)}>
+            <span class="ink-sr-only">Tag: </span>#{t}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * A flashcard's contents: the front, and once turned over, the back with its notes, its
+ * deck and tags, and the word-by-word meanings. Screen readers announce the front when a
+ * new card comes up and the answer when it is shown, but not the deck and tags or the
+ * word-by-word table, which would make every answer longer to listen to; they can still
+ * be read like the rest of the page.
  * Both regions are always on the page, because a region that appears together with its
  * text is often not announced.
  */
@@ -109,6 +143,7 @@ export function CardFaces({
           </>
         )}
       </div>
+      {shown && <CardLinks card={card} />}
       {shown && <CardBreakdown card={card} onAdd={onAdd} refresh={refresh} />}
       {shown && <StrokeOrder card={card} />}
     </>

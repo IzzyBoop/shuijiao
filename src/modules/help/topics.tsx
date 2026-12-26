@@ -233,7 +233,7 @@ function Studying() {
       />
       <Shot
         name="study-back"
-        alt="The answer side of a card: pinyin, meaning, the word-by-word list, and the Again, Hard, Good, and Easy buttons."
+        alt="The answer side of a card: pinyin, meaning, its deck and tag, the word-by-word list, and the Again, Hard, Good, and Easy buttons."
         caption="The answer, with the four buttons that decide when the card comes back."
       />
 
@@ -274,6 +274,10 @@ function Studying() {
           never rates the card.
         </li>
         <li>Your notes on the card appear under the answer.</li>
+        <li>
+          Under the answer are the card's deck and tags. Press one to see all the cards in that deck, or all
+          the cards with that tag, on the Cards page. Your answers so far are already saved.
+        </li>
         <li>
           <Ui>Edit card</Ui> (or E) fixes a mistake on the card without leaving the session.
         </li>

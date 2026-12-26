@@ -9,6 +9,14 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Added
+
+- **See a card's deck and tags under its answer.** When you study or flip through, the answer
+  now shows which deck the card is in and its tags. Press one to see all the cards in that deck,
+  or all the cards with that tag. The Cards page can now show the cards with one tag, with a
+  **Flip through** button for just those cards.
+- Removed Herobrine.
+
 ## [2026.12.23] - 2026-12-23
 
 ### Fixed

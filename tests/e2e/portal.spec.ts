@@ -302,6 +302,78 @@ test('you can study or flip through just the cards with one tag', async ({ page 
   await expect(page.locator('.flashcard')).toContainText('二');
 });
 
+test('the answer shows the card’s deck and tags, and each opens those cards', async ({ page }, testInfo) => {
+  const now = 1_763_287_200_000;
+  const card = (id: string, deckId: string, t: string, tags: string[]) => ({
+    id,
+    deckId,
+    kind: 'word',
+    traditional: t,
+    simplified: t,
+    pinyin: 'x',
+    meaning: `meaning of ${t}`,
+    notes: '',
+    tags,
+    createdAt: now,
+    updatedAt: now,
+    deleted: 0,
+  });
+  const file = testInfo.outputPath('places.json');
+  await writeFile(
+    file,
+    JSON.stringify({
+      format: 'shuijiao-backup',
+      version: 1,
+      exportedAt: now,
+      decks: [{ id: 'l1', name: 'Lesson 1', createdAt: now, updatedAt: now, deleted: 0 }],
+      cards: [
+        card('a', 'l1', '一', ['量詞', 'quiz Friday']),
+        card('b', 'l1', '二', []),
+        card('c', 'default-deck', '三', ['量詞']),
+      ],
+      templates: [],
+      reviewStates: [],
+      reviewLogs: [],
+      links: [],
+    }),
+  );
+  await page.goto('./#/settings');
+  await page.getByLabel('Import a backup…').setInputFiles(file);
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Import complete' })).toBeVisible();
+
+  // Studying: nothing shows until the answer does, then the deck and both tags.
+  await page.goto('./#/');
+  await page.getByRole('link', { name: 'Study #quiz Friday' }).click();
+  const links = page.getByRole('list', { name: 'Deck and tags' });
+  await expect(page.locator('.flashcard')).toContainText('一');
+  await expect(links).toHaveCount(0);
+  await page.keyboard.press('Space');
+  await expect(links.getByRole('link')).toHaveText(['Deck: Lesson 1', 'Tag: #量詞', 'Tag: #quiz Friday']);
+  await links.getByRole('link', { name: 'Deck: Lesson 1' }).click();
+  await expect(page.getByRole('heading', { name: 'Lesson 1', level: 1 })).toBeVisible();
+  await expect(page.locator('.card-list > li')).toHaveCount(2);
+
+  // Flipping through: a tag opens every card with that tag, whatever its deck.
+  await page.goto('./#/browse');
+  for (let i = 0; i < 3 && !(await page.locator('.flashcard').textContent())?.includes('三'); i++) {
+    await page.getByRole('button', { name: 'Next card' }).click();
+  }
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await expect(links.getByRole('link')).toHaveText(['Deck: My cards', 'Tag: #量詞']);
+  await links.getByRole('link', { name: 'Tag: #量詞' }).click();
+  await expect(page.getByRole('heading', { name: '#量詞', level: 1 })).toBeVisible();
+  await expect(page.locator('.card-list > li')).toHaveCount(2);
+  await expect(page.locator('.card-list')).toContainText('一');
+  await expect(page.locator('.card-list')).toContainText('三');
+  await page.getByRole('link', { name: 'Flip through' }).click();
+  await expect(page.getByRole('heading', { name: 'Flip through: #量詞' })).toBeVisible();
+
+  // A tag no card has any more (an old link) says so.
+  await page.goto('./#/cards/tag/tnosuchtag');
+  await expect(page.getByText('No cards have that tag any more.')).toBeVisible();
+});
+
 test('pressing Again does not bring the same card straight back', async ({ page }, testInfo) => {
   const now = 1_763_287_200_000;
   const chars = ['一', '二', '三', '四', '五', '六'];
@@ -2508,7 +2580,10 @@ async function strokePath(
   const data = (await (await page.request.get(`./strokes/${code}.json`)).json()) as {
     medians: [number, number][][];
   };
-  const box = await page.locator('.strokes-canvas svg').boundingBox();
+  // The mouse only reaches what is on screen, so bring the whole box into view first.
+  const canvas = page.locator('.strokes-canvas svg');
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
   if (!box) throw new Error('no writing box');
   const padding = 8;
   const scale = (box.width - 2 * padding) / 1024;
