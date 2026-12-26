@@ -73,6 +73,20 @@ describe('published course cards', () => {
     if (!course) throw new Error('The course has no 一點兒 card');
     expect(sameReading(course.pinyin, 'yìdiǎnr', '一點兒')).toBe(true);
   });
+
+  it.runIf(existsSync(PUBLISHED))('have 請點第一頁 (not 欽點) in every field, as the same card', () => {
+    const result = parseBackup(readFileSync(PUBLISHED, 'utf8'));
+    if (!result.ok) throw new Error(result.errors.join(' '));
+    const cards = result.backup.cards;
+    expect(cards.filter((c) => /[欽钦]|Qīn/.test(c.traditional + c.simplified + c.pinyin))).toEqual([]);
+    // Same id as the old card, so a student who has it is offered the correction, not a second card.
+    const fixed = cards.find((c) => c.id === '6effc222-b2c6-4dd5-944a-22b119f6d51c');
+    expect(fixed).toMatchObject({
+      traditional: '請點第一頁',
+      simplified: '请点第一页',
+      pinyin: 'Qǐng diǎn dì yī yè',
+    });
+  });
 });
 
 describe('summarizeCourse', () => {

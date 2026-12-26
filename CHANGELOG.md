@@ -18,6 +18,10 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   starts during a tap. Now the voices load when the app opens, and Play always speaks straight
   away, using the device's default Chinese voice if yours isn't ready yet. The audio check in
   Settings had the same delay and is fixed too.
+- **Course card corrected: 請點第一頁.** The Classroom Expressions card said 欽點第一頁
+  (Qīn diǎn). It's now 請點第一頁, 请点第一页 in simplified, with the pinyin Qǐng diǎn dì yī yè.
+  If you added the old one, the Course page shows it as **Yours is different**, so you can take
+  the corrected card and keep your progress.
 - Removed Herobrine.
 
 ## [2026.12.26] - 2026-12-26
