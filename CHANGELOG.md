@@ -9,6 +9,17 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
 
 ## [Unreleased]
 
+### Fixed
+
+- **The first Play no longer fails.** After opening Shuijiao, the first press of a card's Play
+  button often went quiet for several seconds and then said "Audio failed", though the next
+  press worked. The device's voices hadn't loaded yet, so the app waited for them before
+  speaking. By then the tap was over, and iPhones, iPads, and Safari only allow speech that
+  starts during a tap. Now the voices load when the app opens, and Play always speaks straight
+  away, using the device's default Chinese voice if yours isn't ready yet. The audio check in
+  Settings had the same delay and is fixed too.
+- Removed Herobrine.
+
 ## [2026.12.26] - 2026-12-26
 
 ### Added

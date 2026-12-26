@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { isNoveltyVoice, listChineseVoices, pickVoice, speak } from '../../core/lang/tts';
+import { chineseVoicesNow, isNoveltyVoice, pickVoice, speak } from '../../core/lang/tts';
 import { getStudyPrefs } from '../../core/study-prefs';
 
 function browserName(): string {
@@ -40,7 +40,9 @@ export function AudioCheck() {
       setLines([...out]);
     };
     const prefs = getStudyPrefs();
-    const voices = await listChineseVoices();
+    // No waiting before speaking: speech has to start during the tap (see speak()), so the
+    // check reports the voices the browser has right now, as the Play button would use them.
+    const voices = chineseVoicesNow();
     add(`Browser: ${browserName()}`);
     add(`All voices reported: ${window.speechSynthesis.getVoices().length}`);
     add(`Chinese voices: ${voices.length}`);

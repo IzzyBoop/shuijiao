@@ -44,8 +44,21 @@ function sortChinese(voices: readonly SpeechSynthesisVoice[]): SpeechSynthesisVo
   return voices.filter(isAnyChineseVoice).sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name));
 }
 
+/**
+ * Asks the browser for its voices as soon as the app opens. Some browsers (Safari on iPhone,
+ * iPad and Mac, and Chrome) only start loading them when first asked, so without this the
+ * first Play would find none.
+ */
+export function loadVoicesEarly(): void {
+  if (!ttsSupported()) return;
+  const synth = window.speechSynthesis;
+  synth.getVoices();
+  // Keeps the browser loading them in the background; the list itself is read when needed.
+  synth.addEventListener('voiceschanged', () => undefined, { once: true });
+}
+
 /** Chinese voices, best first, without waiting (empty until the browser has loaded its voices). */
-function chineseVoicesNow(): SpeechSynthesisVoice[] {
+export function chineseVoicesNow(): SpeechSynthesisVoice[] {
   return ttsSupported() ? sortChinese(window.speechSynthesis.getVoices()) : [];
 }
 
@@ -89,6 +102,12 @@ export interface SpeakOptions {
 // A strong reference to the utterance being spoken: Chrome can garbage-collect it
 // mid-sentence, which silently drops its "end" event and wedges the queue.
 let current: SpeechSynthesisUtterance | null = null;
+
+/**
+ * Whether any speech has started on this page. Until it has, Safari only lets speech start
+ * during a tap, so speak() must not pause before speaking.
+ */
+let spokeBefore = false;
 
 const pause = (ms: number) =>
   new Promise<void>((r) => {
@@ -157,6 +176,7 @@ function speakOnce(
     );
     u.onstart = () => {
       started = true;
+      spokeBefore = true;
       log(`start (${at()})`);
     };
     u.onend = () => {
@@ -192,16 +212,18 @@ export async function speak(text: string, opts: SpeakOptions): Promise<SpeakResu
   const synth = window.speechSynthesis;
   if (synth.speaking || synth.pending) {
     synth.cancel();
-    // Chrome can drop an utterance queued in the same tick as cancel().
-    await pause(60);
+    // Chrome can drop an utterance queued in the same tick as cancel(), so wait a moment. Not
+    // before speech has worked here, though: then this is usually speech Safari ignored for
+    // starting without a tap (a listening card, Auto-play audio), and this tap must not be
+    // lost to the wait.
+    if (spokeBefore) await pause(60);
   }
   if (synth.paused) synth.resume();
 
-  // Use already-loaded voices when possible so speech starts in the same tick as the
-  // click; Firefox can ignore speech that starts long after the user's tap.
-  let voices = chineseVoicesNow();
-  if (voices.length === 0) voices = await listChineseVoices();
-  const voice = pickVoice(voices, opts.voiceUri);
+  // Speech must start during the tap that asked for it: Safari (on iPhone, iPad and Mac)
+  // ignores the first speech that starts any later, silently, and Firefox can too. So never
+  // wait here. If the voices haven't loaded yet, the browser's default Chinese voice speaks.
+  const voice = pickVoice(chineseVoicesNow(), opts.voiceUri);
   const rate = Math.min(Math.max(opts.rate, 0.5), 1.5);
   const clipped = text.slice(0, 500);
 

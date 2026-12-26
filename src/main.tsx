@@ -5,6 +5,7 @@ import { App } from './app/App';
 import { initTheme } from './app/ThemeToggle';
 import { setAppStatus } from './core/app-status';
 import { store } from './core/db/store';
+import { loadVoicesEarly } from './core/lang/tts';
 import { initStudyPrefs } from './core/study-prefs';
 import { watchCjkFonts } from './core/theme/cjk-fonts';
 import { registerServiceWorker } from './core/sw-register';
@@ -24,6 +25,7 @@ if (!framed && mount) {
   });
   initTheme();
   initStudyPrefs();
+  loadVoicesEarly();
   watchCjkFonts();
   render(
     <ErrorBoundary>
