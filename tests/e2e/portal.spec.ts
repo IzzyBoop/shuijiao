@@ -2683,6 +2683,42 @@ test('stroke order practice still marks the wrong stroke as a mistake', async ({
   await expect(page.getByText('Draw stroke 1 of 2 · 1 mistake')).toBeVisible();
 });
 
+test('the practice box can be made smaller or bigger, and keeps that size', async ({ page }) => {
+  await openStrokePractice(page, '二');
+  const sizes = page.getByRole('group', { name: 'Box size' });
+  // The box's width, and the drawing inside its border redone to match.
+  const svgWidth = async () => {
+    const outer = (await page.locator('.strokes-canvas').boundingBox())?.width ?? 0;
+    const inner = (await page.locator('.strokes-canvas svg').boundingBox())?.width ?? 0;
+    return Math.round(inner) === Math.round(outer) - 2 ? Math.round(outer) : -1;
+  };
+  await expect(sizes.getByRole('button', { name: 'Medium' })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(svgWidth).toBe(300);
+
+  // The drawing is redone to fit the new size, so strokes still land where they're drawn.
+  await sizes.getByRole('button', { name: 'Large' }).click();
+  await expect.poll(svgWidth).toBe(480);
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+  await drawWithMouse(page, await strokePath(page, '二', 0));
+  await expect(page.getByText('Draw stroke 2 of 2')).toBeVisible();
+
+  await sizes.getByRole('button', { name: 'Small' }).click();
+  await expect.poll(svgWidth).toBe(220);
+  await expect(page.getByText('Draw stroke 1 of 2')).toBeVisible();
+  await drawWithMouse(page, await strokePath(page, '二', 0));
+  await drawWithMouse(page, await strokePath(page, '二', 1));
+  await expect(page.getByText('Well done! No mistakes.')).toBeVisible();
+
+  // The next time, practice opens at the size picked last.
+  await page.reload();
+  await page.getByRole('button', { name: /Show answer/ }).click();
+  await page.getByRole('button', { name: 'Practice' }).click();
+  await expect(
+    page.getByRole('group', { name: 'Box size' }).getByRole('button', { name: 'Small' }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(svgWidth).toBe(220);
+});
+
 test.describe('on a phone', () => {
   test.use({ hasTouch: true, viewport: { width: 360, height: 520 } });
 

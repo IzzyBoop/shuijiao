@@ -2,7 +2,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Card } from '../../core/db/model';
 import { closePracticeNews } from '../../core/notices';
 import { loadStrokes, strokeChars, StrokesUnavailable } from '../../core/lang/strokes';
-import { STROKE_SPEEDS, updateStudyPrefs, useStudyPrefs, type StrokeSpeed } from '../../core/study-prefs';
+import {
+  PRACTICE_SIZES,
+  STROKE_SPEEDS,
+  updateStudyPrefs,
+  useStudyPrefs,
+  type PracticeSize,
+  type StrokeSpeed,
+} from '../../core/study-prefs';
 
 // The animation library (MIT) loads on first use, so nobody pays for it until they look.
 const loadWriter = () => import('hanzi-writer');
@@ -95,12 +102,32 @@ export function StrokeOrder({ card }: { card: Card }) {
         </span>{' '}
         Stroke order
       </summary>
-      {open && <StrokePanel card={card} speed={prefs.strokeSpeed} outline={prefs.practiceOutline} />}
+      {open && (
+        <StrokePanel
+          card={card}
+          speed={prefs.strokeSpeed}
+          outline={prefs.practiceOutline}
+          boxSize={prefs.practiceSize}
+        />
+      )}
     </details>
   );
 }
 
-function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed; outline: boolean }) {
+const SIZE_LABEL: Record<PracticeSize, string> = { small: 'Small', medium: 'Medium', large: 'Large' };
+
+function StrokePanel({
+  card,
+  speed,
+  outline,
+  boxSize,
+}: {
+  card: Card;
+  speed: StrokeSpeed;
+  outline: boolean;
+  /** Practice only: the writing box's size. A change redraws it (see the ResizeObserver). */
+  boxSize: PracticeSize;
+}) {
   const trad = strokeChars(card.traditional);
   const simp = strokeChars(card.simplified);
   const differs = simp.length > 0 && simp.join('') !== trad.join('');
@@ -328,7 +355,7 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
       <div class="strokes-stage">
         <div
           ref={box}
-          class={practising ? 'strokes-canvas is-practice' : 'strokes-canvas'}
+          class={practising ? `strokes-canvas is-practice size-${boxSize}` : 'strokes-canvas'}
           role="img"
           aria-label={
             practising
@@ -377,6 +404,21 @@ function StrokePanel({ card, speed, outline }: { card: Card; speed: StrokeSpeed;
                 }}
               >
                 {trace ? 'Trace' : 'From memory'}
+              </button>
+            ))}
+          </div>
+          <div class="ink-segmented" role="group" aria-label="Box size">
+            {PRACTICE_SIZES.map((sz) => (
+              <button
+                class="ink-button"
+                key={sz}
+                type="button"
+                aria-pressed={boxSize === sz}
+                onClick={() => {
+                  updateStudyPrefs({ practiceSize: sz });
+                }}
+              >
+                {SIZE_LABEL[sz]}
               </button>
             ))}
           </div>

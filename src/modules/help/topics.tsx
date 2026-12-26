@@ -270,8 +270,9 @@ function Studying() {
           To write a character yourself, choose <Ui>Practice</Ui> in the stroke order section, then draw each
           stroke in the box with a mouse, a finger, or a pencil. A stroke that's right stays; one that's wrong
           fades away, and after three misses it flashes as a hint. <Ui>Trace</Ui> shows a faint outline to
-          draw over, and <Ui>From memory</Ui> hides it. <Ui>Watch</Ui> goes back to the animation. Practice
-          never rates the card.
+          draw over, and <Ui>From memory</Ui> hides it. <Ui>Small</Ui>, <Ui>Medium</Ui>, and <Ui>Large</Ui>{' '}
+          change the size of the box. <Ui>Watch</Ui> goes back to the animation. Practice never rates the
+          card.
         </li>
         <li>Your notes on the card appear under the answer.</li>
         <li>

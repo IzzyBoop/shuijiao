@@ -15,6 +15,10 @@ release date (UTC), with `-1`, `-2`, … for more releases the same day; up to 1
   now shows which deck the card is in and its tags. Press one to see all the cards in that deck,
   or all the cards with that tag. The Cards page can now show the cards with one tag, with a
   **Flip through** button for just those cards.
+- **Pick the size of the writing practice box.** Under the box, **Small**, **Medium**, and
+  **Large** make it smaller or bigger, and it stays at the size you picked. Medium is the size
+  it was before. Changing the size starts the character again. On a phone, Large is only a
+  little bigger than Medium, because the box already fills the screen.
 - Removed Herobrine.
 
 ## [2026.12.23] - 2026-12-23

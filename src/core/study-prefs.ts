@@ -30,6 +30,8 @@ export interface StudyPrefs {
   strokeSpeed: StrokeSpeed;
   /** Writing practice: show the faint outline to trace (off means writing from memory). */
   practiceOutline: boolean;
+  /** Writing practice: how big the box to draw in is (it never gets wider than the screen). */
+  practiceSize: PracticeSize;
   /** Whether the list of decks on the Study page is open (it stays as the student left it). */
   decksOpen: boolean;
   /** The same for the list of tags. */
@@ -38,6 +40,9 @@ export interface StudyPrefs {
 
 export const STROKE_SPEEDS = ['slow', 'normal', 'fast'] as const;
 export type StrokeSpeed = (typeof STROKE_SPEEDS)[number];
+
+export const PRACTICE_SIZES = ['small', 'medium', 'large'] as const;
+export type PracticeSize = (typeof PRACTICE_SIZES)[number];
 
 const isIdList = (v: unknown): v is string[] =>
   Array.isArray(v) &&
@@ -63,6 +68,7 @@ function load(): StudyPrefs {
     strokesOpen: readPref('study.strokesOpen', false, isBoolean),
     strokeSpeed: readPref('study.strokeSpeed', 'normal', isOneOf(STROKE_SPEEDS)),
     practiceOutline: readPref('study.practiceOutline', true, isBoolean),
+    practiceSize: readPref('study.practiceSize', 'medium', isOneOf(PRACTICE_SIZES)),
     decksOpen: readPref('study.decksOpen', true, isBoolean),
     tagsOpen: readPref('study.tagsOpen', true, isBoolean),
   };

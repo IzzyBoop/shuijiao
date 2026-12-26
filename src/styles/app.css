@@ -1648,6 +1648,13 @@ button.version:hover {
   user-select: none;
   -webkit-touch-callout: none;
 }
+/* The sizes the student can pick under the box. Medium is the size it always had. */
+.strokes-canvas.is-practice.size-small {
+  width: min(100%, 220px);
+}
+.strokes-canvas.is-practice.size-large {
+  width: min(100%, 480px);
+}
 .strokes-stage {
   position: relative;
   justify-self: stretch;
