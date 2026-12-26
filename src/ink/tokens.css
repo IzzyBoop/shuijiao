@@ -3,7 +3,12 @@
  *
  * Two palettes. "ink" is black paper and bone ink; "ink-paper" is bone paper and black ink.
  * Both share one burnt-orange signal colour (--sun) for the few things that must catch the eye:
- * the current tab, link underlines, focus, and chart bars. Pick a palette with
+ * the current tab, link underlines, focus, and chart bars. An app can swap the signal for one of
+ * the palette's own colours, so the apps used side by side tell apart at a glance:
+ * data-signal="info" (blue), data-signal="ok" (green), data-signal="warn" (yellow, which is also
+ * the caution colour, so give cautions a clear word too), or data-signal="neutral" (the ink colour:
+ * off-white on black, near-black on paper) on <html>. --orange stays the orange either way, for
+ * marking things that belong to an app that keeps it. Pick a palette with
  * data-palette="ink" or data-palette="ink-paper" on <html> (ink-theme.js does this from the
  * saved choice). With no data-palette, Ink follows the computer's light or dark setting.
  *
@@ -24,6 +29,7 @@
   --muted: #a29b92;
   --accent: #cdc4ba;
   --on-accent: #000000;
+  --orange: #ce5e32; /* the default signal, by name, for an app that has swapped it */
   --sun: #ce5e32;
   --on-sun: #000000;
   --sun-text: #e0784c; /* --sun, lifted so small text in it stays readable */
@@ -47,6 +53,7 @@
   --muted: #554f48;
   --accent: #141210;
   --on-accent: #efeae0;
+  --orange: #b4471d;
   --sun: #b4471d;
   --on-sun: #efeae0;
   --sun-text: #863313;
@@ -72,7 +79,8 @@
     --muted: #554f48;
     --accent: #141210;
     --on-accent: #efeae0;
-    --sun: #b4471d;
+    --orange: #b4471d;
+  --sun: #b4471d;
     --on-sun: #efeae0;
     --sun-text: #863313;
 
@@ -81,6 +89,33 @@
     --danger: #8b291d;
     --info: #265367;
   }
+}
+
+/* Another signal colour, taken from the palette in use (so it follows light and dark). These come
+   after every palette above, so they win over them. --on-sun is the paper colour, which reads on
+   both. */
+:root[data-signal='info'] {
+  --sun: var(--info);
+  --sun-text: var(--info);
+  --on-sun: var(--surface);
+}
+
+:root[data-signal='ok'] {
+  --sun: var(--ok);
+  --sun-text: var(--ok);
+  --on-sun: var(--surface);
+}
+
+:root[data-signal='warn'] {
+  --sun: var(--warn);
+  --sun-text: var(--warn);
+  --on-sun: var(--surface);
+}
+
+:root[data-signal='neutral'] {
+  --sun: var(--accent);
+  --sun-text: var(--accent);
+  --on-sun: var(--on-accent);
 }
 
 :root {

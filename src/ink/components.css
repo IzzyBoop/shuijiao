@@ -199,6 +199,66 @@
   gap: var(--space-3);
 }
 
+/* ======================================================================== Suite bar */
+
+/* A slim strip above the top bar linking an app to the other apps it works with. It scrolls
+   away with the page; the top bar under it stays. A dot says whether each app is running:
+   write "not running" for screen readers beside a dot without .is-good. */
+.ink-suitebar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 30px;
+  padding: 0 var(--space-6);
+  background: var(--surface-2);
+  border-bottom: var(--hairline);
+  font-size: var(--text-xs);
+}
+.ink-suitebar-list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-self: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ink-suitebar-list > li {
+  display: flex;
+}
+.ink-suitebar a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ink-suitebar a:hover {
+  color: var(--text);
+}
+.ink-suitebar-list a {
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+}
+.ink-suitebar-list a[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--sun);
+}
+.ink-suitebar .ink-dot {
+  width: 6px;
+  height: 6px;
+}
+.ink-suitebar-end {
+  margin-left: auto;
+  flex: none;
+}
+
 /* ======================================================================== Rail */
 
 .ink-rail {
@@ -587,6 +647,15 @@ a.ink-stat:hover {
   border-color: var(--sun);
   background: var(--sun);
   color: var(--on-sun);
+}
+/* A link in a chip, or a chip that is a link, wears the chip's own colour, underline included, so
+   a red tag stays red whatever the app's signal colour. */
+.ink-chip a {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+a.ink-chip {
+  text-decoration-color: currentColor;
 }
 .ink-chips {
   display: flex;
